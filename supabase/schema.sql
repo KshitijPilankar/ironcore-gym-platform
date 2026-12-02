@@ -19,12 +19,14 @@ CREATE TABLE IF NOT EXISTS public.members (
     fitness_goal TEXT DEFAULT 'Hypertrophy & Strength',
     emergency_contact TEXT,
     last_visit_date DATE,
+    assigned_trainer TEXT DEFAULT 'Coach Vikram',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
--- Ensure column exists on migrations
+-- Ensure columns exist on migrations
 ALTER TABLE public.members ADD COLUMN IF NOT EXISTS last_visit_date DATE;
+ALTER TABLE public.members ADD COLUMN IF NOT EXISTS assigned_trainer TEXT DEFAULT 'Coach Vikram';
 
 -- Index for phone lookups
 CREATE INDEX IF NOT EXISTS idx_members_phone ON public.members (phone);
@@ -76,11 +78,42 @@ CREATE TABLE IF NOT EXISTS public.attendance_logs (
 CREATE INDEX IF NOT EXISTS idx_attendance_date ON public.attendance_logs (date);
 CREATE INDEX IF NOT EXISTS idx_attendance_member_phone ON public.attendance_logs (member_phone);
 
--- 6. Row Level Security (RLS) Setup
+-- 6. Diet Plans Table (Trainer Macro & Meal Builder)
+CREATE TABLE IF NOT EXISTS public.diet_plans (
+    id TEXT PRIMARY KEY DEFAULT 'diet_' || replace(uuid_generate_v4()::text, '-', ''),
+    member_phone TEXT UNIQUE NOT NULL,
+    member_name TEXT NOT NULL,
+    goal TEXT DEFAULT 'Fat Loss & Lean Muscle',
+    calories INTEGER NOT NULL DEFAULT 2000,
+    protein_g INTEGER NOT NULL DEFAULT 150,
+    carbs_g INTEGER NOT NULL DEFAULT 200,
+    fat_g INTEGER NOT NULL DEFAULT 60,
+    meals JSONB NOT NULL DEFAULT '[]'::jsonb,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_diet_member_phone ON public.diet_plans (member_phone);
+
+-- 7. Assigned Workouts Table (Trainer Daily Program)
+CREATE TABLE IF NOT EXISTS public.assigned_workouts (
+    id TEXT PRIMARY KEY DEFAULT 'asw_' || replace(uuid_generate_v4()::text, '-', ''),
+    member_phone TEXT UNIQUE NOT NULL,
+    member_name TEXT NOT NULL,
+    title TEXT NOT NULL,
+    trainer_name TEXT DEFAULT 'Coach Vikram',
+    exercises JSONB NOT NULL DEFAULT '[]'::jsonb,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_assigned_workouts_phone ON public.assigned_workouts (member_phone);
+
+-- 8. Row Level Security (RLS) Setup
 ALTER TABLE public.members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.workouts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.attendance_logs ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.diet_plans ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.assigned_workouts ENABLE ROW LEVEL SECURITY;
 
 -- Allow read/write access for service role and public API (guarded by Next.js server)
 DO $$
@@ -96,6 +129,12 @@ BEGIN
 
     DROP POLICY IF EXISTS "Public access policy attendance_logs" ON public.attendance_logs;
     CREATE POLICY "Public access policy attendance_logs" ON public.attendance_logs FOR ALL USING (true) WITH CHECK (true);
+
+    DROP POLICY IF EXISTS "Public access policy diet_plans" ON public.diet_plans;
+    CREATE POLICY "Public access policy diet_plans" ON public.diet_plans FOR ALL USING (true) WITH CHECK (true);
+
+    DROP POLICY IF EXISTS "Public access policy assigned_workouts" ON public.assigned_workouts;
+    CREATE POLICY "Public access policy assigned_workouts" ON public.assigned_workouts FOR ALL USING (true) WITH CHECK (true);
 END $$;
 
 -- 7. Seed Default Members for Demo

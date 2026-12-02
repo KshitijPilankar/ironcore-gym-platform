@@ -74,6 +74,19 @@ export default function MemberPortalDashboard() {
     const [leaderboard, setLeaderboard] = useState<Member[]>([]);
     const [isMounted, setIsMounted] = useState<boolean>(false);
     const [renewDurationId, setRenewDurationId] = useState<"1m" | "3m" | "12m">("1m");
+    const [assignedWorkout, setAssignedWorkout] = useState<{
+        title: string;
+        trainerName: string;
+        exercises: { id: string; name: string; sets: number; reps: string; notes?: string }[];
+    } | null>(null);
+    const [completedExIds, setCompletedExIds] = useState<string[]>([]);
+    const [dietSummary, setDietSummary] = useState<{
+        goal: string;
+        calories: number;
+        proteinG: number;
+        carbsG: number;
+        fatG: number;
+    } | null>(null);
 
     const calculateDaysLeft = (dueDateStr: string): number => {
         try {
@@ -232,6 +245,36 @@ export default function MemberPortalDashboard() {
                             .slice(0, 3);
                         setLeaderboard(sorted);
                     }
+                })
+                .catch(() => {});
+
+            // Fetch Trainer-Assigned Workout & Diet Summary
+            const targetPhone = activeMember.phone || "919004884885";
+            const todayKey = new Intl.DateTimeFormat("en-CA", {
+                timeZone: "Asia/Kolkata",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+            }).format(new Date());
+            const checklistStorageKey = `ironcore_daily_checklist_${todayKey}_${targetPhone.replace(/[^0-9]/g, "").slice(-10)}`;
+            try {
+                const savedChecks = localStorage.getItem(checklistStorageKey);
+                if (savedChecks) setCompletedExIds(JSON.parse(savedChecks));
+            } catch {
+                // ignore
+            }
+
+            fetch(`/api/assigned-workouts?phone=${encodeURIComponent(targetPhone)}`)
+                .then((r) => r.json())
+                .then((data) => {
+                    if (data?.assignedWorkout) setAssignedWorkout(data.assignedWorkout);
+                })
+                .catch(() => {});
+
+            fetch(`/api/diet?phone=${encodeURIComponent(targetPhone)}`)
+                .then((r) => r.json())
+                .then((data) => {
+                    if (data?.dietPlan) setDietSummary(data.dietPlan);
                 })
                 .catch(() => {});
         } catch (criticalErr) {
@@ -599,6 +642,153 @@ export default function MemberPortalDashboard() {
                             <span>{hasCheckedInToday ? "✓" : "⚡"}</span>
                             <span>{hasCheckedInToday ? "Checked In Today" : "Check In At Gym"}</span>
                         </button>
+                    </div>
+                </div>
+
+                {/* Assigned Daily Workout Checklist & My Diet & Macros */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    {/* Aaj ka Assigned Workout Checklist */}
+                    <div className="lg:col-span-7 bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
+                        <div className="flex items-start justify-between gap-3">
+                            <div>
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87]">
+                                    {assignedWorkout?.trainerName || "Coach Vikram"} • Today&apos;s Program
+                                </span>
+                                <h3 className="text-base font-extrabold text-white mt-0.5">
+                                    🏋️ Aaj ka Assigned Workout
+                                </h3>
+                                <p className="text-xs text-zinc-400">
+                                    {assignedWorkout?.title || "Push Day — Chest, Shoulders & Triceps"}
+                                </p>
+                            </div>
+                            {assignedWorkout && assignedWorkout.exercises.length > 0 && (
+                                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[#00ff87]/10 text-[#00ff87] border border-[#00ff87]/20">
+                                    {completedExIds.length}/{assignedWorkout.exercises.length} Completed
+                                </span>
+                            )}
+                        </div>
+
+                        {assignedWorkout && assignedWorkout.exercises.length > 0 ? (
+                            <>
+                                <div className="w-full h-2 bg-[#1b1c20] rounded-full overflow-hidden border border-zinc-800">
+                                    <div
+                                        className="h-full bg-[#00ff87] transition-all duration-300"
+                                        style={{
+                                            width: `${Math.round(
+                                                (completedExIds.length / assignedWorkout.exercises.length) * 100
+                                            )}%`,
+                                        }}
+                                    />
+                                </div>
+
+                                <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                                    {assignedWorkout.exercises.map((ex) => {
+                                        const done = completedExIds.includes(ex.id);
+                                        return (
+                                            <button
+                                                key={ex.id}
+                                                type="button"
+                                                onClick={() => {
+                                                    const next = done
+                                                        ? completedExIds.filter((id) => id !== ex.id)
+                                                        : [...completedExIds, ex.id];
+                                                    setCompletedExIds(next);
+                                                    const todayKey = new Intl.DateTimeFormat("en-CA", {
+                                                        timeZone: "Asia/Kolkata",
+                                                        year: "numeric",
+                                                        month: "2-digit",
+                                                        day: "2-digit",
+                                                    }).format(new Date());
+                                                    const key = `ironcore_daily_checklist_${todayKey}_${member.phone
+                                                        .replace(/[^0-9]/g, "")
+                                                        .slice(-10)}`;
+                                                    localStorage.setItem(key, JSON.stringify(next));
+                                                }}
+                                                className={`w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                                                    done
+                                                        ? "bg-[#00ff87]/10 border-[#00ff87]/40 text-white"
+                                                        : "bg-[#1b1c20] border-zinc-800 text-zinc-200 hover:border-zinc-700"
+                                                }`}
+                                            >
+                                                <div className="flex items-center gap-3">
+                                                    <span
+                                                        className={`w-5 h-5 rounded-md flex items-center justify-center text-xs font-black border ${
+                                                            done
+                                                                ? "bg-[#00ff87] text-black border-[#00ff87]"
+                                                                : "bg-zinc-900 border-zinc-700 text-transparent"
+                                                        }`}
+                                                    >
+                                                        ✓
+                                                    </span>
+                                                    <div>
+                                                        <span className={`text-xs font-bold block ${done ? "line-through text-zinc-400" : ""}`}>
+                                                            {ex.name}
+                                                        </span>
+                                                        {ex.notes && (
+                                                            <span className="text-[10px] text-zinc-500">{ex.notes}</span>
+                                                        )}
+                                                    </div>
+                                                </div>
+                                                <span className="text-[11px] font-mono text-[#00ff87] font-bold whitespace-nowrap">
+                                                    {ex.sets} × {ex.reps}
+                                                </span>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </>
+                        ) : (
+                            <p className="text-xs text-zinc-500 py-4 font-mono">
+                                Coach ne abhi tak aaj ka workout assign nahi kiya hai.
+                            </p>
+                        )}
+                    </div>
+
+                    {/* My Diet & Macros Card */}
+                    <div className="lg:col-span-5 bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-lg">
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87]">
+                                    NUTRITION TARGETS
+                                </span>
+                                <span className="text-[10px] font-mono text-zinc-400">
+                                    {dietSummary?.goal || "Lean Muscle"}
+                                </span>
+                            </div>
+                            <h3 className="text-base font-extrabold text-white">🥗 My Diet &amp; Macros</h3>
+
+                            <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-4 text-center">
+                                <span className="text-[10px] uppercase font-bold text-zinc-400 block">
+                                    Daily Calorie Target
+                                </span>
+                                <div className="text-3xl font-black text-white font-mono mt-0.5">
+                                    {(dietSummary?.calories || 2400).toLocaleString("en-IN")}{" "}
+                                    <span className="text-xs font-normal text-[#00ff87]">kcal</span>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-2 text-center font-mono">
+                                <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-2.5">
+                                    <span className="text-[10px] text-zinc-400 block">Protein</span>
+                                    <span className="text-sm font-black text-[#00ff87]">{dietSummary?.proteinG || 165}g</span>
+                                </div>
+                                <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-2.5">
+                                    <span className="text-[10px] text-zinc-400 block">Carbs</span>
+                                    <span className="text-sm font-black text-sky-400">{dietSummary?.carbsG || 280}g</span>
+                                </div>
+                                <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-2.5">
+                                    <span className="text-[10px] text-zinc-400 block">Fat</span>
+                                    <span className="text-sm font-black text-amber-400">{dietSummary?.fatG || 65}g</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <Link
+                            href="/portal/diet"
+                            className="w-full py-2.5 px-4 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-md shadow-[#00ff87]/20"
+                        >
+                            View Full 4-Meal Diet Chart →
+                        </Link>
                     </div>
                 </div>
 

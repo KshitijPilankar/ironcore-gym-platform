@@ -94,7 +94,7 @@ export function verifyOtpSignature(
 /**
  * Generates a signed token for authenticated sessions.
  */
-export function createSignedToken(payload: { id: string; role: "member" | "admin" }): string {
+export function createSignedToken(payload: { id: string; role: "member" | "admin" | "trainer" }): string {
     const data = JSON.stringify({
         ...payload,
         iat: Date.now(),

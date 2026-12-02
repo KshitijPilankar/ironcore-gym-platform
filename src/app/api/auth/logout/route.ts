@@ -28,6 +28,17 @@ export async function POST() {
         maxAge: 0,
     });
 
+    // Clear trainer token cookie
+    response.cookies.set({
+        name: "ironcore_trainer_token",
+        value: "",
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+        maxAge: 0,
+    });
+
     // Clear any active OTP cookie
     response.cookies.set({
         name: "ironcore_otp_sig",

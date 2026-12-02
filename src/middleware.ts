@@ -69,7 +69,26 @@ export async function middleware(request: NextRequest) {
         }
     }
 
-    // 2. Guard Athlete Portal routes (/portal/*)
+    // 2. Guard Trainer Portal routes (/trainer/*, allow /trainer/login)
+    if (pathname.startsWith("/trainer")) {
+        if (pathname === "/trainer/login") {
+            return NextResponse.next();
+        }
+
+        const trainerCookie = request.cookies.get("ironcore_trainer_token")?.value;
+        const adminCookie = request.cookies.get("ironcore_admin_token")?.value;
+
+        const isTrainerAuth = await verifyTokenEdge(trainerCookie);
+        const isAdminAuth = await verifyTokenEdge(adminCookie);
+
+        if (!isTrainerAuth && !isAdminAuth) {
+            const loginUrl = new URL("/trainer/login", request.url);
+            loginUrl.searchParams.set("from", pathname);
+            return NextResponse.redirect(loginUrl);
+        }
+    }
+
+    // 3. Guard Athlete Portal routes (/portal/*)
     if (pathname.startsWith("/portal")) {
         const memberCookie = request.cookies.get("ironcore_member_token")?.value;
         const adminCookie = request.cookies.get("ironcore_admin_token")?.value;
@@ -88,6 +107,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-    matcher: ["/admin/:path*", "/portal/:path*"],
+    matcher: ["/admin/:path*", "/portal/:path*", "/trainer/:path*"],
 };
 

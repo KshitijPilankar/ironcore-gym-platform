@@ -912,6 +912,13 @@ export default function GymAdminDashboard() {
 
                         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
                             <Link
+                                href="/trainer"
+                                className="bg-[#1b1c20] hover:bg-[#23252a] text-zinc-200 border border-zinc-800 hover:border-[#00ff87]/50 font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm"
+                            >
+                                <span>🏋️</span> Trainer Portal →
+                            </Link>
+
+                            <Link
                                 href="/admin/chat"
                                 className="bg-[#1b1c20] hover:bg-[#23252a] text-[#00ff87] border border-[#00ff87]/40 hover:border-[#00ff87] font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95"
                             >

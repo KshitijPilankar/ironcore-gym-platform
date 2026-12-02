@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Dumbbell, LayoutDashboard, Dumbbell as ExerciseIcon, History, CreditCard, User, LogOut, QrCode } from "lucide-react";
+import { Dumbbell, LayoutDashboard, Dumbbell as ExerciseIcon, History, CreditCard, User, LogOut, QrCode, Utensils } from "lucide-react";
 import { currentGym } from "@/gymConfig";
 
 interface NavItem {
@@ -62,6 +62,11 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             name: "History",
             href: "/portal/history",
             icon: <History className="w-4 h-4" />,
+        },
+        {
+            name: "Diet",
+            href: "/portal/diet",
+            icon: <Utensils className="w-4 h-4" />,
         },
         {
             name: "Billing",

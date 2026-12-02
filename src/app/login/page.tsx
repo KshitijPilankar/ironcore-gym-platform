@@ -199,12 +199,20 @@ export default function MemberLoginPage() {
                         {currentGym.name}
                     </span>
                 </Link>
-                <Link
-                    href="/admin/login"
-                    className="text-xs text-zinc-500 hover:text-zinc-300 transition font-mono"
-                >
-                    Admin Portal →
-                </Link>
+                <div className="flex items-center gap-3">
+                    <Link
+                        href="/trainer/login"
+                        className="text-xs text-zinc-500 hover:text-[#00ff87] transition font-mono"
+                    >
+                        Trainer Portal →
+                    </Link>
+                    <Link
+                        href="/admin/login"
+                        className="text-xs text-zinc-500 hover:text-zinc-300 transition font-mono"
+                    >
+                        Admin Portal →
+                    </Link>
+                </div>
             </div>
 
             {/* Main Authentication Card */}

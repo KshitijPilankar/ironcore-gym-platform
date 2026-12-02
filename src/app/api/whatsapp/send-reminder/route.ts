@@ -3,22 +3,23 @@ import { verifySignedToken } from "@/lib/auth-store";
 
 export async function POST(req: Request) {
     try {
-        // SEC-05: Authenticate admin session before dispatching reminders
+        // SEC-05: Authenticate admin or trainer session before dispatching messages
         const cookieHeader = req.headers.get("cookie") || "";
-        const match = cookieHeader.match(/ironcore_admin_token=([^;]+)/);
-        const adminToken = match ? match[1] : null;
+        const adminMatch = cookieHeader.match(/ironcore_admin_token=([^;]+)/);
+        const trainerMatch = cookieHeader.match(/ironcore_trainer_token=([^;]+)/);
+        const staffToken = adminMatch ? adminMatch[1] : trainerMatch ? trainerMatch[1] : null;
 
-        if (!adminToken) {
+        if (!staffToken) {
             return NextResponse.json(
-                { error: "Unauthorized: Admin session required to send renewal reminders." },
+                { error: "Unauthorized: Admin or Trainer session required to send messages." },
                 { status: 401 }
             );
         }
 
-        const session = verifySignedToken(adminToken);
-        if (!session.valid || session.payload?.role !== "admin") {
+        const session = verifySignedToken(staffToken);
+        if (!session.valid || (session.payload?.role !== "admin" && session.payload?.role !== "trainer")) {
             return NextResponse.json(
-                { error: "Unauthorized: Invalid or expired admin credentials." },
+                { error: "Unauthorized: Invalid or expired staff credentials." },
                 { status: 401 }
             );
         }

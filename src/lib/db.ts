@@ -15,6 +15,46 @@ export interface MemberRecord {
     fitnessGoal?: string;
     emergencyContact?: string;
     lastVisitDate?: string;
+    assignedTrainer?: string;
+}
+
+export interface DietMeal {
+    slot: 'Breakfast' | 'Lunch' | 'Snack' | 'Dinner';
+    title: string;
+    items: string;
+    calories: number;
+    proteinG: number;
+}
+
+export interface DietPlanRecord {
+    id: string;
+    memberPhone: string;
+    memberName: string;
+    goal: string;
+    calories: number;
+    proteinG: number;
+    carbsG: number;
+    fatG: number;
+    meals: DietMeal[];
+    updatedAt?: string;
+}
+
+export interface AssignedExerciseItem {
+    id: string;
+    name: string;
+    sets: number;
+    reps: string;
+    notes?: string;
+}
+
+export interface AssignedWorkoutRecord {
+    id: string;
+    memberPhone: string;
+    memberName: string;
+    title: string;
+    trainerName: string;
+    exercises: AssignedExerciseItem[];
+    updatedAt?: string;
 }
 
 export interface AttendanceRecord {
@@ -314,6 +354,7 @@ export async function getMembersFromDb(): Promise<MemberRecord[]> {
             fitnessGoal: row.fitness_goal,
             emergencyContact: row.emergency_contact,
             lastVisitDate: row.last_visit_date || undefined,
+            assignedTrainer: row.assigned_trainer || 'Coach Vikram',
         }));
     } catch {
         return globalMembersStore;
@@ -363,6 +404,7 @@ export async function saveMemberToDb(
         fitnessGoal: member.fitnessGoal ?? existingMem?.fitnessGoal,
         emergencyContact: member.emergencyContact ?? existingMem?.emergencyContact,
         lastVisitDate: member.lastVisitDate ?? existingMem?.lastVisitDate,
+        assignedTrainer: member.assignedTrainer ?? existingMem?.assignedTrainer ?? 'Coach Vikram',
     };
 
     // 1. Update in-memory fallback
@@ -396,6 +438,7 @@ export async function saveMemberToDb(
             fitness_goal: merged.fitnessGoal ?? null,
             emergency_contact: merged.emergencyContact ?? null,
             last_visit_date: merged.lastVisitDate ?? null,
+            assigned_trainer: merged.assignedTrainer || 'Coach Vikram',
             updated_at: new Date().toISOString(),
         };
 
@@ -660,3 +703,231 @@ export async function saveWorkoutToDb(workout: WorkoutRecord): Promise<WorkoutRe
 
     return workout;
 }
+
+// ============================================================================
+// DIET PLANS & ASSIGNED WORKOUTS (PHASE B)
+// ============================================================================
+
+const globalDietPlansStore: DietPlanRecord[] = [
+    {
+        id: 'diet_919004884885',
+        memberPhone: '919004884885',
+        memberName: 'Kshitij Pilankar',
+        goal: 'Hypertrophy & Lean Bulk',
+        calories: 2600,
+        proteinG: 175,
+        carbsG: 320,
+        fatG: 70,
+        meals: [
+            {
+                slot: 'Breakfast',
+                title: 'High-Protein Oats & Eggs',
+                items: '80g Rolled Oats + 1 Scoop Whey + 4 Boiled Egg Whites + 1 Whole Egg + 1 Banana',
+                calories: 650,
+                proteinG: 48,
+            },
+            {
+                slot: 'Lunch',
+                title: 'Desi Muscle Plate',
+                items: '200g Grilled Chicken Breast / Paneer + 200g Brown Rice + Dal Tadka + Cucumber Salad',
+                calories: 780,
+                proteinG: 52,
+            },
+            {
+                slot: 'Snack',
+                title: 'Pre-Workout Fuel',
+                items: '2 Whole Wheat Toast + 2 tbsp Peanut Butter + Black Coffee + 1 Apple',
+                calories: 420,
+                proteinG: 18,
+            },
+            {
+                slot: 'Dinner',
+                title: 'Recovery Dinner',
+                items: '200g Fish / Soya Chunks + 2 Multigrain Roti + Sautéed Veggies + 200g Curd',
+                calories: 750,
+                proteinG: 57,
+            },
+        ],
+    },
+];
+
+const globalAssignedWorkoutsStore: AssignedWorkoutRecord[] = [
+    {
+        id: 'asw_919004884885',
+        memberPhone: '919004884885',
+        memberName: 'Kshitij Pilankar',
+        title: 'Push Day — Chest, Shoulders & Triceps',
+        trainerName: 'Coach Vikram',
+        exercises: [
+            { id: 'ex_1', name: 'Barbell Flat Bench Press', sets: 4, reps: '8-10 reps', notes: '2s eccentric pause' },
+            { id: 'ex_2', name: 'Incline Dumbbell Press', sets: 3, reps: '10-12 reps' },
+            { id: 'ex_3', name: 'Seated Dumbbell Shoulder Press', sets: 3, reps: '10 reps' },
+            { id: 'ex_4', name: 'Cable Lateral Raises', sets: 4, reps: '15 reps', notes: 'Control the negative' },
+            { id: 'ex_5', name: 'Triceps Rope Pushdown', sets: 3, reps: '12-15 reps' },
+        ],
+    },
+];
+
+export async function getDietPlanFromDb(phone?: string): Promise<DietPlanRecord | null> {
+    const rawTen = phone ? normalizePhoneTen(phone) : '';
+    const supabase = getSupabaseClient();
+
+    if (supabase && rawTen) {
+        try {
+            const { data, error } = await supabase
+                .from('diet_plans')
+                .select('*')
+                .ilike('member_phone', `%${rawTen}`)
+                .limit(1);
+
+            if (!error && data && data.length > 0) {
+                const row = data[0];
+                return {
+                    id: row.id,
+                    memberPhone: row.member_phone,
+                    memberName: row.member_name,
+                    goal: row.goal,
+                    calories: Number(row.calories) || 2000,
+                    proteinG: Number(row.protein_g) || 150,
+                    carbsG: Number(row.carbs_g) || 200,
+                    fatG: Number(row.fat_g) || 60,
+                    meals: Array.isArray(row.meals) ? row.meals : [],
+                    updatedAt: row.updated_at,
+                };
+            }
+        } catch (err) {
+            console.warn('[Supabase Diet Read Warning]:', err);
+        }
+    }
+
+    if (!rawTen) return globalDietPlansStore[0] || null;
+    return globalDietPlansStore.find((d) => normalizePhoneTen(d.memberPhone) === rawTen) || null;
+}
+
+export async function saveDietPlanToDb(plan: DietPlanRecord): Promise<DietPlanRecord> {
+    const rawTen = normalizePhoneTen(plan.memberPhone);
+    const formattedPhone = formatPhone91(plan.memberPhone) || plan.memberPhone;
+    const normalized: DietPlanRecord = {
+        ...plan,
+        id: plan.id || `diet_${formattedPhone}`,
+        memberPhone: formattedPhone,
+        updatedAt: new Date().toISOString(),
+    };
+
+    const idx = globalDietPlansStore.findIndex((d) => normalizePhoneTen(d.memberPhone) === rawTen);
+    if (idx >= 0) {
+        globalDietPlansStore[idx] = normalized;
+    } else {
+        globalDietPlansStore.unshift(normalized);
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) return normalized;
+
+    try {
+        const { error } = await supabase.from('diet_plans').upsert(
+            {
+                id: normalized.id,
+                member_phone: normalized.memberPhone,
+                member_name: normalized.memberName,
+                goal: normalized.goal,
+                calories: normalized.calories,
+                protein_g: normalized.proteinG,
+                carbs_g: normalized.carbsG,
+                fat_g: normalized.fatG,
+                meals: normalized.meals,
+                updated_at: normalized.updatedAt,
+            },
+            { onConflict: 'member_phone' }
+        );
+        if (error) {
+            console.warn('[Supabase Diet Save Warning]:', error.message);
+        }
+    } catch (err) {
+        console.warn('[Supabase Diet Save Error]:', err);
+    }
+
+    return normalized;
+}
+
+export async function getAssignedWorkoutFromDb(phone?: string): Promise<AssignedWorkoutRecord | null> {
+    const rawTen = phone ? normalizePhoneTen(phone) : '';
+    const supabase = getSupabaseClient();
+
+    if (supabase && rawTen) {
+        try {
+            const { data, error } = await supabase
+                .from('assigned_workouts')
+                .select('*')
+                .ilike('member_phone', `%${rawTen}`)
+                .limit(1);
+
+            if (!error && data && data.length > 0) {
+                const row = data[0];
+                return {
+                    id: row.id,
+                    memberPhone: row.member_phone,
+                    memberName: row.member_name,
+                    title: row.title,
+                    trainerName: row.trainer_name || 'Coach Vikram',
+                    exercises: Array.isArray(row.exercises) ? row.exercises : [],
+                    updatedAt: row.updated_at,
+                };
+            }
+        } catch (err) {
+            console.warn('[Supabase Assigned Workout Read Warning]:', err);
+        }
+    }
+
+    if (!rawTen) return globalAssignedWorkoutsStore[0] || null;
+    return globalAssignedWorkoutsStore.find((w) => normalizePhoneTen(w.memberPhone) === rawTen) || null;
+}
+
+export async function saveAssignedWorkoutToDb(
+    workout: AssignedWorkoutRecord
+): Promise<AssignedWorkoutRecord> {
+    const rawTen = normalizePhoneTen(workout.memberPhone);
+    const formattedPhone = formatPhone91(workout.memberPhone) || workout.memberPhone;
+    const normalized: AssignedWorkoutRecord = {
+        ...workout,
+        id: workout.id || `asw_${formattedPhone}`,
+        memberPhone: formattedPhone,
+        trainerName: workout.trainerName || 'Coach Vikram',
+        updatedAt: new Date().toISOString(),
+    };
+
+    const idx = globalAssignedWorkoutsStore.findIndex(
+        (w) => normalizePhoneTen(w.memberPhone) === rawTen
+    );
+    if (idx >= 0) {
+        globalAssignedWorkoutsStore[idx] = normalized;
+    } else {
+        globalAssignedWorkoutsStore.unshift(normalized);
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) return normalized;
+
+    try {
+        const { error } = await supabase.from('assigned_workouts').upsert(
+            {
+                id: normalized.id,
+                member_phone: normalized.memberPhone,
+                member_name: normalized.memberName,
+                title: normalized.title,
+                trainer_name: normalized.trainerName,
+                exercises: normalized.exercises,
+                updated_at: normalized.updatedAt,
+            },
+            { onConflict: 'member_phone' }
+        );
+        if (error) {
+            console.warn('[Supabase Assigned Workout Save Warning]:', error.message);
+        }
+    } catch (err) {
+        console.warn('[Supabase Assigned Workout Save Error]:', err);
+    }
+
+    return normalized;
+}
+
