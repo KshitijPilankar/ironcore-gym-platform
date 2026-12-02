@@ -73,6 +73,7 @@ export default function MemberPortalDashboard() {
     const [weightLogs, setWeightLogs] = useState<WeightEntry[]>(DEFAULT_MEMBER.weightHistory || []);
     const [leaderboard, setLeaderboard] = useState<Member[]>([]);
     const [isMounted, setIsMounted] = useState<boolean>(false);
+    const [renewDurationId, setRenewDurationId] = useState<"1m" | "3m" | "12m">("1m");
 
     const calculateDaysLeft = (dueDateStr: string): number => {
         try {
@@ -265,36 +266,75 @@ export default function MemberPortalDashboard() {
         }
     }, [chatMessages, isChatOpen]);
 
-    // 2. Daily Check-in Handler
-    const handleDailyCheckIn = () => {
+    // 2. Daily Check-in Handler (Synced to /api/attendance & Supabase)
+    const handleDailyCheckIn = async () => {
         if (!member) return;
 
-        const today = new Date().toISOString().split("T")[0];
-        const newStreak = member.streakDays + 1;
+        const today = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }).format(new Date());
 
-        const updatedMember: Member = {
+        let finalMember: Member = {
             ...member,
-            streakDays: newStreak,
+            streakDays: member.streakDays + 1,
         };
+        let messageText = `🔥 Checked in successfully! Current streak boosted to ${finalMember.streakDays} Days.`;
 
-        setMember(updatedMember);
+        try {
+            const res = await fetch("/api/attendance", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    phone: member.phone,
+                    name: member.name,
+                    method: "Portal",
+                }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                if (data.member) {
+                    finalMember = { ...member, ...data.member };
+                }
+                if (data.alreadyCheckedIn) {
+                    messageText = `✓ Aap aaj pehle hi check in kar chuke hain (${data.attendance?.time || ""})! Streak: ${finalMember.streakDays} Days.`;
+                } else {
+                    messageText = `🔥 Checked in (${data.attendance?.batch} Batch • ${data.attendance?.time})! Streak boosted to ${finalMember.streakDays} Days.`;
+                }
+            }
+        } catch (err) {
+            console.warn("Offline fallback for daily check-in:", err);
+        }
+
+        setMember(finalMember);
         setHasCheckedInToday(true);
         localStorage.setItem("ironcore_last_checkin_date", today);
+        localStorage.setItem("ironcore_active_member", JSON.stringify(finalMember));
 
         const storedMembers = localStorage.getItem("ironcore_members_db");
         if (storedMembers) {
             try {
                 const membersList: Member[] = JSON.parse(storedMembers);
+                const ten = finalMember.phone.replace(/[^0-9]/g, "").slice(-10);
                 const updatedList = membersList.map((m) =>
-                    m.id === member.id ? { ...m, streakDays: newStreak } : m
+                    m.id === member.id || m.phone?.replace(/[^0-9]/g, "").slice(-10) === ten
+                        ? { ...m, streakDays: finalMember.streakDays }
+                        : m
                 );
                 localStorage.setItem("ironcore_members_db", JSON.stringify(updatedList));
+                setLeaderboard(
+                    [...updatedList]
+                        .sort((a, b) => (b.streakDays || 0) - (a.streakDays || 0))
+                        .slice(0, 3)
+                );
             } catch (err) {
                 console.error("Failed to sync check-in with CRM", err);
             }
         }
 
-        alert(`🔥 Checked in successfully! Current streak boosted to ${newStreak} Days.`);
+        alert(messageText);
     };
 
     // 3. Log Body Weight Handler
@@ -483,21 +523,52 @@ export default function MemberPortalDashboard() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <RazorpayPaymentBtn
-                            amount={member.plan.toLowerCase().includes("smart") ? 1999 : 1499}
-                            planName={member.plan}
-                            memberName={member.name}
-                            memberPhone={member.phone}
-                            buttonText="⚡ Renew / Upgrade Pass (30 Days)"
-                            className="w-full sm:w-auto bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#00ff87]/20 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
-                            onSuccess={() => {
-                                const next30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-                                const updated = { ...member, status: "Paid" as const, dueDate: next30Days };
-                                setMember(updated);
-                                localStorage.setItem("ironcore_active_member", JSON.stringify(updated));
-                            }}
-                        />
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        {(() => {
+                            const tier =
+                                currentGym.durationTiers.find((t) => t.id === renewDurationId) ||
+                                currentGym.durationTiers[0];
+                            const isSmart = member.plan.toLowerCase().includes("smart");
+                            const renewAmount = isSmart ? tier.smartPrice : tier.id === "1m" ? 1499 : tier.standardPrice;
+
+                            return (
+                                <>
+                                    <div className="flex items-center bg-[#1b1c20] border border-zinc-800 p-1 rounded-xl">
+                                        {currentGym.durationTiers.map((t) => (
+                                            <button
+                                                key={t.id}
+                                                type="button"
+                                                onClick={() => setRenewDurationId(t.id)}
+                                                className={`px-2.5 py-1 rounded-lg text-[10px] font-bold font-mono transition-all cursor-pointer ${
+                                                    renewDurationId === t.id
+                                                        ? "bg-[#00ff87] text-black"
+                                                        : "text-zinc-400 hover:text-white"
+                                                }`}
+                                            >
+                                                {t.id.toUpperCase()}
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <RazorpayPaymentBtn
+                                        amount={renewAmount}
+                                        planName={`${member.plan} (${tier.label})`}
+                                        durationDays={tier.days}
+                                        memberName={member.name}
+                                        memberPhone={member.phone}
+                                        buttonText={`⚡ Renew (${tier.days}d • ₹${renewAmount.toLocaleString("en-IN")})`}
+                                        className="w-full sm:w-auto bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#00ff87]/20 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                                        onSuccess={() => {
+                                            const nextDue = new Date(Date.now() + tier.days * 24 * 60 * 60 * 1000)
+                                                .toISOString()
+                                                .split("T")[0];
+                                            const updated = { ...member, status: "Paid" as const, dueDate: nextDue };
+                                            setMember(updated);
+                                            localStorage.setItem("ironcore_active_member", JSON.stringify(updated));
+                                        }}
+                                    />
+                                </>
+                            );
+                        })()}
                     </div>
                 </div>
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Dumbbell, LayoutDashboard, Dumbbell as ExerciseIcon, History, CreditCard, User, LogOut } from "lucide-react";
+import { Dumbbell, LayoutDashboard, Dumbbell as ExerciseIcon, History, CreditCard, User, LogOut, QrCode } from "lucide-react";
 import { currentGym } from "@/gymConfig";
 
 interface NavItem {
@@ -47,6 +47,11 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             name: "Hub",
             href: "/portal",
             icon: <LayoutDashboard className="w-4 h-4" />,
+        },
+        {
+            name: "QR Gate",
+            href: "/portal/qr",
+            icon: <QrCode className="w-4 h-4" />,
         },
         {
             name: "Exercises",
@@ -138,14 +143,14 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             </main>
 
             {/* Mobile Bottom Tab Bar */}
-            <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121316]/95 backdrop-blur-xl border-t border-zinc-800 px-2 py-1.5 flex items-center justify-around shadow-2xl">
+            <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121316]/95 backdrop-blur-xl border-t border-zinc-800 px-1 py-1.5 flex items-center justify-around shadow-2xl">
                 {navItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (
                         <Link
                             key={item.href}
                             href={item.href}
-                            className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all ${
+                            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${
                                 isActive
                                     ? "text-[#00ff87] font-bold scale-105"
                                     : "text-zinc-500 hover:text-zinc-300 font-medium"

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
         }
 
         const body = await req.json().catch(() => ({}));
-        const { name, phone, plan, dueDate, streakDays, amount } = body;
+        const { name, phone, plan, dueDate, streakDays, amount, customMessage } = body;
 
         if (!phone || !name) {
             return NextResponse.json(
@@ -65,16 +65,18 @@ export async function POST(req: Request) {
         const safeStreak = Math.max(0, parseInt(String(streakDays), 10) || 0);
         const renewalPrice = String(amount || (safePlan === "Smart Pass" ? "1,999" : "1,499")).replace(/[^0-9,]/g, "");
 
-        // Dynamic Personalized Message Body
+        // Dynamic Personalized Message Body (supports custom re-engagement message for absent members)
         const personalizedMessage =
-            `🏋️ *IronCore Fitness • Membership Renewal Alert*\n\n` +
-            `Hi *${safeName}*! 👋\n\n` +
-            `Aapka *${safePlan}* subscription *${safeDueDate}* ko renew hone wala hai.\n\n` +
-            `🔥 *Workout Streak:* *${safeStreak} Days Unbroken!*\n` +
-            `Top 3 consistency leaderboard me bane rehne aur monthly rewards ke liye apna pass time par renew karein.\n\n` +
-            `💳 *Renewal Amount:* ₹${renewalPrice}/month\n` +
-            `⚡ *Payment:* Gym front desk par UPI scan karein ya instant renew karein.\n\n` +
-            `Agar training ya membership pause/freeze karni ho toh yahan direct reply karein. Stay Strong! 💪`;
+            typeof customMessage === "string" && customMessage.trim().length > 0
+                ? customMessage.trim().slice(0, 800)
+                : `🏋️ *IronCore Fitness • Membership Renewal Alert*\n\n` +
+                  `Hi *${safeName}*! 👋\n\n` +
+                  `Aapka *${safePlan}* subscription *${safeDueDate}* ko renew hone wala hai.\n\n` +
+                  `🔥 *Workout Streak:* *${safeStreak} Days Unbroken!*\n` +
+                  `Top 3 consistency leaderboard me bane rehne aur monthly rewards ke liye apna pass time par renew karein.\n\n` +
+                  `💳 *Renewal Amount:* ₹${renewalPrice}/month\n` +
+                  `⚡ *Payment:* Gym front desk par UPI scan karein ya instant renew karein.\n\n` +
+                  `Agar training ya membership pause/freeze karni ho toh yahan direct reply karein. Stay Strong! 💪`;
 
         console.log(`[Meta Reminder API] Admin dispatching verified alert to ${safeName} (+${recipientPhone})`);
 

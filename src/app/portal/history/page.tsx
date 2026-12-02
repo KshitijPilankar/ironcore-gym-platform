@@ -285,12 +285,40 @@ export default function WorkoutHistoryPage() {
         alert("💾 Workout progress saved as draft! You can resume it anytime from past sessions.");
     };
 
+    // Sync helper to persist completed workouts to Supabase via /api/workouts
+    const syncWorkoutToServer = (log: WorkoutLog) => {
+        try {
+            let memberPhone = "919004884885";
+            const storedActive = localStorage.getItem("ironcore_active_member");
+            if (storedActive) {
+                const parsed = JSON.parse(storedActive);
+                if (parsed?.phone) memberPhone = parsed.phone;
+            }
+            fetch("/api/workouts", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    id: log.id,
+                    memberPhone,
+                    date: log.date,
+                    split: log.split,
+                    muscleGroup: log.split,
+                    exercises: log.exercises,
+                    totalVolumeKg: log.totalVolumeKg,
+                }),
+            }).catch(() => {});
+        } catch {
+            // ignore
+        }
+    };
+
     // 2. Complete & Final Save Option
     const handleFinishAndSaveFinal = () => {
         const newLog = buildCurrentSessionPayload(true);
         const updated = [newLog, ...logs];
         setLogs(updated);
         localStorage.setItem("ironcore_workout_history", JSON.stringify(updated));
+        syncWorkoutToServer(newLog);
 
         setIsLiveActive(false);
         setIsPaused(false);
@@ -470,6 +498,7 @@ export default function WorkoutHistoryPage() {
         const updated = [newLog, ...logs];
         setLogs(updated);
         localStorage.setItem("ironcore_workout_history", JSON.stringify(updated));
+        syncWorkoutToServer(newLog);
         setShowQuickLogModal(false);
     };
 

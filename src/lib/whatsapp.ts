@@ -8,12 +8,14 @@ export async function sendWelcomeWhatsAppMessage({
     plan,
     amount,
     dueDate,
+    durationDays = 30,
 }: {
     phone: string;
     name: string;
     plan: string;
     amount: number;
     dueDate: string;
+    durationDays?: number;
 }): Promise<{ success: boolean; data?: any; error?: any }> {
     const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
     const token = process.env.WHATSAPP_ACCESS_TOKEN;
@@ -32,7 +34,7 @@ export async function sendWelcomeWhatsAppMessage({
         `📋 *Membership Pass Details:*\n` +
         `• Plan: *${plan}*\n` +
         `• Amount Paid: *₹${amount.toLocaleString('en-IN')}*\n` +
-        `• Valid Until: *${dueDate}* (30 Days Active)\n\n` +
+        `• Valid Until: *${dueDate}* (${durationDays} Days Active)\n\n` +
         `📲 *Athlete Portal Access:*\n` +
         `5,600+ 3D exercise guides, workout history, aur Snapchat-style streak leaderboard access karein yahan:\n` +
         `https://ironcore-gym-platform.vercel.app/portal\n\n` +

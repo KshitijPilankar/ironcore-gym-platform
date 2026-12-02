@@ -12,6 +12,17 @@ interface Member {
     dueDate: string;
     streakDays: number;
     status: "Due" | "Paid" | "Overdue";
+    lastVisitDate?: string;
+}
+
+interface AttendanceLog {
+    id: string;
+    memberPhone: string;
+    memberName: string;
+    date: string;
+    time: string;
+    batch: string;
+    method: string;
 }
 
 interface PaymentTx {
@@ -97,7 +108,8 @@ export default function GymAdminDashboard() {
     const router = useRouter();
     const [members, setMembers] = useState<Member[]>(DEFAULT_MEMBERS);
     const [payments, setPayments] = useState<PaymentTx[]>([]);
-    const [activeTab, setActiveTab] = useState<"members" | "payments">("members");
+    const [attendanceLogs, setAttendanceLogs] = useState<AttendanceLog[]>([]);
+    const [activeTab, setActiveTab] = useState<"members" | "payments" | "attendance" | "absent">("members");
     const [searchQuery, setSearchQuery] = useState("");
     const [sendingId, setSendingId] = useState<string | null>(null);
     const [sentId, setSentId] = useState<string | null>(null);
@@ -114,6 +126,7 @@ export default function GymAdminDashboard() {
         name: "",
         phone: "",
         plan: "Smart Athlete Pass",
+        durationId: "1m" as "1m" | "3m" | "12m",
         amount: "1999",
         mode: "Cash at Desk",
         notes: "",
@@ -127,6 +140,8 @@ export default function GymAdminDashboard() {
     const [isMounted, setIsMounted] = useState(false);
     const [isBulkSending, setIsBulkSending] = useState(false);
     const [bulkProgress, setBulkProgress] = useState<{ current: number; total: number } | null>(null);
+    const [isAbsentSending, setIsAbsentSending] = useState(false);
+    const [absentProgress, setAbsentProgress] = useState<{ current: number; total: number } | null>(null);
 
     // Form State
     const [newMember, setNewMember] = useState({
@@ -223,6 +238,16 @@ export default function GymAdminDashboard() {
                 setPayments(localPayments);
                 setMembers(initialMembers);
             });
+
+        // 5. Fetch attendance logs for Roz ki Report, Aaj ki Attendance, and 7-day chart
+        fetch("/api/attendance")
+            .then((r) => r.json())
+            .then((data) => {
+                if (data?.attendance && Array.isArray(data.attendance)) {
+                    setAttendanceLogs(data.attendance);
+                }
+            })
+            .catch(() => {});
     }, []);
 
     const updateMembersState = (updatedList: Member[]) => {
@@ -330,14 +355,23 @@ export default function GymAdminDashboard() {
         });
     };
 
+    const getDurationDaysAndPrice = (plan: string, durationId: "1m" | "3m" | "12m") => {
+        const isSmart = plan.toLowerCase().includes("smart") || plan.toLowerCase().includes("elite");
+        if (durationId === "3m") return { days: 90, label: "3 Mahine", price: isSmart ? "5499" : "3999" };
+        if (durationId === "12m") return { days: 365, label: "12 Mahine", price: isSmart ? "17999" : "12999" };
+        return { days: 30, label: "1 Mahina", price: isSmart ? "1999" : "1499" };
+    };
+
     const handleOpenCashModal = (member?: Member) => {
         if (member) {
+            const isSmart = member.plan.toLowerCase().includes("smart");
             setCashForm({
                 memberId: member.id,
                 name: member.name,
                 phone: member.phone,
-                plan: member.plan,
-                amount: member.plan.toLowerCase().includes("smart") ? "1999" : "1499",
+                plan: isSmart ? "Smart Athlete Pass" : "Standard Gym Plan",
+                durationId: "1m",
+                amount: isSmart ? "1999" : "1499",
                 mode: "Cash at Desk",
                 notes: "",
             });
@@ -347,6 +381,7 @@ export default function GymAdminDashboard() {
                 name: "",
                 phone: "",
                 plan: "Smart Athlete Pass",
+                durationId: "1m",
                 amount: "1999",
                 mode: "Cash at Desk",
                 notes: "",
@@ -363,20 +398,27 @@ export default function GymAdminDashboard() {
         const recipientPhone = `91${rawTen}`;
         const cleanAmount = parseFloat(cashForm.amount) || 0;
         const now = new Date();
-        const dueDate30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+        const { days: durationDays, label: durationLabel } = getDurationDaysAndPrice(
+            cashForm.plan,
+            cashForm.durationId
+        );
+        const dueDateDynamic = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000)
+            .toISOString()
+            .split("T")[0];
 
         // 1. Create Cash Payment Transaction
-        const cashTx: PaymentTx = {
+        const cashTx: PaymentTx & { durationDays?: number } = {
             id: `cash_${Date.now()}`,
             paymentId: `CASH_${Date.now().toString().slice(-6)}`,
             orderId: `desk_${Date.now().toString().slice(-6)}`,
             amount: cleanAmount,
-            planName: `${cashForm.plan} (${cashForm.mode})`,
+            planName: `${cashForm.plan} (${durationLabel} • ${cashForm.mode})`,
             memberPhone: recipientPhone,
             memberName: cashForm.name.trim(),
             date: now.toISOString().split("T")[0],
             time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
             status: `Captured (${cashForm.mode})`,
+            durationDays,
         };
 
         // 2. Append to payments list and save in localStorage
@@ -393,7 +435,7 @@ export default function GymAdminDashboard() {
             body: JSON.stringify(cashTx),
         }).catch(() => {});
 
-        // 4. Upsert/Update Member to Paid with 30-day dueDate
+        // 4. Upsert/Update Member to Paid with dynamic duration dueDate (preserving existing streakDays)
         let updatedMembersList = [...members];
         const matchIdx = updatedMembersList.findIndex(
             (m) =>
@@ -405,17 +447,17 @@ export default function GymAdminDashboard() {
             updatedMembersList[matchIdx] = {
                 ...updatedMembersList[matchIdx],
                 name: cashForm.name.trim() || updatedMembersList[matchIdx].name,
-                plan: cashForm.plan,
+                plan: `${cashForm.plan} (${durationLabel})`,
                 status: "Paid",
-                dueDate: dueDate30Days,
+                dueDate: dueDateDynamic,
             };
         } else {
             const newMemberRecord: Member = {
                 id: `mem-${Date.now()}`,
                 name: cashForm.name.trim(),
                 phone: recipientPhone,
-                plan: cashForm.plan,
-                dueDate: dueDate30Days,
+                plan: `${cashForm.plan} (${durationLabel})`,
+                dueDate: dueDateDynamic,
                 streakDays: 1,
                 status: "Paid",
             };
@@ -427,7 +469,7 @@ export default function GymAdminDashboard() {
         setIsCashModalOpen(false);
         setFeedbackToast({
             type: "success",
-            text: `✓ Recorded ₹${cleanAmount.toLocaleString("en-IN")} via ${cashForm.mode} for ${cashForm.name}. Membership marked Paid for 30 days!`,
+            text: `✓ Recorded ₹${cleanAmount.toLocaleString("en-IN")} via ${cashForm.mode} for ${cashForm.name}. Membership marked Paid for ${durationDays} days!`,
         });
     };
 
@@ -660,6 +702,127 @@ export default function GymAdminDashboard() {
         URL.revokeObjectURL(url);
     };
 
+    const getIstToday = () =>
+        new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Kolkata",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }).format(new Date());
+
+    const getDaysAbsent = (lastVisitDate?: string): number => {
+        if (!lastVisitDate) return 999;
+        try {
+            const todayStr = getIstToday();
+            const today = new Date(`${todayStr}T00:00:00`);
+            const visit = new Date(`${lastVisitDate}T00:00:00`);
+            return Math.max(0, Math.floor((today.getTime() - visit.getTime()) / (1000 * 60 * 60 * 24)));
+        } catch {
+            return 999;
+        }
+    };
+
+    const buildAbsentWhatsAppUrl = (m: Member) => {
+        const msg = `Hi ${m.name}! Sab theek? Aapka plan abhi baaki hai, kal milte hain gym mein! 💪🏋️`;
+        return `https://wa.me/${m.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(msg)}`;
+    };
+
+    const handleSendSingleAbsentMessage = async (m: Member) => {
+        setSendingId(m.id);
+        const reengageMsg = `Hi ${m.name}! Sab theek? Aapka plan abhi baaki hai, kal milte hain gym mein! 💪🏋️`;
+        const fallbackUrl = buildAbsentWhatsAppUrl(m);
+        try {
+            const res = await fetch("/api/whatsapp/send-reminder", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: m.name,
+                    phone: m.phone,
+                    plan: m.plan,
+                    dueDate: m.dueDate,
+                    streakDays: m.streakDays,
+                    customMessage: reengageMsg,
+                }),
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                setSentId(m.id);
+                setFeedbackToast({
+                    type: "success",
+                    text: `✓ Re-engagement message sent to ${m.name} via Meta Cloud API!`,
+                });
+                setTimeout(() => setSentId(null), 4000);
+            } else {
+                window.open(fallbackUrl, "_blank");
+                setFeedbackToast({
+                    type: "warning",
+                    text: `⚡ WhatsApp Web opened for ${m.name} with re-engagement message.`,
+                    actionUrl: fallbackUrl,
+                });
+            }
+        } catch {
+            window.open(fallbackUrl, "_blank");
+        } finally {
+            setSendingId(null);
+        }
+    };
+
+    const handleBulkReengageAbsent = async (targets: Member[]) => {
+        if (targets.length === 0) {
+            alert("Koi absent member (7+ days) nahi hai!");
+            return;
+        }
+        const confirmed = window.confirm(
+            `Send "Sab theek? Aapka plan abhi baaki hai, kal milte hain gym mein!" to ${targets.length} absent members?`
+        );
+        if (!confirmed) return;
+
+        setIsAbsentSending(true);
+        setAbsentProgress({ current: 0, total: targets.length });
+
+        let successCount = 0;
+        let fallbackCount = 0;
+
+        for (let i = 0; i < targets.length; i++) {
+            const m = targets[i];
+            setAbsentProgress({ current: i + 1, total: targets.length });
+            const reengageMsg = `Hi ${m.name}! Sab theek? Aapka plan abhi baaki hai, kal milte hain gym mein! 💪🏋️`;
+
+            try {
+                const res = await fetch("/api/whatsapp/send-reminder", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        name: m.name,
+                        phone: m.phone,
+                        plan: m.plan,
+                        dueDate: m.dueDate,
+                        streakDays: m.streakDays,
+                        customMessage: reengageMsg,
+                    }),
+                });
+                const data = await res.json();
+                if (res.ok && data.success) {
+                    successCount++;
+                } else {
+                    fallbackCount++;
+                    if (i === 0) window.open(buildAbsentWhatsAppUrl(m), "_blank");
+                }
+            } catch {
+                fallbackCount++;
+                if (i === 0) window.open(buildAbsentWhatsAppUrl(m), "_blank");
+            }
+            await new Promise((r) => setTimeout(r, 600));
+        }
+
+        setIsAbsentSending(false);
+        setAbsentProgress(null);
+        setFeedbackToast({
+            type: successCount > 0 ? "success" : "warning",
+            text: `✓ Churn Radar Dispatch Complete: ${successCount} sent via Meta API${fallbackCount > 0 ? `, ${fallbackCount} fallback via WhatsApp Web` : ""}.`,
+        });
+    };
+
     const filteredMembers = members.filter(
         (m) =>
             m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -674,7 +837,53 @@ export default function GymAdminDashboard() {
             (p.memberName && p.memberName.toLowerCase().includes(searchQuery.toLowerCase()))
     );
 
-    const totalOnlineRevenue = payments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    const istToday = isMounted ? getIstToday() : "";
+    const todayAttendance = attendanceLogs.filter((a) => a.date === istToday);
+    const todayMorningCount = todayAttendance.filter((a) => a.batch === "Morning").length;
+    const todayEveningCount = todayAttendance.filter((a) => a.batch === "Evening").length;
+
+    const absentMembers = members.filter((m) => getDaysAbsent(m.lastVisitDate) >= 7);
+    const filteredAbsentMembers = absentMembers.filter(
+        (m) =>
+            m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            m.phone.includes(searchQuery)
+    );
+
+    const isCashTx = (p: PaymentTx) =>
+        p.paymentId?.startsWith("CASH_") ||
+        (p.status || "").toLowerCase().includes("cash") ||
+        (p.status || "").toLowerCase().includes("desk");
+
+    const totalRevenue = payments.reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    const cashRevenue = payments.reduce((sum, p) => sum + (isCashTx(p) ? Number(p.amount) || 0 : 0), 0);
+    const onlineRevenue = totalRevenue - cashRevenue;
+    const todayRevenue = payments
+        .filter((p) => p.date === istToday)
+        .reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+
+    const pendingFeesAmount = members
+        .filter((m) => m.status === "Due" || m.status === "Overdue")
+        .reduce((sum, m) => sum + (m.plan.toLowerCase().includes("smart") ? 1999 : 1499), 0);
+
+    const sevenDayChartData = isMounted
+        ? Array.from({ length: 7 }).map((_, idx) => {
+              const offset = idx - 6;
+              const d = new Date(Date.now() + offset * 24 * 60 * 60 * 1000);
+              const iso = new Intl.DateTimeFormat("en-CA", {
+                  timeZone: "Asia/Kolkata",
+                  year: "numeric",
+                  month: "2-digit",
+                  day: "2-digit",
+              }).format(d);
+              const weekday = new Intl.DateTimeFormat("en-US", {
+                  timeZone: "Asia/Kolkata",
+                  weekday: "short",
+              }).format(d);
+              const count = attendanceLogs.filter((a) => a.date === iso).length;
+              return { iso, weekday, count, isToday: offset === 0 };
+          })
+        : [];
+    const maxChartCount = Math.max(1, ...sevenDayChartData.map((d) => d.count));
 
     if (!isMounted) return null;
 
@@ -777,50 +986,116 @@ export default function GymAdminDashboard() {
                     </div>
                 )}
 
-                {/* Top Metric Cards: 4-Column Responsive Grid */}
+                {/* Roz ki Report — Real-Time KPIs (Zero Hardcoded Offsets) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
-                        <span className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
-                            Active Members
-                        </span>
-                        <div className="text-3xl font-extrabold text-white mt-1">
-                            {145 + members.length}
-                        </div>
-                    </div>
-
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
-                        <span className="text-[11px] font-semibold tracking-wider text-amber-500 uppercase">
-                            Renewals Due
-                        </span>
-                        <div className="text-3xl font-extrabold text-white mt-1">
-                            {members.filter((m) => m.status === "Due" || m.status === "Overdue").length}
-                        </div>
-                    </div>
-
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
-                        <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
-                            Smart Pass Ratio
-                        </span>
-                        <div className="text-3xl font-extrabold text-white mt-1">
-                            {members.filter((m) => m.plan.includes("Smart")).length + 65}
-                        </div>
-                    </div>
-
+                    {/* KPI 1: Collections & Cash vs Online Split */}
                     <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm relative overflow-hidden">
                         <div className="flex items-center justify-between">
                             <span className="text-[11px] font-semibold tracking-wider text-[#00ff87] uppercase">
-                                Razorpay Revenue
+                                Roz ki Report • Collections
                             </span>
                             <span className="flex items-center gap-1 text-[9px] font-mono text-[#00ff87] bg-[#00ff87]/10 px-2 py-0.5 rounded-full border border-[#00ff87]/20">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" /> Live
                             </span>
                         </div>
                         <div className="text-3xl font-extrabold text-white mt-1 font-mono">
-                            ₹{totalOnlineRevenue.toLocaleString("en-IN")}
+                            ₹{totalRevenue.toLocaleString("en-IN")}
                         </div>
-                        <span className="text-[10px] text-zinc-500 mt-0.5 block font-mono">
-                            {payments.length} verified transactions
+                        <div className="text-[10px] text-zinc-400 mt-1.5 font-mono flex items-center justify-between gap-2 border-t border-zinc-800/80 pt-1.5">
+                            <span>💳 Online: ₹{onlineRevenue.toLocaleString("en-IN")}</span>
+                            <span>💵 Cash: ₹{cashRevenue.toLocaleString("en-IN")}</span>
+                        </div>
+                        <span className="text-[10px] text-[#00ff87] mt-0.5 block font-mono">
+                            Today: ₹{todayRevenue.toLocaleString("en-IN")} • {payments.length} tx
                         </span>
+                    </div>
+
+                    {/* KPI 2: Pending Fees (Due + Overdue) */}
+                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
+                        <span className="text-[11px] font-semibold tracking-wider text-amber-500 uppercase">
+                            Pending Fees (Baaki)
+                        </span>
+                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
+                            ₹{pendingFeesAmount.toLocaleString("en-IN")}
+                        </div>
+                        <span className="text-[10px] text-zinc-400 mt-1.5 block font-mono">
+                            {members.filter((m) => m.status === "Due" || m.status === "Overdue").length} due / overdue athletes
+                        </span>
+                    </div>
+
+                    {/* KPI 3: Aaj ki Attendance */}
+                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
+                        <span className="text-[11px] font-semibold tracking-wider text-sky-400 uppercase">
+                            Aaj ki Attendance
+                        </span>
+                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
+                            {todayAttendance.length} <span className="text-sm font-normal text-zinc-400">check-ins</span>
+                        </div>
+                        <div className="text-[10px] text-zinc-400 mt-1.5 font-mono flex items-center gap-3">
+                            <span className="text-amber-300">☀️ Morning: {todayMorningCount}</span>
+                            <span className="text-indigo-300">🌙 Evening: {todayEveningCount}</span>
+                        </div>
+                    </div>
+
+                    {/* KPI 4: Real Active Roster & Absent Radar */}
+                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
+                        <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
+                            Total Roster &amp; Smart Pass
+                        </span>
+                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
+                            {members.length}{" "}
+                            <span className="text-sm font-normal text-zinc-400">
+                                ({members.filter((m) => m.plan.toLowerCase().includes("smart")).length} Smart)
+                            </span>
+                        </div>
+                        <span className="text-[10px] text-red-400 mt-1.5 block font-mono">
+                            🚨 {absentMembers.length} gayab members (7+ days absent)
+                        </span>
+                    </div>
+                </div>
+
+                {/* 7-Day Attendance Bar Chart */}
+                <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
+                                <span>📊</span> 7-Day Gym Footfall Trend
+                            </h3>
+                            <p className="text-[11px] text-zinc-400">
+                                Daily verified QR Gate &amp; Athlete Portal check-ins across the last 7 days
+                            </p>
+                        </div>
+                        <span className="text-[10px] font-mono text-[#00ff87] bg-[#00ff87]/10 border border-[#00ff87]/20 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                            {attendanceLogs.length} Total Logged Visits
+                        </span>
+                    </div>
+
+                    <div className="grid grid-cols-7 gap-2 sm:gap-4 items-end h-32 pt-4 px-1 border-t border-zinc-800/60">
+                        {sevenDayChartData.map((bar) => {
+                            const heightPct = Math.max(12, Math.round((bar.count / maxChartCount) * 100));
+                            return (
+                                <div key={bar.iso} className="flex flex-col items-center gap-1.5 h-full justify-end">
+                                    <span className="text-[10px] font-mono font-bold text-zinc-300">
+                                        {bar.count}
+                                    </span>
+                                    <div className="w-full max-w-[42px] bg-[#1b1c20] rounded-t-lg h-20 flex items-end overflow-hidden border border-zinc-800/80">
+                                        <div
+                                            className={`w-full rounded-t-md transition-all duration-500 ${
+                                                bar.isToday ? "bg-[#00ff87]" : "bg-emerald-500/50"
+                                            }`}
+                                            style={{ height: `${heightPct}%` }}
+                                        />
+                                    </div>
+                                    <span
+                                        className={`text-[10px] font-mono ${
+                                            bar.isToday ? "text-[#00ff87] font-bold" : "text-zinc-500"
+                                        }`}
+                                    >
+                                        {bar.isToday ? "Today" : bar.weekday}
+                                    </span>
+                                </div>
+                            );
+                        })}
                     </div>
                 </div>
 
@@ -831,23 +1106,43 @@ export default function GymAdminDashboard() {
                         <div className="flex items-center gap-2 flex-wrap">
                             <button
                                 onClick={() => setActiveTab("members")}
-                                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     activeTab === "members"
                                         ? "bg-[#1b1c20] text-[#00ff87] border border-[#00ff87]/40 shadow-sm"
                                         : "text-zinc-400 hover:text-white"
                                 }`}
                             >
-                                <span>🛡️ Member Renewals ({filteredMembers.length})</span>
+                                <span>🛡️ Members ({filteredMembers.length})</span>
+                            </button>
+                            <button
+                                onClick={() => setActiveTab("attendance")}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                                    activeTab === "attendance"
+                                        ? "bg-[#1b1c20] text-[#00ff87] border border-[#00ff87]/40 shadow-sm"
+                                        : "text-zinc-400 hover:text-white"
+                                }`}
+                            >
+                                <span>📋 Aaj ki Attendance ({todayAttendance.length})</span>
+                            </button>
+                            <button
+                                onClick={() => setActiveTab("absent")}
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                                    activeTab === "absent"
+                                        ? "bg-[#1b1c20] text-red-400 border border-red-500/40 shadow-sm"
+                                        : "text-zinc-400 hover:text-white"
+                                }`}
+                            >
+                                <span>🚨 Gayab Members (7+ Days) ({absentMembers.length})</span>
                             </button>
                             <button
                                 onClick={() => setActiveTab("payments")}
-                                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+                                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     activeTab === "payments"
                                         ? "bg-[#1b1c20] text-[#00ff87] border border-[#00ff87]/40 shadow-sm"
                                         : "text-zinc-400 hover:text-white"
                                 }`}
                             >
-                                <span>💳 Razorpay Collections ({payments.length})</span>
+                                <span>💳 Collections ({payments.length})</span>
                                 <span className="w-2 h-2 rounded-full bg-[#00ff87] animate-pulse" />
                             </button>
                         </div>
@@ -892,6 +1187,30 @@ export default function GymAdminDashboard() {
                                 </>
                             )}
 
+                            {activeTab === "absent" && (
+                                <button
+                                    onClick={() => handleBulkReengageAbsent(filteredAbsentMembers)}
+                                    disabled={isAbsentSending || filteredAbsentMembers.length === 0}
+                                    className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 shadow-sm ${
+                                        isAbsentSending
+                                            ? "bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed"
+                                            : "bg-[#00ff87] hover:bg-[#00e57a] text-black cursor-pointer active:scale-95"
+                                    }`}
+                                >
+                                    {isAbsentSending ? (
+                                        <>
+                                            <span className="animate-spin text-xs">🌀</span>
+                                            <span>Messaging ({absentProgress?.current}/{absentProgress?.total})...</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <span>📲</span>
+                                            <span>Sabko Message Bhejo ({filteredAbsentMembers.length})</span>
+                                        </>
+                                    )}
+                                </button>
+                            )}
+
                             {activeTab === "payments" && (
                                 <button
                                     onClick={handleExportRevenueCSV}
@@ -904,16 +1223,16 @@ export default function GymAdminDashboard() {
                             )}
 
                             {/* Search Input */}
-                            <div className="relative w-full sm:w-56">
+                            <div className="relative w-full sm:w-52">
                                 <span className="absolute left-3 top-2 text-zinc-500 text-xs">
                                     🔍
                                 </span>
                                 <input
                                     type="text"
                                     placeholder={
-                                        activeTab === "members"
-                                            ? "Search member name..."
-                                            : "Search payment..."
+                                        activeTab === "payments"
+                                            ? "Search payment..."
+                                            : "Search member name..."
                                     }
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -1079,8 +1398,192 @@ export default function GymAdminDashboard() {
                                 </tbody>
                             </table>
                         </div>
+                    ) : activeTab === "attendance" ? (
+                        /* Active Tab View: Aaj ki Attendance (Today's Register + Morning/Evening Split) */
+                        <div className="space-y-4">
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div className="bg-[#1b1c20] border border-zinc-800/80 rounded-xl p-4 flex items-center justify-between">
+                                    <div>
+                                        <span className="text-[10px] font-bold uppercase text-zinc-400 block">
+                                            Today&apos;s Total Check-Ins
+                                        </span>
+                                        <span className="text-2xl font-black text-white font-mono">
+                                            {todayAttendance.length}
+                                        </span>
+                                    </div>
+                                    <span className="text-xl">📋</span>
+                                </div>
+                                <div className="bg-[#1b1c20] border border-amber-500/20 rounded-xl p-4 flex items-center justify-between">
+                                    <div>
+                                        <span className="text-[10px] font-bold uppercase text-amber-400 block">
+                                            Morning Batch (&lt;12 PM)
+                                        </span>
+                                        <span className="text-2xl font-black text-amber-300 font-mono">
+                                            {todayMorningCount}
+                                        </span>
+                                    </div>
+                                    <span className="text-xl">☀️</span>
+                                </div>
+                                <div className="bg-[#1b1c20] border border-indigo-500/20 rounded-xl p-4 flex items-center justify-between">
+                                    <div>
+                                        <span className="text-[10px] font-bold uppercase text-indigo-400 block">
+                                            Evening Batch (12 PM+)
+                                        </span>
+                                        <span className="text-2xl font-black text-indigo-300 font-mono">
+                                            {todayEveningCount}
+                                        </span>
+                                    </div>
+                                    <span className="text-xl">🌙</span>
+                                </div>
+                            </div>
+
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left text-xs">
+                                    <thead>
+                                        <tr className="text-zinc-500 border-b border-zinc-800/80 pb-2">
+                                            <th className="py-3 font-medium">Athlete</th>
+                                            <th className="py-3 font-medium">Date (IST)</th>
+                                            <th className="py-3 font-medium">Entry Time</th>
+                                            <th className="py-3 font-medium">Batch</th>
+                                            <th className="py-3 font-medium text-right">Method</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-zinc-800/50">
+                                        {todayAttendance.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={5} className="py-8 text-center text-zinc-500 font-mono">
+                                                    Aaj abhi tak koi gate check-in record nahi hua hai.
+                                                </td>
+                                            </tr>
+                                        ) : (
+                                            todayAttendance
+                                                .filter(
+                                                    (a) =>
+                                                        a.memberName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                                        a.memberPhone.includes(searchQuery)
+                                                )
+                                                .map((att) => (
+                                                    <tr key={att.id} className="hover:bg-[#1a1b1f]/60 transition-colors">
+                                                        <td className="py-3.5 font-semibold text-zinc-100">
+                                                            <div>{att.memberName}</div>
+                                                            <div className="text-[10px] font-mono font-normal text-zinc-500">
+                                                                +{att.memberPhone}
+                                                            </div>
+                                                        </td>
+                                                        <td className="py-3.5 font-mono text-zinc-400">{att.date}</td>
+                                                        <td className="py-3.5 font-mono text-[#00ff87] font-bold">{att.time}</td>
+                                                        <td className="py-3.5">
+                                                            <span
+                                                                className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase ${
+                                                                    att.batch === "Morning"
+                                                                        ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                                                                        : "bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                                                                }`}
+                                                            >
+                                                                {att.batch}
+                                                            </span>
+                                                        </td>
+                                                        <td className="py-3.5 text-right font-mono text-zinc-400">
+                                                            {att.method}
+                                                        </td>
+                                                    </tr>
+                                                ))
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    ) : activeTab === "absent" ? (
+                        /* Active Tab View: Gayab Members (7+ Days Churn Radar) */
+                        <div className="space-y-3">
+                            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span>
+                                    🚨 Athletes listed below have not visited in <strong>7+ days</strong>. Tap &quot;Sabko Message Bhejo&quot; to send a warm WhatsApp check-in!
+                                </span>
+                                <span className="text-[10px] font-mono text-red-300">
+                                    Message: &quot;Sab theek? Aapka plan abhi baaki hai, kal milte hain gym mein!&quot;
+                                </span>
+                            </div>
+
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-left text-xs">
+                                    <thead>
+                                        <tr className="text-zinc-500 border-b border-zinc-800/80 pb-2">
+                                            <th className="py-3 font-medium">Athlete</th>
+                                            <th className="py-3 font-medium">Last Visit</th>
+                                            <th className="py-3 font-medium">Absent For</th>
+                                            <th className="py-3 font-medium">Plan &amp; Status</th>
+                                            <th className="py-3 font-medium text-right">Re-Engage</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-zinc-800/50">
+                                        {filteredAbsentMembers.length === 0 ? (
+                                            <tr>
+                                                <td colSpan={5} className="py-8 text-center text-[#00ff87] font-mono">
+                                                    🎉 Sabhi members active hain! Koi 7+ din se gayab nahi hai.
+                                                </td>
+                                            </tr>
+                                        ) : (
+                                            filteredAbsentMembers.map((m) => {
+                                                const daysAbsent = getDaysAbsent(m.lastVisitDate);
+                                                const isSending = sendingId === m.id;
+                                                const isSent = sentId === m.id;
+                                                return (
+                                                    <tr key={m.id} className="hover:bg-[#1a1b1f]/60 transition-colors">
+                                                        <td className="py-3.5 font-semibold text-zinc-100">
+                                                            <div>{m.name}</div>
+                                                            <div className="text-[10px] font-mono font-normal text-zinc-500">
+                                                                +{m.phone}
+                                                            </div>
+                                                        </td>
+                                                        <td className="py-3.5 font-mono text-zinc-400">
+                                                            {m.lastVisitDate || "Never Recorded"}
+                                                        </td>
+                                                        <td className="py-3.5">
+                                                            <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-red-500/15 text-red-400 border border-red-500/30">
+                                                                {daysAbsent >= 999 ? "7+ Days" : `${daysAbsent} Days Absent`}
+                                                            </span>
+                                                        </td>
+                                                        <td className="py-3.5">
+                                                            <span className="text-zinc-300 font-mono mr-2">{m.plan}</span>
+                                                            <span className="text-[10px] font-mono uppercase text-zinc-400">
+                                                                [{m.status}]
+                                                            </span>
+                                                        </td>
+                                                        <td className="py-3.5 text-right">
+                                                            <div className="flex items-center justify-end gap-1.5">
+                                                                <button
+                                                                    onClick={() => handleSendSingleAbsentMessage(m)}
+                                                                    disabled={isSending}
+                                                                    className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
+                                                                        isSent
+                                                                            ? "bg-[#00ff87]/20 text-[#00ff87] border border-[#00ff87]"
+                                                                            : "bg-[#00ff87]/10 hover:bg-[#00ff87]/20 text-[#00ff87] border border-[#00ff87]/30"
+                                                                    }`}
+                                                                >
+                                                                    {isSending ? "Sending..." : isSent ? "✓ Sent" : "💬 Message Bhejo"}
+                                                                </button>
+                                                                <a
+                                                                    href={buildAbsentWhatsAppUrl(m)}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="px-2 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#252830] text-zinc-400 hover:text-[#00ff87] border border-zinc-800 text-xs font-semibold"
+                                                                    title="Open WhatsApp Web"
+                                                                >
+                                                                    📱 WA
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     ) : (
-                        /* Active Tab View: Razorpay Online Collections Table */
+                        /* Active Tab View: Razorpay Online & Cash Collections Table */
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
                                 <thead>
@@ -1478,7 +1981,7 @@ export default function GymAdminDashboard() {
                                     <span>💵</span> Record Cash / Desk Payment
                                 </h3>
                                 <p className="text-[11px] text-zinc-400 mt-0.5">
-                                    Record counter collection & immediately activate membership for 30 days.
+                                    Record counter collection &amp; activate membership for {getDurationDaysAndPrice(cashForm.plan, cashForm.durationId).days} days.
                                 </p>
                             </div>
                             <button
@@ -1559,7 +2062,7 @@ export default function GymAdminDashboard() {
                                 </div>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-zinc-400 mb-1 font-medium">
                                         Plan Tier
@@ -1568,10 +2071,11 @@ export default function GymAdminDashboard() {
                                         value={cashForm.plan}
                                         onChange={(e) => {
                                             const p = e.target.value;
+                                            const { price } = getDurationDaysAndPrice(p, cashForm.durationId);
                                             setCashForm({
                                                 ...cashForm,
                                                 plan: p,
-                                                amount: p.includes("Smart") ? "1999" : "1499",
+                                                amount: price,
                                             });
                                         }}
                                         className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
@@ -1582,6 +2086,31 @@ export default function GymAdminDashboard() {
                                     </select>
                                 </div>
 
+                                <div>
+                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                        Duration (Validity)
+                                    </label>
+                                    <select
+                                        value={cashForm.durationId}
+                                        onChange={(e) => {
+                                            const dur = e.target.value as "1m" | "3m" | "12m";
+                                            const { price } = getDurationDaysAndPrice(cashForm.plan, dur);
+                                            setCashForm({
+                                                ...cashForm,
+                                                durationId: dur,
+                                                amount: price,
+                                            });
+                                        }}
+                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    >
+                                        <option value="1m">1 Mahina (30 Days)</option>
+                                        <option value="3m">3 Mahine (90 Days)</option>
+                                        <option value="12m">12 Mahine (365 Days)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label className="block text-zinc-400 mb-1 font-medium">
                                         Payment Method
@@ -1638,7 +2167,7 @@ export default function GymAdminDashboard() {
                                     className="px-4 py-2.5 rounded-lg bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold transition-colors shadow-lg shadow-[#00ff87]/20 flex items-center gap-1.5 cursor-pointer"
                                 >
                                     <span>✓</span>
-                                    <span>Confirm Collection & Activate (30 Days)</span>
+                                    <span>Confirm Collection &amp; Activate ({getDurationDaysAndPrice(cashForm.plan, cashForm.durationId).days} Days)</span>
                                 </button>
                             </div>
                         </form>

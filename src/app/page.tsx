@@ -10,6 +10,10 @@ export default function GymHomePage() {
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [claimed, setClaimed] = useState(false);
+  const [selectedTierId, setSelectedTierId] = useState<"1m" | "3m" | "12m">("1m");
+
+  const activeTier =
+    currentGym.durationTiers.find((t) => t.id === selectedTierId) || currentGym.durationTiers[0];
 
   const handleFreePass = (e: React.FormEvent) => {
     e.preventDefault();
@@ -184,31 +188,69 @@ export default function GymHomePage() {
 
         {/* Pricing Cards */}
         <section className="px-6 py-16 max-w-5xl mx-auto">
-          <h2 className="text-3xl font-black text-center mb-10 tracking-tight uppercase">Membership Plans</h2>
+          <h2 className="text-3xl font-black text-center mb-4 tracking-tight uppercase">Membership Plans</h2>
+          <p className="text-xs text-neutral-400 text-center mb-6">
+            Select duration below — apply coupon <span className="text-emerald-400 font-mono font-bold">IRON10</span> at checkout for 10% OFF!
+          </p>
+
+          {/* Duration Tier Selector (1M / 3M / 12M) */}
+          <div className="flex items-center justify-center gap-2 mb-10 flex-wrap">
+            {currentGym.durationTiers.map((tier) => {
+              const active = tier.id === selectedTierId;
+              return (
+                <button
+                  key={tier.id}
+                  type="button"
+                  onClick={() => setSelectedTierId(tier.id)}
+                  className={`relative px-4 py-2.5 rounded-xl text-xs font-bold transition-all border cursor-pointer flex items-center gap-2 ${
+                    active
+                      ? "bg-emerald-500 text-black border-emerald-400 shadow-lg shadow-emerald-500/20"
+                      : "bg-neutral-900 text-neutral-300 border-neutral-800 hover:border-neutral-700"
+                  }`}
+                >
+                  <span>{tier.label}</span>
+                  <span className={`text-[10px] font-mono ${active ? "text-black/80" : "text-neutral-500"}`}>
+                    ({tier.days}d)
+                  </span>
+                  {tier.badge && (
+                    <span
+                      className={`text-[9px] uppercase font-black px-1.5 py-0.5 rounded-full ${
+                        active ? "bg-black text-emerald-400" : "bg-emerald-500/15 text-emerald-400"
+                      }`}
+                    >
+                      {tier.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
             {/* Basic */}
             <div className="p-8 rounded-2xl bg-neutral-900 border border-neutral-800 flex flex-col justify-between">
               <div>
                 <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Standard Gym</span>
                 <div className="mt-3 flex items-baseline gap-1">
-                  <span className="text-4xl font-black">₹{currentGym.pricing.standard}</span>
-                  <span className="text-neutral-500 text-sm">/month</span>
+                  <span className="text-4xl font-black">₹{activeTier.standardPrice.toLocaleString("en-IN")}</span>
+                  <span className="text-neutral-500 text-sm">/ {activeTier.label}</span>
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-neutral-300">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Full Gym Equipment Access</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Locker & Shower Facility</li>
-                  <li className="flex items-center gap-2 text-neutral-600"><CheckCircle2 className="w-4 h-4" /> Digital App & Streak Leaderboard</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Locker &amp; Shower Facility</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> QR Gate Attendance ({activeTier.days} Days)</li>
                 </ul>
               </div>
 
               {/* Razorpay Integrated Button - Standard Plan */}
               <RazorpayPaymentBtn
-                amount={1}
-                planName="Standard Gym Plan"
-                buttonText="Get Started (Pay Now)"
+                amount={activeTier.standardPrice}
+                planName={`Standard Gym Plan (${activeTier.label})`}
+                durationDays={activeTier.days}
+                buttonText={`Get Started • ₹${activeTier.standardPrice.toLocaleString("en-IN")}`}
                 memberPhone={phone}
                 memberName={name}
-                className="mt-8 w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-bold transition text-center text-white disabled:opacity-50"
+                className="mt-8 w-full py-3 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-sm font-bold transition text-center text-white disabled:opacity-50 cursor-pointer"
               />
             </div>
 
@@ -220,25 +262,26 @@ export default function GymHomePage() {
               <div>
                 <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">Smart Athlete Pass</span>
                 <div className="mt-3 flex items-baseline gap-1">
-                  <span className="text-4xl font-black">₹{currentGym.pricing.smartPass}</span>
-                  <span className="text-neutral-500 text-sm">/month</span>
+                  <span className="text-4xl font-black">₹{activeTier.smartPrice.toLocaleString("en-IN")}</span>
+                  <span className="text-neutral-500 text-sm">/ {activeTier.label}</span>
                 </div>
                 <ul className="mt-6 space-y-3 text-sm text-neutral-300">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Everything in Standard Gym</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Official openGym App Sync</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> 5,600+ Guided Exercise Library</li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Streak Rewards & Monthly Supplements</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Streak Rewards &amp; Monthly Supplements</li>
                 </ul>
               </div>
 
               {/* Razorpay Integrated Button - Smart Athlete Pass */}
               <RazorpayPaymentBtn
-                amount={1999}
-                planName="Smart Athlete Pass"
-                buttonText="Join Smart Pass (Pay Now)"
+                amount={activeTier.smartPrice}
+                planName={`Smart Athlete Pass (${activeTier.label})`}
+                durationDays={activeTier.days}
+                buttonText={`Join Smart Pass • ₹${activeTier.smartPrice.toLocaleString("en-IN")}`}
                 memberPhone={phone}
                 memberName={name}
-                className="mt-8 w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50"
+                className="mt-8 w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black text-sm font-bold transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 disabled:opacity-50 cursor-pointer"
               />
             </div>
           </div>

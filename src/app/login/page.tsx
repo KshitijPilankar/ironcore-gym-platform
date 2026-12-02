@@ -104,28 +104,43 @@ export default function MemberLoginPage() {
             const data = await res.json();
 
             if (res.ok && data.success) {
-                const storedMembers = localStorage.getItem("ironcore_members_db");
                 let membersList: Member[] = [];
 
-                if (storedMembers) {
-                    try {
-                        membersList = JSON.parse(storedMembers);
-                    } catch {
-                        membersList = [];
+                // 1. Fetch live DB roster so fresh devices get real Paid status & dueDate
+                try {
+                    const dbRes = await fetch("/api/members");
+                    const dbData = await dbRes.json();
+                    if (dbRes.ok && Array.isArray(dbData?.members) && dbData.members.length > 0) {
+                        membersList = dbData.members;
+                        localStorage.setItem("ironcore_members_db", JSON.stringify(membersList));
+                    }
+                } catch {
+                    // fallback to localStorage if API fetch fails
+                }
+
+                if (membersList.length === 0) {
+                    const storedMembers = localStorage.getItem("ironcore_members_db");
+                    if (storedMembers) {
+                        try {
+                            membersList = JSON.parse(storedMembers);
+                        } catch {
+                            membersList = [];
+                        }
                     }
                 }
 
-                const matchedMember = membersList.find(
-                    (m) => m.phone.includes(cleanPhone) || cleanPhone.includes(m.phone.slice(-10))
-                );
+                const matchedMember = membersList.find((m) => {
+                    const mClean = (m.phone || "").replace(/[^0-9]/g, "").slice(-10);
+                    return mClean === cleanPhone;
+                });
 
                 const activeUser: Member = matchedMember || {
-                    id: `mem-${Date.now()}`,
+                    id: `mem_91${cleanPhone}`,
                     name: cleanPhone.endsWith("84885") ? "Kshitij Pilankar" : "Athlete Member",
                     phone: `91${cleanPhone}`,
-                    plan: "Smart Pass",
+                    plan: "Smart Athlete Pass",
                     dueDate: "2026-11-20",
-                    streakDays: 2,
+                    streakDays: 1,
                     status: "Due",
                 };
 

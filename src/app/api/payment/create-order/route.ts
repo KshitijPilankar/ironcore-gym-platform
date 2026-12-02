@@ -14,7 +14,7 @@ function getRazorpayClient() {
 
 export async function POST(req: Request) {
     try {
-        const { amount, memberId, planName, memberName, memberPhone } = await req.json();
+        const { amount, memberId, planName, memberName, memberPhone, durationDays, promoCode } = await req.json();
 
         // String me se comma (,) ya symbols hatakar clean number nikalna
         const parsedAmount = typeof amount === 'string'
@@ -36,6 +36,8 @@ export async function POST(req: Request) {
                 memberName: memberName || 'Athlete Member',
                 memberPhone: memberPhone || '',
                 planName: planName || 'Gym Membership',
+                durationDays: String(Number(durationDays) || 30),
+                promoCode: promoCode || '',
             },
         };
 

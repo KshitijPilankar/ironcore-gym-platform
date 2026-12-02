@@ -2,10 +2,12 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { currentGym } from '@/gymConfig';
 
 interface PaymentProps {
     amount: number;
     planName: string;
+    durationDays?: number;
     memberId?: string;
     memberPhone?: string;
     memberName?: string;
@@ -19,6 +21,7 @@ interface PaymentReceipt {
     orderId?: string;
     planName: string;
     amount: number;
+    durationDays: number;
     memberName?: string;
     memberPhone?: string;
     date: string;
@@ -28,6 +31,7 @@ interface PaymentReceipt {
 export default function RazorpayPaymentBtn({
     amount,
     planName,
+    durationDays = 30,
     memberId = 'member_direct',
     memberPhone = '',
     memberName = '',
@@ -41,10 +45,13 @@ export default function RazorpayPaymentBtn({
     const [countdown, setCountdown] = useState<number>(3);
     const [copied, setCopied] = useState(false);
 
-    // Pre-checkout modal state for missing name/phone
+    // Pre-checkout modal state (Name, Phone & Optional Promo Code)
     const [showPreModal, setShowPreModal] = useState(false);
     const [inputName, setInputName] = useState('');
     const [inputPhone, setInputPhone] = useState('');
+    const [promoInput, setPromoInput] = useState('');
+    const [appliedPromo, setAppliedPromo] = useState<{ code: string; discountPercent: number } | null>(null);
+    const [promoFeedback, setPromoFeedback] = useState('');
     const [preModalError, setPreModalError] = useState('');
 
     // Auto-redirect to /portal once payment is confirmed
@@ -77,6 +84,29 @@ export default function RazorpayPaymentBtn({
         });
     };
 
+    const computePayableAmount = (base: number, promo: { code: string; discountPercent: number } | null) => {
+        if (!promo) return base;
+        const discounted = Math.round(base * (1 - promo.discountPercent / 100));
+        return Math.max(1, discounted);
+    };
+
+    const handleApplyPromo = () => {
+        const cleanCode = promoInput.trim().toUpperCase();
+        if (!cleanCode) {
+            setAppliedPromo(null);
+            setPromoFeedback('');
+            return;
+        }
+        const match = currentGym.promoCodes?.[cleanCode];
+        if (match) {
+            setAppliedPromo({ code: match.code, discountPercent: match.discountPercent });
+            setPromoFeedback(`✓ ${match.code} applied: ${match.discountPercent}% OFF!`);
+        } else {
+            setAppliedPromo(null);
+            setPromoFeedback('Invalid promo code. Try IRON10.');
+        }
+    };
+
     // User clicks the main pay button
     const handleButtonClick = () => {
         const cleanPhone = (memberPhone || '').replace(/[^0-9]/g, '');
@@ -92,7 +122,7 @@ export default function RazorpayPaymentBtn({
             return;
         }
 
-        initiateRazorpay(memberName.trim(), rawTen);
+        initiateRazorpay(memberName.trim(), rawTen, computePayableAmount(amount, appliedPromo), appliedPromo?.code || '');
     };
 
     // Submit handler from pre-checkout modal
@@ -113,11 +143,17 @@ export default function RazorpayPaymentBtn({
             return;
         }
 
+        const finalPayable = computePayableAmount(amount, appliedPromo);
         setShowPreModal(false);
-        initiateRazorpay(trimmedName, rawTen);
+        initiateRazorpay(trimmedName, rawTen, finalPayable, appliedPromo?.code || '');
     };
 
-    const initiateRazorpay = async (finalName: string, finalTenDigitPhone: string) => {
+    const initiateRazorpay = async (
+        finalName: string,
+        finalTenDigitPhone: string,
+        payableAmount: number,
+        promoCodeApplied: string
+    ) => {
         setLoading(true);
 
         const res = await loadRazorpayScript();
@@ -134,9 +170,11 @@ export default function RazorpayPaymentBtn({
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    amount,
+                    amount: payableAmount,
                     memberId,
                     planName,
+                    durationDays,
+                    promoCode: promoCodeApplied,
                     memberName: finalName,
                     memberPhone: recipientPhone,
                 }),
@@ -150,7 +188,7 @@ export default function RazorpayPaymentBtn({
                 amount: orderData.amount,
                 currency: orderData.currency,
                 name: 'IronCore Fitness',
-                description: `Subscription: ${planName}`,
+                description: `${planName} (${durationDays} Days)`,
                 order_id: orderData.orderId,
                 prefill: {
                     name: finalName,
@@ -160,19 +198,24 @@ export default function RazorpayPaymentBtn({
                     memberName: finalName,
                     memberPhone: recipientPhone,
                     planName,
+                    durationDays: String(durationDays),
+                    promoCode: promoCodeApplied,
                 },
                 theme: {
                     color: '#00ff87',
                 },
                 handler: function (response: any) {
                     const now = new Date();
-                    const due30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                    const dueDateDynamic = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000)
+                        .toISOString()
+                        .split('T')[0];
 
                     const paymentRecord: PaymentReceipt = {
                         paymentId: response.razorpay_payment_id || `pay_${Date.now()}`,
                         orderId: response.razorpay_order_id || orderData.orderId,
                         planName,
-                        amount: Number(amount),
+                        amount: Number(payableAmount),
+                        durationDays,
                         memberName: finalName,
                         memberPhone: recipientPhone,
                         date: now.toISOString().split('T')[0],
@@ -181,20 +224,6 @@ export default function RazorpayPaymentBtn({
 
                     // 1. Post-Payment Member Auto-Provisioning & Linking
                     try {
-                        const activeUser = {
-                            id: `mem-${Date.now()}`,
-                            name: finalName,
-                            phone: recipientPhone,
-                            plan: planName,
-                            dueDate: due30Days,
-                            streakDays: 1,
-                            status: 'Paid' as const,
-                        };
-
-                        localStorage.setItem('ironcore_active_member', JSON.stringify(activeUser));
-                        localStorage.setItem('ironcore_member_session', 'authenticated');
-
-                        // 2. Upsert into CRM members roster
                         const storedMembers = localStorage.getItem('ironcore_members_db');
                         let membersList: any[] = [];
                         if (storedMembers) {
@@ -213,21 +242,31 @@ export default function RazorpayPaymentBtn({
                                     finalTenDigitPhone.includes(m.phone.replace(/[^0-9]/g, '').slice(-10)))
                         );
 
+                        const existingStreak = matchIdx >= 0 ? membersList[matchIdx].streakDays || 1 : 1;
+
+                        const activeUser = {
+                            ...(matchIdx >= 0 ? membersList[matchIdx] : {}),
+                            id: matchIdx >= 0 ? membersList[matchIdx].id : `mem_${recipientPhone}`,
+                            name: finalName,
+                            phone: recipientPhone,
+                            plan: planName,
+                            dueDate: dueDateDynamic,
+                            streakDays: existingStreak,
+                            status: 'Paid' as const,
+                        };
+
+                        localStorage.setItem('ironcore_active_member', JSON.stringify(activeUser));
+                        localStorage.setItem('ironcore_member_session', 'authenticated');
+
                         if (matchIdx >= 0) {
-                            membersList[matchIdx] = {
-                                ...membersList[matchIdx],
-                                name: finalName,
-                                status: 'Paid',
-                                plan: planName,
-                                dueDate: due30Days,
-                            };
+                            membersList[matchIdx] = activeUser;
                         } else {
                             membersList.unshift(activeUser);
                         }
 
                         localStorage.setItem('ironcore_members_db', JSON.stringify(membersList));
 
-                        // 3. Save payment into localStorage payments database
+                        // Save payment into localStorage payments database
                         const existingPayments = JSON.parse(
                             localStorage.getItem('ironcore_payments_db') || '[]'
                         );
@@ -245,7 +284,7 @@ export default function RazorpayPaymentBtn({
                         console.warn('Error provisioning member in localStorage', storageErr);
                     }
 
-                    // 4. Auto-Login API call to set HttpOnly session cookie
+                    // 2. Auto-Login API call to set HttpOnly session cookie
                     fetch('/api/auth/auto-login', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -255,17 +294,18 @@ export default function RazorpayPaymentBtn({
                         }),
                     }).catch((err) => console.error('Auto-login call failed:', err));
 
-                    // 5. Post to backend record endpoint for server-side persistence
+                    // 3. Post to backend record endpoint for server-side persistence
                     fetch('/api/payment/record', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             ...paymentRecord,
+                            durationDays,
                             status: 'Captured',
                         }),
                     }).catch(() => {});
 
-                    // 6. Trigger UI Receipt modal and trigger callback
+                    // 4. Trigger UI Receipt modal and callback
                     setReceipt(paymentRecord);
                     setCountdown(3);
                     if (onSuccess) onSuccess();
@@ -297,6 +337,8 @@ export default function RazorpayPaymentBtn({
         router.push('/portal');
     };
 
+    const previewPayable = computePayableAmount(amount, appliedPromo);
+
     return (
         <>
             <button
@@ -307,11 +349,11 @@ export default function RazorpayPaymentBtn({
                 {loading ? 'Processing...' : (buttonText || `Pay ₹${amount}`)}
             </button>
 
-            {/* Inline Pre-Checkout Modal (Captures Name & Phone before opening Razorpay) */}
+            {/* Inline Pre-Checkout Modal (Captures Name, Phone & Optional Promo Code before Razorpay) */}
             {showPreModal && (
                 <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
                     <div
-                        className="bg-[#121316] border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden text-white"
+                        className="bg-[#121316] border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative overflow-hidden text-white text-left"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Glow accent */}
@@ -320,18 +362,26 @@ export default function RazorpayPaymentBtn({
                         <div className="flex items-start justify-between">
                             <div>
                                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#00ff87] font-bold bg-[#00ff87]/10 border border-[#00ff87]/20 px-2.5 py-0.5 rounded-full inline-block">
-                                    FAST CHECKOUT
+                                    FAST CHECKOUT • {durationDays} DAYS
                                 </span>
                                 <h3 className="text-xl font-black text-white mt-2">
                                     Athlete Details
                                 </h3>
                                 <p className="text-xs text-zinc-400 mt-0.5">
-                                    Enter your info to link your <span className="text-white font-semibold">{planName}</span> (₹{amount}).
+                                    Link your <span className="text-white font-semibold">{planName}</span>{' '}
+                                    ({appliedPromo ? (
+                                        <>
+                                            <span className="line-through text-zinc-500">₹{amount}</span>{' '}
+                                            <span className="text-[#00ff87] font-bold">₹{previewPayable}</span>
+                                        </>
+                                    ) : (
+                                        <span>₹{amount}</span>
+                                    )}).
                                 </p>
                             </div>
                             <button
                                 onClick={() => setShowPreModal(false)}
-                                className="text-zinc-500 hover:text-white text-lg p-1"
+                                className="text-zinc-500 hover:text-white text-lg p-1 cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -376,16 +426,45 @@ export default function RazorpayPaymentBtn({
                                         className="w-full px-4 py-3 bg-transparent text-sm focus:outline-none text-white placeholder-zinc-500 font-mono"
                                     />
                                 </div>
-                                <span className="text-[10px] text-zinc-500 mt-1 block">
-                                    Your workout pass and portal access will be tied to this number.
-                                </span>
+                            </div>
+
+                            {/* Promo / Coupon Code Input */}
+                            <div>
+                                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                                    Promo / Coupon Code (Optional)
+                                </label>
+                                <div className="flex gap-2">
+                                    <input
+                                        type="text"
+                                        placeholder="Try IRON10 for 10% off"
+                                        value={promoInput}
+                                        onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#181a20] border border-zinc-800 text-xs focus:outline-none focus:border-[#00ff87] text-white placeholder-zinc-500 font-mono uppercase"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={handleApplyPromo}
+                                        className="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-[#00ff87] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+                                    >
+                                        Apply
+                                    </button>
+                                </div>
+                                {promoFeedback && (
+                                    <span
+                                        className={`text-[11px] font-mono mt-1 block ${
+                                            appliedPromo ? 'text-[#00ff87]' : 'text-amber-400'
+                                        }`}
+                                    >
+                                        {promoFeedback}
+                                    </span>
+                                )}
                             </div>
 
                             <button
                                 type="submit"
                                 className="w-full py-3.5 px-4 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#00ff87]/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                             >
-                                <span>Continue to Secure Payment</span>
+                                <span>Pay ₹{previewPayable.toLocaleString('en-IN')} &amp; Activate</span>
                                 <span>→</span>
                             </button>
                         </form>
@@ -397,7 +476,7 @@ export default function RazorpayPaymentBtn({
             {receipt && (
                 <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
                     <div
-                        className="bg-[#121316] border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden text-white"
+                        className="bg-[#121316] border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden text-white text-left"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Glow accent in background */}
@@ -416,7 +495,7 @@ export default function RazorpayPaymentBtn({
                                     Official Gym Receipt
                                 </h2>
                                 <p className="text-xs text-zinc-400">
-                                    Welcome, <span className="text-white font-semibold">{receipt.memberName}</span>! Your membership is activated for 30 days.
+                                    Welcome, <span className="text-white font-semibold">{receipt.memberName}</span>! Your membership is activated for {receipt.durationDays} days.
                                 </p>
                             </div>
                         </div>
@@ -430,7 +509,7 @@ export default function RazorpayPaymentBtn({
 
                             <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
                                 <span className="text-zinc-400 font-medium">Plan Activated</span>
-                                <span className="text-white font-bold">{receipt.planName}</span>
+                                <span className="text-white font-bold">{receipt.planName} ({receipt.durationDays}d)</span>
                             </div>
 
                             <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
@@ -467,7 +546,7 @@ export default function RazorpayPaymentBtn({
                                 <span className="text-zinc-400 font-medium">Gateway Status</span>
                                 <span className="inline-flex items-center gap-1.5 text-[#00ff87] font-semibold text-[11px]">
                                     <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" />
-                                    Captured & Auto-Logged In
+                                    Captured &amp; Auto-Logged In
                                 </span>
                             </div>
                         </div>
@@ -483,7 +562,6 @@ export default function RazorpayPaymentBtn({
                                 </span>
                             </div>
 
-                            {/* Animated progress bar */}
                             <div className="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
                                 <div
                                     className="bg-[#00ff87] h-full transition-all duration-1000 ease-linear"

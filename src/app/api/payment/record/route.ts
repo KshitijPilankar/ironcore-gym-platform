@@ -1,16 +1,38 @@
 import { NextResponse } from 'next/server';
-import { savePaymentToDb, saveMemberToDb } from '@/lib/db';
+import { savePaymentToDb, saveMemberToDb, getMemberByPhoneFromDb } from '@/lib/db';
 import { PaymentTransaction } from '@/lib/payment-store';
 import { sendWelcomeWhatsAppMessage } from '@/lib/whatsapp';
+
+function inferDurationDays(explicitDays: any, planName?: string): number {
+    const parsed = Number(explicitDays);
+    if (!isNaN(parsed) && parsed > 0) return parsed;
+    const p = (planName || '').toLowerCase();
+    if (p.includes('12 mahine') || p.includes('365') || p.includes('12m')) return 365;
+    if (p.includes('3 mahine') || p.includes('90') || p.includes('3m')) return 90;
+    return 30;
+}
 
 export async function POST(req: Request) {
     try {
         const body = await req.json();
-        const { paymentId, orderId, amount, planName, memberPhone, memberName, date, time, status } = body;
+        const {
+            paymentId,
+            orderId,
+            amount,
+            planName,
+            memberPhone,
+            memberName,
+            date,
+            time,
+            status,
+            durationDays: rawDurationDays,
+        } = body;
 
         if (!paymentId) {
             return NextResponse.json({ error: 'paymentId is required' }, { status: 400 });
         }
+
+        const durationDays = inferDurationDays(rawDurationDays, planName);
 
         const tx: PaymentTransaction = {
             id: `pay_${Date.now()}`,
@@ -27,16 +49,20 @@ export async function POST(req: Request) {
 
         await savePaymentToDb(tx);
 
-        // If member details are present, sync member status to Paid for 30 days & dispatch welcome message
+        // If member details are present, sync member status to Paid & preserve existing streakDays
         if (memberPhone && memberName) {
-            const next30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+            const existingMember = await getMemberByPhoneFromDb(memberPhone);
+            const nextDueDate = new Date(Date.now() + durationDays * 24 * 60 * 60 * 1000)
+                .toISOString()
+                .split('T')[0];
+
             await saveMemberToDb({
-                id: `mem_${memberPhone.replace(/[^0-9]/g, '')}`,
+                id: existingMember?.id || `mem_${memberPhone.replace(/[^0-9]/g, '')}`,
                 name: memberName,
                 phone: memberPhone,
                 plan: planName || 'Smart Athlete Pass',
-                dueDate: next30Days,
-                streakDays: 1,
+                dueDate: nextDueDate,
+                streakDays: existingMember?.streakDays ?? 1,
                 status: 'Paid',
             });
 
@@ -46,7 +72,8 @@ export async function POST(req: Request) {
                 name: memberName,
                 plan: planName || 'Smart Athlete Pass',
                 amount: Number(amount) || 0,
-                dueDate: next30Days,
+                dueDate: nextDueDate,
+                durationDays,
             }).catch(() => {});
         }
 

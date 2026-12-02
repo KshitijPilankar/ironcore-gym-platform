@@ -14,6 +14,56 @@ export interface MemberRecord {
     targetWeightKg?: number;
     fitnessGoal?: string;
     emergencyContact?: string;
+    lastVisitDate?: string;
+}
+
+export interface AttendanceRecord {
+    id: string;
+    memberPhone: string;
+    memberName: string;
+    date: string; // YYYY-MM-DD (IST)
+    time: string; // e.g. 07:30 AM
+    batch: 'Morning' | 'Evening';
+    method: 'QR' | 'Portal' | 'Desk';
+    createdAt?: string;
+}
+
+export interface WorkoutSetItem {
+    setNumber: number;
+    reps: number;
+    weightKg: number;
+    completed: boolean;
+}
+
+export interface WorkoutRecord {
+    id: string;
+    memberPhone: string;
+    date: string; // YYYY-MM-DD
+    exerciseName: string;
+    muscleGroup?: string;
+    sets: any[];
+    totalVolumeKg: number;
+    createdAt?: string;
+}
+
+function getIstDateOffset(offsetDays = 0): string {
+    const now = new Date(Date.now() + offsetDays * 24 * 60 * 60 * 1000);
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).format(now);
+}
+
+export function normalizePhoneTen(phone: string): string {
+    const clean = (phone || '').replace(/[^0-9]/g, '');
+    return clean.length > 10 ? clean.slice(-10) : clean;
+}
+
+export function formatPhone91(phone: string): string {
+    const ten = normalizePhoneTen(phone);
+    return ten ? `91${ten}` : '';
 }
 
 // Global server-side fallback member store
@@ -23,61 +73,192 @@ let globalMembersStore: MemberRecord[] = [
         name: 'Kshitij Pilankar',
         phone: '919004884885',
         plan: 'Smart Athlete Pass',
-        dueDate: '2026-11-20',
+        dueDate: getIstDateOffset(24),
         streakDays: 14,
-        status: 'Due',
+        status: 'Paid',
         age: 26,
         heightCm: 178,
         targetWeightKg: 70,
         fitnessGoal: 'Hypertrophy & Lean Bulk',
         emergencyContact: '+91 9087799948 (Sneha)',
+        lastVisitDate: getIstDateOffset(0),
     },
     {
         id: 'mem_sneha',
         name: 'Sneha Pilankar',
         phone: '919087799948',
         plan: 'Smart Athlete Pass',
-        dueDate: '2026-11-28',
+        dueDate: getIstDateOffset(10),
         streakDays: 20,
         status: 'Due',
+        lastVisitDate: getIstDateOffset(-1),
     },
     {
         id: 'mem_sachin',
         name: 'Sachin Pilankar',
         phone: '919876543210',
         plan: 'Smart Athlete Pass',
-        dueDate: '2026-11-05',
+        dueDate: getIstDateOffset(-3),
         streakDays: 18,
         status: 'Overdue',
+        lastVisitDate: getIstDateOffset(-9),
     },
     {
         id: 'mem_aman',
         name: 'Aman Sharma',
         phone: '919876543211',
         plan: 'Standard Gym Plan',
-        dueDate: '2026-11-04',
+        dueDate: getIstDateOffset(5),
         streakDays: 24,
         status: 'Due',
+        lastVisitDate: getIstDateOffset(0),
+    },
+    {
+        id: 'mem_rohan',
+        name: 'Rohan Verma',
+        phone: '919876543212',
+        plan: 'Standard Gym Plan',
+        dueDate: getIstDateOffset(14),
+        streakDays: 11,
+        status: 'Paid',
+        lastVisitDate: getIstDateOffset(-11),
     },
     {
         id: 'mem_patel',
         name: 'Sneha Patel',
         phone: '919876543213',
         plan: 'Smart Athlete Pass',
-        dueDate: '2026-11-20',
+        dueDate: getIstDateOffset(18),
         streakDays: 31,
         status: 'Paid',
+        lastVisitDate: getIstDateOffset(0),
     },
     {
         id: 'mem_vikram',
         name: 'Vikram Malhotra',
         phone: '919876543214',
         plan: 'Smart Athlete Pass',
-        dueDate: '2026-10-28',
+        dueDate: getIstDateOffset(-7),
         streakDays: 9,
         status: 'Overdue',
+        lastVisitDate: getIstDateOffset(-15),
     },
 ];
+
+// Global server-side fallback attendance store (seeded across 7 days for live chart + today feed)
+const globalAttendanceStore: AttendanceRecord[] = [
+    {
+        id: 'att_demo_1',
+        memberPhone: '919876543213',
+        memberName: 'Sneha Patel',
+        date: getIstDateOffset(0),
+        time: '06:45 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_2',
+        memberPhone: '919876543211',
+        memberName: 'Aman Sharma',
+        date: getIstDateOffset(0),
+        time: '07:20 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_3',
+        memberPhone: '919004884885',
+        memberName: 'Kshitij Pilankar',
+        date: getIstDateOffset(-1),
+        time: '06:30 PM',
+        batch: 'Evening',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_4',
+        memberPhone: '919087799948',
+        memberName: 'Sneha Pilankar',
+        date: getIstDateOffset(-1),
+        time: '07:10 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_5',
+        memberPhone: '919876543213',
+        memberName: 'Sneha Patel',
+        date: getIstDateOffset(-2),
+        time: '07:05 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_6',
+        memberPhone: '919876543211',
+        memberName: 'Aman Sharma',
+        date: getIstDateOffset(-2),
+        time: '07:45 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_7',
+        memberPhone: '919004884885',
+        memberName: 'Kshitij Pilankar',
+        date: getIstDateOffset(-2),
+        time: '07:15 PM',
+        batch: 'Evening',
+        method: 'Portal',
+    },
+    {
+        id: 'att_demo_8',
+        memberPhone: '919876543213',
+        memberName: 'Sneha Patel',
+        date: getIstDateOffset(-3),
+        time: '06:55 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_9',
+        memberPhone: '919087799948',
+        memberName: 'Sneha Pilankar',
+        date: getIstDateOffset(-4),
+        time: '08:00 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_10',
+        memberPhone: '919876543211',
+        memberName: 'Aman Sharma',
+        date: getIstDateOffset(-4),
+        time: '06:40 PM',
+        batch: 'Evening',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_11',
+        memberPhone: '919004884885',
+        memberName: 'Kshitij Pilankar',
+        date: getIstDateOffset(-5),
+        time: '07:35 PM',
+        batch: 'Evening',
+        method: 'QR',
+    },
+    {
+        id: 'att_demo_12',
+        memberPhone: '919876543213',
+        memberName: 'Sneha Patel',
+        date: getIstDateOffset(-6),
+        time: '07:10 AM',
+        batch: 'Morning',
+        method: 'QR',
+    },
+];
+
+// Global server-side fallback workouts store
+const globalWorkoutsStore: WorkoutRecord[] = [];
 
 function getSupabaseClient(): SupabaseClient | null {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
@@ -126,12 +307,13 @@ export async function getMembersFromDb(): Promise<MemberRecord[]> {
             plan: row.plan,
             dueDate: row.due_date,
             streakDays: row.streak_days || 1,
-            status: row.status as any,
+            status: row.status as 'Due' | 'Paid' | 'Overdue',
             age: row.age,
             heightCm: row.height_cm,
             targetWeightKg: row.target_weight_kg,
             fitnessGoal: row.fitness_goal,
             emergencyContact: row.emergency_contact,
+            lastVisitDate: row.last_visit_date || undefined,
         }));
     } catch {
         return globalMembersStore;
@@ -139,39 +321,81 @@ export async function getMembersFromDb(): Promise<MemberRecord[]> {
 }
 
 /**
- * Save or update member in Supabase with memory fallback
+ * Look up a single member by normalized 10-digit phone number
  */
-export async function saveMemberToDb(member: MemberRecord): Promise<MemberRecord> {
+export async function getMemberByPhoneFromDb(phone: string): Promise<MemberRecord | null> {
+    const rawTen = normalizePhoneTen(phone);
+    if (!rawTen) return null;
+
+    const members = await getMembersFromDb();
+    return (
+        members.find((m) => normalizePhoneTen(m.phone) === rawTen) || null
+    );
+}
+
+/**
+ * Save or update member in Supabase with memory fallback.
+ * Preserves optional/existing fields when partial data is supplied.
+ */
+export async function saveMemberToDb(
+    member: Partial<MemberRecord> & { name: string; phone: string }
+): Promise<MemberRecord> {
+    const rawTen = normalizePhoneTen(member.phone);
+    const formattedPhone = formatPhone91(member.phone) || member.phone;
+
+    // Look up existing member in memory or DB to avoid accidentally overwriting streakDays/profile fields
+    const existingMem = await getMemberByPhoneFromDb(formattedPhone);
+
+    const merged: MemberRecord = {
+        id: member.id || existingMem?.id || `mem_${formattedPhone}`,
+        name: member.name || existingMem?.name || 'Athlete Member',
+        phone: formattedPhone,
+        plan: member.plan || existingMem?.plan || 'Standard Gym Plan',
+        dueDate: member.dueDate || existingMem?.dueDate || getIstDateOffset(30),
+        streakDays:
+            typeof member.streakDays === 'number'
+                ? member.streakDays
+                : existingMem?.streakDays ?? 1,
+        status: member.status || existingMem?.status || 'Due',
+        age: member.age ?? existingMem?.age,
+        heightCm: member.heightCm ?? existingMem?.heightCm,
+        targetWeightKg: member.targetWeightKg ?? existingMem?.targetWeightKg,
+        fitnessGoal: member.fitnessGoal ?? existingMem?.fitnessGoal,
+        emergencyContact: member.emergencyContact ?? existingMem?.emergencyContact,
+        lastVisitDate: member.lastVisitDate ?? existingMem?.lastVisitDate,
+    };
+
     // 1. Update in-memory fallback
     const idx = globalMembersStore.findIndex(
-        (m) => m.id === member.id || m.phone.replace(/[^0-9]/g, '') === member.phone.replace(/[^0-9]/g, '')
+        (m) => m.id === merged.id || normalizePhoneTen(m.phone) === rawTen
     );
     if (idx >= 0) {
-        globalMembersStore[idx] = { ...globalMembersStore[idx], ...member };
+        globalMembersStore[idx] = { ...globalMembersStore[idx], ...merged };
     } else {
-        globalMembersStore.unshift(member);
+        globalMembersStore.unshift(merged);
     }
 
     // 2. Try persisting to Supabase if configured
     const supabase = getSupabaseClient();
     if (!supabase) {
-        return member;
+        return merged;
     }
 
     try {
         const payload = {
-            id: member.id,
-            name: member.name,
-            phone: member.phone,
-            plan: member.plan,
-            due_date: member.dueDate,
-            streak_days: member.streakDays || 1,
-            status: member.status,
-            age: member.age || null,
-            height_cm: member.heightCm || null,
-            target_weight_kg: member.targetWeightKg || null,
-            fitness_goal: member.fitnessGoal || null,
-            emergency_contact: member.emergencyContact || null,
+            id: merged.id,
+            name: merged.name,
+            phone: merged.phone,
+            plan: merged.plan,
+            due_date: merged.dueDate,
+            streak_days: merged.streakDays,
+            status: merged.status,
+            age: merged.age ?? null,
+            height_cm: merged.heightCm ?? null,
+            target_weight_kg: merged.targetWeightKg ?? null,
+            fitness_goal: merged.fitnessGoal ?? null,
+            emergency_contact: merged.emergencyContact ?? null,
+            last_visit_date: merged.lastVisitDate ?? null,
             updated_at: new Date().toISOString(),
         };
 
@@ -186,7 +410,7 @@ export async function saveMemberToDb(member: MemberRecord): Promise<MemberRecord
         console.warn('[Supabase Save Error]:', err);
     }
 
-    return member;
+    return merged;
 }
 
 /**
@@ -246,28 +470,193 @@ export async function getPaymentsFromDb(): Promise<PaymentTransaction[]> {
  * Save a payment to DB
  */
 export async function savePaymentToDb(payment: PaymentTransaction): Promise<PaymentTransaction> {
-    // Save to server-side memory
     addPayment(payment);
 
     const supabase = getSupabaseClient();
     if (!supabase) return payment;
 
     try {
-        await supabase.from('payments').upsert({
-            id: payment.id,
-            payment_id: payment.paymentId,
-            order_id: payment.orderId || '',
-            amount: payment.amount,
-            plan_name: payment.planName,
-            member_phone: payment.memberPhone || '',
-            member_name: payment.memberName || '',
-            date: payment.date,
-            time: payment.time,
-            status: payment.status,
-        }, { onConflict: 'payment_id' });
+        await supabase.from('payments').upsert(
+            {
+                id: payment.id,
+                payment_id: payment.paymentId,
+                order_id: payment.orderId || '',
+                amount: payment.amount,
+                plan_name: payment.planName,
+                member_phone: payment.memberPhone || '',
+                member_name: payment.memberName || '',
+                date: payment.date,
+                time: payment.time,
+                status: payment.status,
+            },
+            { onConflict: 'payment_id' }
+        );
     } catch (err) {
         console.warn('[Supabase Payment Save Error]:', err);
     }
 
     return payment;
+}
+
+/**
+ * Fetch attendance logs (optionally filtered by phone or date)
+ */
+export async function getAttendanceFromDb(filters?: {
+    phone?: string;
+    date?: string;
+}): Promise<AttendanceRecord[]> {
+    let records = globalAttendanceStore;
+    const supabase = getSupabaseClient();
+
+    if (supabase) {
+        try {
+            let query = supabase
+                .from('attendance_logs')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(500);
+
+            if (filters?.date) {
+                query = query.eq('date', filters.date);
+            }
+
+            const { data, error } = await query;
+
+            if (!error && data && data.length > 0) {
+                records = data.map((row) => ({
+                    id: row.id,
+                    memberPhone: row.member_phone,
+                    memberName: row.member_name,
+                    date: row.date,
+                    time: row.time,
+                    batch: (row.batch === 'Morning' || row.batch === 'Evening' ? row.batch : 'Morning'),
+                    method: (row.method || 'QR') as 'QR' | 'Portal' | 'Desk',
+                    createdAt: row.created_at,
+                }));
+            }
+        } catch (err) {
+            console.warn('[Supabase Attendance Read Warning]:', err);
+        }
+    }
+
+    if (filters?.date) {
+        records = records.filter((r) => r.date === filters.date);
+    }
+    if (filters?.phone) {
+        const targetTen = normalizePhoneTen(filters.phone);
+        records = records.filter((r) => normalizePhoneTen(r.memberPhone) === targetTen);
+    }
+
+    return records;
+}
+
+/**
+ * Save a single attendance log record
+ */
+export async function saveAttendanceToDb(record: AttendanceRecord): Promise<AttendanceRecord> {
+    const exists = globalAttendanceStore.some(
+        (a) =>
+            normalizePhoneTen(a.memberPhone) === normalizePhoneTen(record.memberPhone) &&
+            a.date === record.date
+    );
+    if (!exists) {
+        globalAttendanceStore.unshift(record);
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) return record;
+
+    try {
+        const { error } = await supabase.from('attendance_logs').insert({
+            id: record.id,
+            member_phone: record.memberPhone,
+            member_name: record.memberName,
+            date: record.date,
+            time: record.time,
+            batch: record.batch,
+            method: record.method || 'QR',
+        });
+        if (error) {
+            console.warn('[Supabase Attendance Insert Warning]:', error.message);
+        }
+    } catch (err) {
+        console.warn('[Supabase Attendance Save Error]:', err);
+    }
+
+    return record;
+}
+
+/**
+ * Fetch workout logs for a member (or all recent)
+ */
+export async function getWorkoutsFromDb(phone?: string): Promise<WorkoutRecord[]> {
+    let records = globalWorkoutsStore;
+    const supabase = getSupabaseClient();
+
+    if (supabase) {
+        try {
+            const { data, error } = await supabase
+                .from('workouts')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(200);
+
+            if (!error && data && data.length > 0) {
+                records = data.map((row) => ({
+                    id: row.id,
+                    memberPhone: row.member_phone,
+                    date: row.date,
+                    exerciseName: row.exercise_name,
+                    muscleGroup: row.muscle_group,
+                    sets: Array.isArray(row.sets) ? row.sets : [],
+                    totalVolumeKg: Number(row.total_volume_kg) || 0,
+                    createdAt: row.created_at,
+                }));
+            }
+        } catch (err) {
+            console.warn('[Supabase Workouts Read Warning]:', err);
+        }
+    }
+
+    if (phone) {
+        const targetTen = normalizePhoneTen(phone);
+        records = records.filter((w) => normalizePhoneTen(w.memberPhone) === targetTen);
+    }
+
+    return records;
+}
+
+/**
+ * Save a workout session/log to public.workouts
+ */
+export async function saveWorkoutToDb(workout: WorkoutRecord): Promise<WorkoutRecord> {
+    const exists = globalWorkoutsStore.some((w) => w.id === workout.id);
+    if (!exists) {
+        globalWorkoutsStore.unshift(workout);
+    }
+
+    const supabase = getSupabaseClient();
+    if (!supabase) return workout;
+
+    try {
+        const { error } = await supabase.from('workouts').upsert(
+            {
+                id: workout.id,
+                member_phone: workout.memberPhone,
+                date: workout.date,
+                exercise_name: workout.exerciseName,
+                muscle_group: workout.muscleGroup || 'Full Body',
+                sets: workout.sets || [],
+                total_volume_kg: workout.totalVolumeKg || 0,
+            },
+            { onConflict: 'id' }
+        );
+        if (error) {
+            console.warn('[Supabase Workout Save Warning]:', error.message);
+        }
+    } catch (err) {
+        console.warn('[Supabase Workout Save Error]:', err);
+    }
+
+    return workout;
 }

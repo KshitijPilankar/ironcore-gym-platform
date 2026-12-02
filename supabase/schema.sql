@@ -18,9 +18,13 @@ CREATE TABLE IF NOT EXISTS public.members (
     target_weight_kg NUMERIC(5, 1) DEFAULT 70.0,
     fitness_goal TEXT DEFAULT 'Hypertrophy & Strength',
     emergency_contact TEXT,
+    last_visit_date DATE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Ensure column exists on migrations
+ALTER TABLE public.members ADD COLUMN IF NOT EXISTS last_visit_date DATE;
 
 -- Index for phone lookups
 CREATE INDEX IF NOT EXISTS idx_members_phone ON public.members (phone);
@@ -57,10 +61,26 @@ CREATE TABLE IF NOT EXISTS public.workouts (
 
 CREATE INDEX IF NOT EXISTS idx_workouts_member_phone ON public.workouts (member_phone);
 
--- 5. Row Level Security (RLS) Setup
+-- 5. Attendance Logs Table (QR Gate & Portal Check-Ins)
+CREATE TABLE IF NOT EXISTS public.attendance_logs (
+    id TEXT PRIMARY KEY DEFAULT 'att_' || replace(uuid_generate_v4()::text, '-', ''),
+    member_phone TEXT NOT NULL,
+    member_name TEXT NOT NULL,
+    date DATE NOT NULL DEFAULT CURRENT_DATE,
+    time TEXT NOT NULL,
+    batch TEXT NOT NULL DEFAULT 'Morning',
+    method TEXT DEFAULT 'QR',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_attendance_date ON public.attendance_logs (date);
+CREATE INDEX IF NOT EXISTS idx_attendance_member_phone ON public.attendance_logs (member_phone);
+
+-- 6. Row Level Security (RLS) Setup
 ALTER TABLE public.members ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.workouts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.attendance_logs ENABLE ROW LEVEL SECURITY;
 
 -- Allow read/write access for service role and public API (guarded by Next.js server)
 DO $$
@@ -73,17 +93,20 @@ BEGIN
 
     DROP POLICY IF EXISTS "Public access policy workouts" ON public.workouts;
     CREATE POLICY "Public access policy workouts" ON public.workouts FOR ALL USING (true) WITH CHECK (true);
+
+    DROP POLICY IF EXISTS "Public access policy attendance_logs" ON public.attendance_logs;
+    CREATE POLICY "Public access policy attendance_logs" ON public.attendance_logs FOR ALL USING (true) WITH CHECK (true);
 END $$;
 
--- 6. Seed Default Members for Demo
-INSERT INTO public.members (id, name, phone, plan, due_date, streak_days, status, target_weight_kg)
+-- 7. Seed Default Members for Demo
+INSERT INTO public.members (id, name, phone, plan, due_date, streak_days, status, target_weight_kg, last_visit_date)
 VALUES
-    ('mem_kshitij', 'Kshitij Pilankar', '919004884885', 'Smart Athlete Pass', CURRENT_DATE + INTERVAL '25 days', 14, 'Paid', 70.0),
-    ('mem_sneha', 'Sneha Pilankar', '919087799948', 'Smart Athlete Pass', CURRENT_DATE + INTERVAL '12 days', 20, 'Due', 62.0),
-    ('mem_sachin', 'Sachin Pilankar', '919876543210', 'Smart Athlete Pass', CURRENT_DATE - INTERVAL '3 days', 18, 'Overdue', 75.0),
-    ('mem_aman', 'Aman Sharma', '919876543211', 'Standard Gym Plan', CURRENT_DATE + INTERVAL '10 days', 24, 'Due', 68.0),
-    ('mem_rohan', 'Rohan Verma', '919876543212', 'Standard Gym Plan', CURRENT_DATE - INTERVAL '1 day', 14, 'Overdue', 80.0),
-    ('mem_patel', 'Sneha Patel', '919876543213', 'Smart Athlete Pass', CURRENT_DATE + INTERVAL '18 days', 31, 'Paid', 58.0),
-    ('mem_vikram', 'Vikram Malhotra', '919876543214', 'Smart Athlete Pass', CURRENT_DATE - INTERVAL '7 days', 9, 'Overdue', 85.0)
+    ('mem_kshitij', 'Kshitij Pilankar', '919004884885', 'Smart Athlete Pass', CURRENT_DATE + INTERVAL '25 days', 14, 'Paid', 70.0, CURRENT_DATE),
+    ('mem_sneha', 'Sneha Pilankar', '919087799948', 'Smart Athlete Pass', CURRENT_DATE + INTERVAL '12 days', 20, 'Due', 62.0, CURRENT_DATE - INTERVAL '1 day'),
+    ('mem_sachin', 'Sachin Pilankar', '919876543210', 'Smart Athlete Pass', CURRENT_DATE - INTERVAL '3 days', 18, 'Overdue', 75.0, CURRENT_DATE - INTERVAL '9 days'),
+    ('mem_aman', 'Aman Sharma', '919876543211', 'Standard Gym Plan', CURRENT_DATE + INTERVAL '10 days', 24, 'Due', 68.0, CURRENT_DATE),
+    ('mem_rohan', 'Rohan Verma', '919876543212', 'Standard Gym Plan', CURRENT_DATE - INTERVAL '1 day', 14, 'Overdue', 80.0, CURRENT_DATE - INTERVAL '11 days'),
+    ('mem_patel', 'Sneha Patel', '919876543213', 'Smart Athlete Pass', CURRENT_DATE + INTERVAL '18 days', 31, 'Paid', 58.0, CURRENT_DATE),
+    ('mem_vikram', 'Vikram Malhotra', '919876543214', 'Smart Athlete Pass', CURRENT_DATE - INTERVAL '7 days', 9, 'Overdue', 85.0, CURRENT_DATE - INTERVAL '15 days')
 ON CONFLICT (phone) DO UPDATE 
-SET plan = EXCLUDED.plan, status = EXCLUDED.status, updated_at = NOW();
+SET plan = EXCLUDED.plan, status = EXCLUDED.status, last_visit_date = COALESCE(public.members.last_visit_date, EXCLUDED.last_visit_date), updated_at = NOW();
