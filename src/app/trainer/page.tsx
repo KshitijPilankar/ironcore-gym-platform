@@ -421,23 +421,23 @@ export default function TrainerPortalPage() {
     if (!isMounted) return null;
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] p-5 sm:p-8 lg:p-10 font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink p-5 sm:p-8 lg:p-10 font-sans">
             <div className="max-w-6xl mx-auto space-y-6">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800 pb-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
                     <div>
                         <div className="flex items-center gap-2 mb-1">
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87] bg-[#00ff87]/10 border border-[#00ff87]/20 px-2.5 py-0.5 rounded-full">
+                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary-ink bg-primary-soft border border-primary/30 px-2.5 py-0.5 rounded-full">
                                 {trainerName} • Active Shift
                             </span>
-                            <Link href="/" className="text-[11px] text-zinc-500 hover:text-zinc-300 font-mono">
+                            <Link href="/" className="text-[11px] text-ink-subtle hover:text-ink-muted font-mono">
                                 Home ↗
                             </Link>
                         </div>
-                        <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-                            IRONCORE <span className="text-[#00ff87]">TRAINER PORTAL</span>
+                        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                            IRONCORE <span className="text-primary-ink">TRAINER PORTAL</span>
                         </h1>
-                        <p className="text-xs text-zinc-400 mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                             Track client attendance &amp; goals, build macro diet charts, and push daily workouts.
                         </p>
                     </div>
@@ -445,13 +445,13 @@ export default function TrainerPortalPage() {
                     <div className="flex items-center gap-2.5">
                         <Link
                             href="/admin"
-                            className="bg-[#181a20] hover:bg-zinc-800 text-zinc-300 border border-zinc-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all"
+                            className="bg-surface-subtle hover:bg-surface-muted text-ink-muted border border-line px-3.5 py-2 rounded-xl text-xs font-semibold transition-all"
                         >
                             Owner CRM →
                         </Link>
                         <button
                             onClick={handleLogout}
-                            className="bg-[#181a20] hover:bg-red-500/10 hover:border-red-500/40 hover:text-red-400 text-zinc-400 border border-zinc-800 px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
+                            className="bg-surface-subtle hover:bg-danger-soft hover:border-danger/30 hover:text-danger-ink text-ink-muted border border-line px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer"
                         >
                             <LogOut className="w-3.5 h-3.5" />
                             <span>Sign Out</span>
@@ -464,8 +464,8 @@ export default function TrainerPortalPage() {
                     <div
                         className={`p-4 rounded-2xl text-xs font-bold flex items-center justify-between gap-3 border ${
                             toast.type === "success"
-                                ? "bg-[#00ff87]/10 border-[#00ff87]/40 text-[#00ff87]"
-                                : "bg-amber-500/10 border-amber-500/40 text-amber-300"
+                                ? "bg-primary-soft border-primary/30 text-primary-ink"
+                                : "bg-warning-soft border-warning/30 text-warning-ink"
                         }`}
                     >
                         <span className="flex items-center gap-2">
@@ -478,12 +478,12 @@ export default function TrainerPortalPage() {
                                     href={toast.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="bg-[#00ff87] text-black px-3 py-1 rounded-lg text-[11px] font-bold"
+                                    className="bg-primary text-white px-3 py-1 rounded-lg text-[11px] font-bold"
                                 >
                                     Open WhatsApp ↗
                                 </a>
                             )}
-                            <button onClick={() => setToast(null)} className="text-zinc-400 hover:text-white cursor-pointer">
+                            <button onClick={() => setToast(null)} className="text-ink-muted hover:text-ink cursor-pointer">
                                 ✕
                             </button>
                         </div>
@@ -491,13 +491,13 @@ export default function TrainerPortalPage() {
                 )}
 
                 {/* Navigation Tabs */}
-                <div className="flex items-center gap-2 flex-wrap bg-[#141518] border border-zinc-800/80 p-1.5 rounded-2xl w-fit">
+                <div className="flex items-center gap-2 flex-wrap bg-surface border border-line p-1.5 rounded-2xl w-fit">
                     <button
                         onClick={() => setActiveTab("roster")}
                         className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                             activeTab === "roster"
-                                ? "bg-[#00ff87] text-black shadow"
-                                : "text-zinc-400 hover:text-white"
+                                ? "bg-primary text-white shadow"
+                                : "text-ink-muted hover:text-ink"
                         }`}
                     >
                         <Users className="w-4 h-4" />
@@ -507,8 +507,8 @@ export default function TrainerPortalPage() {
                         onClick={() => setActiveTab("diet")}
                         className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                             activeTab === "diet"
-                                ? "bg-[#00ff87] text-black shadow"
-                                : "text-zinc-400 hover:text-white"
+                                ? "bg-primary text-white shadow"
+                                : "text-ink-muted hover:text-ink"
                         }`}
                     >
                         <Utensils className="w-4 h-4" />
@@ -518,8 +518,8 @@ export default function TrainerPortalPage() {
                         onClick={() => setActiveTab("workout")}
                         className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${
                             activeTab === "workout"
-                                ? "bg-[#00ff87] text-black shadow"
-                                : "text-zinc-400 hover:text-white"
+                                ? "bg-primary text-white shadow"
+                                : "text-ink-muted hover:text-ink"
                         }`}
                     >
                         <Dumbbell className="w-4 h-4" />
@@ -541,49 +541,49 @@ export default function TrainerPortalPage() {
                             return (
                                 <div
                                     key={m.id}
-                                    className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 space-y-4 shadow-lg"
+                                    className="bg-surface border border-line rounded-2xl p-5 space-y-4 shadow-lg"
                                 >
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             <div className="flex items-center gap-2">
-                                                <h3 className="text-base font-extrabold text-white">{m.name}</h3>
-                                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#00ff87]/10 text-[#00ff87] border border-[#00ff87]/20">
+                                                <h3 className="text-base font-semibold text-ink">{m.name}</h3>
+                                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-primary-soft text-primary-ink border border-primary/30">
                                                     {m.assignedTrainer || "Coach Vikram"}
                                                 </span>
                                             </div>
-                                            <p className="text-xs font-mono text-zinc-400 mt-0.5">
+                                            <p className="text-xs font-mono text-ink-muted mt-0.5">
                                                 +{m.phone} • {m.fitnessGoal || "General Strength"}
                                             </p>
                                         </div>
 
-                                        <div className="flex items-center gap-1 text-xs font-mono font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-full">
+                                        <div className="flex items-center gap-1 text-xs font-mono font-bold text-warning-ink bg-warning-soft border border-warning/30 px-2.5 py-1 rounded-full">
                                             <Flame className="w-3.5 h-3.5" />
                                             <span>{m.streakDays}d</span>
                                         </div>
                                     </div>
 
                                     <div className="grid grid-cols-2 gap-2.5 text-xs">
-                                        <div className="bg-[#181a20] border border-zinc-800 rounded-xl p-2.5">
-                                            <span className="text-[10px] text-zinc-500 uppercase font-bold block">
+                                        <div className="bg-surface-subtle border border-line rounded-xl p-2.5">
+                                            <span className="text-[10px] text-ink-subtle uppercase font-bold block">
                                                 Target Weight
                                             </span>
-                                            <span className="font-mono font-bold text-white">
+                                            <span className="font-mono font-bold text-ink">
                                                 {m.targetWeightKg ? `${m.targetWeightKg} kg` : "70 kg (Default)"}
                                             </span>
                                         </div>
-                                        <div className="bg-[#181a20] border border-zinc-800 rounded-xl p-2.5">
-                                            <span className="text-[10px] text-zinc-500 uppercase font-bold block">
+                                        <div className="bg-surface-subtle border border-line rounded-xl p-2.5">
+                                            <span className="text-[10px] text-ink-subtle uppercase font-bold block">
                                                 Plan &amp; Status
                                             </span>
-                                            <span className="font-mono font-bold text-zinc-200">
+                                            <span className="font-mono font-bold text-ink">
                                                 {m.status} • {m.plan}
                                             </span>
                                         </div>
                                     </div>
 
                                     {/* 7-Day Weekly Attendance Dots */}
-                                    <div className="bg-[#181a20] border border-zinc-800/80 rounded-xl p-3 space-y-2">
-                                        <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider block">
+                                    <div className="bg-surface-subtle border border-line rounded-xl p-3 space-y-2">
+                                        <span className="text-[10px] text-ink-muted uppercase font-bold tracking-wider block">
                                             This Week&apos;s Attendance (M – S)
                                         </span>
                                         <div className="grid grid-cols-7 gap-1.5 text-center">
@@ -591,12 +591,12 @@ export default function TrainerPortalPage() {
                                                 const hit = memberLogs.some((l) => l.date === wd.date);
                                                 return (
                                                     <div key={wd.date} className="flex flex-col items-center gap-1">
-                                                        <span className="text-[9px] font-mono text-zinc-500">{wd.label}</span>
+                                                        <span className="text-[9px] font-mono text-ink-subtle">{wd.label}</span>
                                                         <span
-                                                            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black ${
+                                                            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-semibold ${
                                                                 hit
-                                                                    ? "bg-[#00ff87] text-black"
-                                                                    : "bg-zinc-900 border border-zinc-700 text-zinc-600"
+                                                                    ? "bg-primary text-white"
+                                                                    : "bg-surface border border-line-strong text-ink-subtle"
                                                             }`}
                                                         >
                                                             {hit ? "✓" : "•"}
@@ -613,18 +613,18 @@ export default function TrainerPortalPage() {
                                                 setSelectedPhone(m.phone);
                                                 setActiveTab("diet");
                                             }}
-                                            className="flex-1 py-2 px-3 rounded-xl bg-[#1b1c20] hover:bg-[#00ff87] hover:text-black text-zinc-200 border border-zinc-800 text-xs font-bold transition-all cursor-pointer"
+                                            className="flex-1 py-2 px-3 rounded-xl bg-surface hover:bg-primary hover:text-white text-ink border border-line text-xs font-bold transition-all cursor-pointer"
                                         >
-                                            🥗 Assign Diet
+                                            <Utensils className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />Assign Diet
                                         </button>
                                         <button
                                             onClick={() => {
                                                 setSelectedPhone(m.phone);
                                                 setActiveTab("workout");
                                             }}
-                                            className="flex-1 py-2 px-3 rounded-xl bg-[#1b1c20] hover:bg-[#00ff87] hover:text-black text-zinc-200 border border-zinc-800 text-xs font-bold transition-all cursor-pointer"
+                                            className="flex-1 py-2 px-3 rounded-xl bg-surface hover:bg-primary hover:text-white text-ink border border-line text-xs font-bold transition-all cursor-pointer"
                                         >
-                                            🏋️ Assign Workout
+                                            <Dumbbell className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />Assign Workout
                                         </button>
                                     </div>
                                 </div>
@@ -637,16 +637,16 @@ export default function TrainerPortalPage() {
                 {/* TAB 2: DIET PLAN BUILDER                                  */}
                 {/* ========================================================= */}
                 {activeTab === "diet" && (
-                    <form onSubmit={handleSaveDiet} className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-6 shadow-xl">
-                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+                    <form onSubmit={handleSaveDiet} className="bg-surface border border-line rounded-2xl p-6 space-y-6 shadow-xl">
+                        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-line pb-4">
                             <div className="space-y-1 flex-1">
-                                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block">
+                                <label className="text-[10px] font-bold uppercase tracking-wider text-ink-muted block">
                                     Select Athlete
                                 </label>
                                 <select
                                     value={selectedPhone}
                                     onChange={(e) => setSelectedPhone(e.target.value)}
-                                    className="w-full sm:w-80 bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white font-semibold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full sm:w-80 bg-surface-subtle border border-line rounded-xl px-3.5 py-2.5 text-xs text-ink font-semibold focus:outline-none focus:border-primary"
                                 >
                                     {members.map((m) => (
                                         <option key={m.id} value={m.phone}>
@@ -658,20 +658,20 @@ export default function TrainerPortalPage() {
 
                             {/* Indian Gym Presets */}
                             <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-[10px] font-bold uppercase text-zinc-500">Quick Presets:</span>
+                                <span className="text-[10px] font-bold uppercase text-ink-subtle">Quick Presets:</span>
                                 <button
                                     type="button"
                                     onClick={() => applyDietPreset(FAT_LOSS_PRESET)}
-                                    className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold cursor-pointer"
+                                    className="px-3 py-1.5 rounded-xl bg-warning-soft hover:bg-amber-100 text-warning-ink border border-warning/30 text-xs font-bold cursor-pointer"
                                 >
-                                    🔥 Fat Loss (1,800 kcal)
+                                    Fat Loss (1,800 kcal)
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => applyDietPreset(MUSCLE_GAIN_PRESET)}
-                                    className="px-3 py-1.5 rounded-xl bg-[#00ff87]/10 hover:bg-[#00ff87]/20 text-[#00ff87] border border-[#00ff87]/30 text-xs font-bold cursor-pointer"
+                                    className="px-3 py-1.5 rounded-xl bg-primary-soft hover:bg-blue-100 text-primary-ink border border-primary/30 text-xs font-bold cursor-pointer"
                                 >
-                                    💪 Muscle Gain (2,600 kcal)
+                                    Muscle Gain (2,600 kcal)
                                 </button>
                             </div>
                         </div>
@@ -679,48 +679,48 @@ export default function TrainerPortalPage() {
                         {/* Macro Targets */}
                         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
                             <div className="col-span-2 sm:col-span-1">
-                                <label className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Goal</label>
+                                <label className="text-[10px] text-ink-muted font-bold uppercase block mb-1">Goal</label>
                                 <input
                                     type="text"
                                     value={dietGoal}
                                     onChange={(e) => setDietGoal(e.target.value)}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
                             <div>
-                                <label className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Calories (kcal)</label>
+                                <label className="text-[10px] text-ink-muted font-bold uppercase block mb-1">Calories (kcal)</label>
                                 <input
                                     type="number"
                                     value={calories}
                                     onChange={(e) => setCalories(Number(e.target.value))}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-[#00ff87] font-mono font-bold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3 py-2 text-primary-ink font-mono font-bold focus:outline-none focus:border-primary"
                                 />
                             </div>
                             <div>
-                                <label className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Protein (g)</label>
+                                <label className="text-[10px] text-ink-muted font-bold uppercase block mb-1">Protein (g)</label>
                                 <input
                                     type="number"
                                     value={proteinG}
                                     onChange={(e) => setProteinG(Number(e.target.value))}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-white font-mono font-bold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3 py-2 text-ink font-mono font-bold focus:outline-none focus:border-primary"
                                 />
                             </div>
                             <div>
-                                <label className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Carbs (g)</label>
+                                <label className="text-[10px] text-ink-muted font-bold uppercase block mb-1">Carbs (g)</label>
                                 <input
                                     type="number"
                                     value={carbsG}
                                     onChange={(e) => setCarbsG(Number(e.target.value))}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-white font-mono font-bold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3 py-2 text-ink font-mono font-bold focus:outline-none focus:border-primary"
                                 />
                             </div>
                             <div>
-                                <label className="text-[10px] text-zinc-400 font-bold uppercase block mb-1">Fat (g)</label>
+                                <label className="text-[10px] text-ink-muted font-bold uppercase block mb-1">Fat (g)</label>
                                 <input
                                     type="number"
                                     value={fatG}
                                     onChange={(e) => setFatG(Number(e.target.value))}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-white font-mono font-bold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3 py-2 text-ink font-mono font-bold focus:outline-none focus:border-primary"
                                 />
                             </div>
                         </div>
@@ -728,9 +728,9 @@ export default function TrainerPortalPage() {
                         {/* 4 Meals Editor */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             {meals.map((meal, idx) => (
-                                <div key={meal.slot} className="bg-[#181a20] border border-zinc-800 rounded-2xl p-4 space-y-3 text-xs">
+                                <div key={meal.slot} className="bg-surface-subtle border border-line rounded-2xl p-4 space-y-3 text-xs">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-xs font-extrabold uppercase tracking-wider text-[#00ff87]">
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-primary-ink">
                                             {meal.slot}
                                         </span>
                                         <div className="flex items-center gap-2 font-mono text-[11px]">
@@ -742,9 +742,9 @@ export default function TrainerPortalPage() {
                                                     copy[idx] = { ...meal, calories: Number(e.target.value) };
                                                     setMeals(copy);
                                                 }}
-                                                className="w-16 bg-[#121316] border border-zinc-700 rounded px-2 py-0.5 text-white text-right"
+                                                className="w-16 bg-surface border border-line-strong rounded px-2 py-0.5 text-ink text-right"
                                             />
-                                            <span className="text-zinc-500">kcal</span>
+                                            <span className="text-ink-subtle">kcal</span>
                                             <input
                                                 type="number"
                                                 value={meal.proteinG}
@@ -753,9 +753,9 @@ export default function TrainerPortalPage() {
                                                     copy[idx] = { ...meal, proteinG: Number(e.target.value) };
                                                     setMeals(copy);
                                                 }}
-                                                className="w-12 bg-[#121316] border border-zinc-700 rounded px-2 py-0.5 text-[#00ff87] text-right"
+                                                className="w-12 bg-surface border border-line-strong rounded px-2 py-0.5 text-primary-ink text-right"
                                             />
-                                            <span className="text-zinc-500">g P</span>
+                                            <span className="text-ink-subtle">g P</span>
                                         </div>
                                     </div>
 
@@ -768,7 +768,7 @@ export default function TrainerPortalPage() {
                                             setMeals(copy);
                                         }}
                                         placeholder="Meal title..."
-                                        className="w-full bg-[#121316] border border-zinc-800 rounded-lg px-3 py-1.5 text-white font-semibold"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-1.5 text-ink font-semibold"
                                     />
 
                                     <textarea
@@ -780,17 +780,17 @@ export default function TrainerPortalPage() {
                                             setMeals(copy);
                                         }}
                                         placeholder="Food items & portions..."
-                                        className="w-full bg-[#121316] border border-zinc-800 rounded-lg px-3 py-2 text-zinc-300 resize-none"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink-muted resize-none"
                                     />
                                 </div>
                             ))}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 border-t border-zinc-800">
+                        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 border-t border-line">
                             <button
                                 type="button"
                                 onClick={handleSendDietWhatsApp}
-                                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#181a20] hover:bg-zinc-800 text-[#00ff87] border border-[#00ff87]/30 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-surface-subtle hover:bg-surface-muted text-primary-ink border border-primary/30 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Member ko WhatsApp pe Bhejo</span>
@@ -798,7 +798,7 @@ export default function TrainerPortalPage() {
                             <button
                                 type="submit"
                                 disabled={isSavingDiet}
-                                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <Check className="w-4 h-4" />
                                 <span>{isSavingDiet ? "Saving..." : "Save Diet Plan to Portal"}</span>
@@ -811,16 +811,16 @@ export default function TrainerPortalPage() {
                 {/* TAB 3: WORKOUT PLAN BUILDER                               */}
                 {/* ========================================================= */}
                 {activeTab === "workout" && (
-                    <form onSubmit={handleSaveWorkout} className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-6 shadow-xl">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-zinc-800 pb-4 text-xs">
+                    <form onSubmit={handleSaveWorkout} className="bg-surface border border-line rounded-2xl p-6 space-y-6 shadow-xl">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-line pb-4 text-xs">
                             <div>
-                                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
+                                <label className="text-[10px] font-bold uppercase tracking-wider text-ink-muted block mb-1">
                                     Select Athlete
                                 </label>
                                 <select
                                     value={selectedPhone}
                                     onChange={(e) => setSelectedPhone(e.target.value)}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white font-semibold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3.5 py-2.5 text-ink font-semibold focus:outline-none focus:border-primary"
                                 >
                                     {members.map((m) => (
                                         <option key={m.id} value={m.phone}>
@@ -831,7 +831,7 @@ export default function TrainerPortalPage() {
                             </div>
 
                             <div>
-                                <label className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 block mb-1">
+                                <label className="text-[10px] font-bold uppercase tracking-wider text-ink-muted block mb-1">
                                     Daily Workout Session Title
                                 </label>
                                 <input
@@ -840,14 +840,14 @@ export default function TrainerPortalPage() {
                                     value={workoutTitle}
                                     onChange={(e) => setWorkoutTitle(e.target.value)}
                                     placeholder="e.g. Chest + Triceps Hypertrophy"
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-white font-semibold focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl px-3.5 py-2.5 text-ink font-semibold focus:outline-none focus:border-primary"
                                 />
                             </div>
                         </div>
 
                         {/* Quick-Add Exercise Pills */}
                         <div className="space-y-2">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-ink-subtle block">
                                 Quick-Add Movements
                             </span>
                             <div className="flex flex-wrap gap-1.5">
@@ -856,7 +856,7 @@ export default function TrainerPortalPage() {
                                         key={exName}
                                         type="button"
                                         onClick={() => handleAddExercise(exName)}
-                                        className="px-2.5 py-1 rounded-lg bg-[#181a20] hover:bg-[#00ff87]/15 text-zinc-300 hover:text-[#00ff87] border border-zinc-800 text-[11px] font-semibold transition-all cursor-pointer"
+                                        className="px-2.5 py-1 rounded-lg bg-surface-subtle hover:bg-primary-soft text-ink-muted hover:text-primary-ink border border-line text-[11px] font-semibold transition-all cursor-pointer"
                                     >
                                         + {exName}
                                     </button>
@@ -871,7 +871,7 @@ export default function TrainerPortalPage() {
                                 placeholder="Custom exercise name..."
                                 value={newExName}
                                 onChange={(e) => setNewExName(e.target.value)}
-                                className="flex-1 bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2 text-white"
+                                className="flex-1 bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-ink"
                             />
                             <input
                                 type="number"
@@ -879,7 +879,7 @@ export default function TrainerPortalPage() {
                                 max={10}
                                 value={newExSets}
                                 onChange={(e) => setNewExSets(Number(e.target.value))}
-                                className="w-20 bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-white font-mono"
+                                className="w-20 bg-surface-subtle border border-line rounded-xl px-3 py-2 text-ink font-mono"
                                 title="Sets"
                             />
                             <input
@@ -887,13 +887,13 @@ export default function TrainerPortalPage() {
                                 value={newExReps}
                                 onChange={(e) => setNewExReps(e.target.value)}
                                 placeholder="10-12 reps"
-                                className="w-28 bg-[#181a20] border border-zinc-800 rounded-xl px-3 py-2 text-white font-mono"
+                                className="w-28 bg-surface-subtle border border-line rounded-xl px-3 py-2 text-ink font-mono"
                                 title="Reps"
                             />
                             <button
                                 type="button"
                                 onClick={() => handleAddExercise()}
-                                className="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold flex items-center justify-center gap-1 cursor-pointer"
+                                className="px-4 py-2 rounded-xl bg-surface-muted hover:bg-line text-ink font-bold flex items-center justify-center gap-1 cursor-pointer"
                             >
                                 <Plus className="w-3.5 h-3.5" /> Add
                             </button>
@@ -904,10 +904,10 @@ export default function TrainerPortalPage() {
                             {exercises.map((ex, idx) => (
                                 <div
                                     key={ex.id}
-                                    className="bg-[#181a20] border border-zinc-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                                    className="bg-surface-subtle border border-line rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                                 >
                                     <div className="flex items-center gap-3 flex-1">
-                                        <span className="text-[10px] font-mono font-bold text-[#00ff87] bg-[#00ff87]/10 px-2 py-0.5 rounded">
+                                        <span className="text-[10px] font-mono font-bold text-primary-ink bg-primary-soft px-2 py-0.5 rounded">
                                             0{idx + 1}
                                         </span>
                                         <input
@@ -918,7 +918,7 @@ export default function TrainerPortalPage() {
                                                 copy[idx] = { ...ex, name: e.target.value };
                                                 setExercises(copy);
                                             }}
-                                            className="flex-1 bg-transparent text-white font-bold focus:outline-none"
+                                            className="flex-1 bg-transparent text-ink font-bold focus:outline-none"
                                         />
                                     </div>
 
@@ -932,9 +932,9 @@ export default function TrainerPortalPage() {
                                                 copy[idx] = { ...ex, sets: Number(e.target.value) };
                                                 setExercises(copy);
                                             }}
-                                            className="w-14 bg-[#121316] border border-zinc-700 rounded px-2 py-1 text-white text-center"
+                                            className="w-14 bg-surface border border-line-strong rounded px-2 py-1 text-ink text-center"
                                         />
-                                        <span className="text-zinc-500">sets ×</span>
+                                        <span className="text-ink-subtle">sets ×</span>
                                         <input
                                             type="text"
                                             value={ex.reps}
@@ -943,12 +943,12 @@ export default function TrainerPortalPage() {
                                                 copy[idx] = { ...ex, reps: e.target.value };
                                                 setExercises(copy);
                                             }}
-                                            className="w-24 bg-[#121316] border border-zinc-700 rounded px-2 py-1 text-[#00ff87] text-center"
+                                            className="w-24 bg-surface border border-line-strong rounded px-2 py-1 text-primary-ink text-center"
                                         />
                                         <button
                                             type="button"
                                             onClick={() => setExercises((prev) => prev.filter((item) => item.id !== ex.id))}
-                                            className="p-1.5 rounded-lg bg-zinc-900 hover:bg-red-500/20 text-zinc-500 hover:text-red-400 cursor-pointer"
+                                            className="p-1.5 rounded-lg bg-surface hover:bg-danger-soft text-ink-subtle hover:text-danger-ink cursor-pointer"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
                                         </button>
@@ -957,11 +957,11 @@ export default function TrainerPortalPage() {
                             ))}
                         </div>
 
-                        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 border-t border-zinc-800">
+                        <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-2 border-t border-line">
                             <button
                                 type="button"
                                 onClick={handleSendWorkoutWhatsApp}
-                                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#181a20] hover:bg-zinc-800 text-[#00ff87] border border-[#00ff87]/30 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-surface-subtle hover:bg-surface-muted text-primary-ink border border-primary/30 font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Share Workout on WhatsApp</span>
@@ -969,7 +969,7 @@ export default function TrainerPortalPage() {
                             <button
                                 type="submit"
                                 disabled={isSavingWorkout}
-                                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <Check className="w-4 h-4" />
                                 <span>{isSavingWorkout ? "Assigning..." : "Save Assigned Workout"}</span>

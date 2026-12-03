@@ -187,44 +187,44 @@ export default function AdminGateKioskPage() {
     const inGymCount = todayLogs.filter((l) => !l.checkOutTime).length;
 
     return (
-        <div className="min-h-screen bg-[#07080a] text-white flex flex-col justify-between p-4 sm:p-6 lg:p-8 selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink flex flex-col justify-between p-4 sm:p-6 lg:p-8">
             {/* Top Kiosk Bar */}
-            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800/80 pb-4">
+            <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
                 <div className="flex items-center gap-3">
                     <Link
                         href="/admin"
-                        className="p-2.5 rounded-xl bg-[#141518] border border-zinc-800 hover:border-zinc-700 text-zinc-400 hover:text-white transition-all"
+                        className="p-2.5 rounded-xl bg-surface border border-line hover:border-line-strong text-ink-muted hover:text-ink transition-all"
                         title="Back to Admin CRM"
                     >
                         <ArrowLeft className="w-4 h-4" />
                     </Link>
                     <div>
                         <div className="flex items-center gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87]">
-                                <span className="w-2 h-2 rounded-full bg-[#00ff87] animate-pulse" />
+                            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-primary-ink">
+                                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                                 ANTI-PROXY LIVE GATE KIOSK
                             </span>
                         </div>
-                        <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-                            {currentGym.name} <span className="text-zinc-500 font-semibold">• Reception</span>
+                        <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-ink">
+                            {currentGym.name} <span className="text-ink-subtle font-semibold">• Reception</span>
                         </h1>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-3 sm:gap-4">
                     {/* Live IST Clock */}
-                    <div className="bg-[#121317] border border-zinc-800 rounded-xl px-4 py-2 text-right">
-                        <div className="text-lg sm:text-xl font-black font-mono text-[#00ff87] leading-none">
+                    <div className="bg-surface border border-line rounded-xl px-4 py-2 text-right">
+                        <div className="text-lg sm:text-xl font-semibold font-mono text-primary-ink leading-none">
                             {istClock.time}
                         </div>
-                        <div className="text-[10px] font-mono text-zinc-400 uppercase mt-1">
+                        <div className="text-[10px] font-mono text-ink-muted uppercase mt-1">
                             IST • {istClock.dateLabel}
                         </div>
                     </div>
 
                     <button
                         onClick={toggleFullscreen}
-                        className="p-2.5 rounded-xl bg-[#141518] border border-zinc-800 hover:border-[#00ff87]/50 text-zinc-300 hover:text-[#00ff87] transition-all cursor-pointer"
+                        className="p-2.5 rounded-xl bg-surface border border-line hover:border-primary/60 text-ink-muted hover:text-primary-ink transition-all cursor-pointer"
                         title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
                     >
                         {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
@@ -236,21 +236,21 @@ export default function AdminGateKioskPage() {
             <main className="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center py-6 max-w-7xl w-full mx-auto">
                 {/* Left: Large Rotating QR Code */}
                 <div className="lg:col-span-7 flex flex-col items-center justify-center">
-                    <div className="w-full max-w-md bg-[#111216] border border-zinc-800 rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-2xl shadow-[#00ff87]/5">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00ff87]/10 border border-[#00ff87]/30 text-[#00ff87] text-[11px] font-mono font-bold uppercase tracking-wider mb-4">
+                    <div className="w-full max-w-md bg-surface border border-line rounded-3xl p-6 sm:p-8 flex flex-col items-center text-center shadow-2xl">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-soft border border-primary/30 text-primary-ink text-[11px] font-mono font-bold uppercase tracking-wider mb-4">
                             <ShieldCheck className="w-3.5 h-3.5" />
                             <span>Dynamic HMAC Gate Pass</span>
                         </div>
 
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                        <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
                             Scan to Check-In / Out
                         </h2>
-                        <p className="text-xs sm:text-sm text-zinc-400 mt-1 mb-6">
-                            Open <span className="text-[#00ff87] font-semibold">Member Portal → Scan QR</span> on your phone
+                        <p className="text-xs sm:text-sm text-ink-muted mt-1 mb-6">
+                            Open <span className="text-primary-ink font-semibold">Member Portal → Scan QR</span> on your phone
                         </p>
 
                         {/* High-Contrast QR Frame */}
-                        <div className="relative p-4 rounded-2xl bg-white shadow-xl shadow-[#00ff87]/15 border-4 border-[#00ff87]">
+                        <div className="relative p-4 rounded-2xl bg-white shadow-sm border border-line">
                             {qrDataUrl ? (
                                 <img
                                     src={qrDataUrl}
@@ -258,13 +258,13 @@ export default function AdminGateKioskPage() {
                                     className="w-64 h-64 sm:w-72 sm:h-72 object-contain"
                                 />
                             ) : (
-                                <div className="w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center bg-zinc-100 text-zinc-800 font-mono text-xs">
+                                <div className="w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center bg-surface-muted text-ink-subtle font-mono text-xs">
                                     {tokenError ? tokenError : "Generating secure QR..."}
                                 </div>
                             )}
 
                             {isRefreshingToken && (
-                                <div className="absolute top-2 right-2 bg-black/80 text-[#00ff87] p-1.5 rounded-full">
+                                <div className="absolute top-2 right-2 bg-surface/90 border border-line text-primary-ink p-1.5 rounded-full">
                                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                                 </div>
                             )}
@@ -273,27 +273,27 @@ export default function AdminGateKioskPage() {
                         {/* 30-Second Countdown Progress Bar */}
                         <div className="w-full mt-6 space-y-2">
                             <div className="flex items-center justify-between text-xs font-mono">
-                                <span className="text-zinc-400 flex items-center gap-1.5">
-                                    <Clock className="w-3.5 h-3.5 text-[#00ff87]" />
+                                <span className="text-ink-muted flex items-center gap-1.5">
+                                    <Clock className="w-3.5 h-3.5 text-primary-ink" />
                                     <span>Auto-rotates in</span>
                                 </span>
                                 <span
-                                    className={`font-black ${
-                                        secondsLeft <= 6 ? "text-amber-400" : "text-[#00ff87]"
+                                    className={`font-semibold ${
+                                        secondsLeft <= 6 ? "text-warning-ink" : "text-primary-ink"
                                     }`}
                                 >
                                     {secondsLeft}s
                                 </span>
                             </div>
-                            <div className="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                            <div className="w-full h-2.5 bg-surface-muted rounded-full overflow-hidden">
                                 <div
                                     className={`h-full transition-all duration-200 rounded-full ${
-                                        secondsLeft <= 6 ? "bg-amber-400" : "bg-[#00ff87]"
+                                        secondsLeft <= 6 ? "bg-warning" : "bg-primary"
                                     }`}
                                     style={{ width: `${progressPct}%` }}
                                 />
                             </div>
-                            <p className="text-[10px] font-mono text-zinc-500 pt-1">
+                            <p className="text-[10px] font-mono text-ink-subtle pt-1">
                                 Screenshots expire in 45s • Proxy check-ins blocked
                             </p>
                         </div>
@@ -304,49 +304,49 @@ export default function AdminGateKioskPage() {
                 <div className="lg:col-span-5 space-y-5">
                     {/* Today's Live Counts */}
                     <div className="grid grid-cols-2 gap-4">
-                        <div className="bg-[#111216] border border-zinc-800 rounded-2xl p-5">
-                            <div className="flex items-center justify-between text-zinc-400 text-xs font-semibold uppercase tracking-wider">
+                        <div className="bg-surface border border-line rounded-2xl p-5">
+                            <div className="flex items-center justify-between text-ink-muted text-xs font-semibold uppercase tracking-wider">
                                 <span>Today&apos;s Check-Ins</span>
-                                <Users className="w-4 h-4 text-[#00ff87]" />
+                                <Users className="w-4 h-4 text-primary-ink" />
                             </div>
-                            <div className="text-4xl font-black font-mono text-white mt-2">
+                            <div className="text-4xl font-semibold font-mono text-ink mt-2">
                                 {todayLogs.length}
                             </div>
-                            <div className="text-[11px] text-zinc-500 font-mono mt-1">
+                            <div className="text-[11px] text-ink-subtle font-mono mt-1">
                                 Total IST gate entries
                             </div>
                         </div>
 
-                        <div className="bg-[#111216] border border-[#00ff87]/30 rounded-2xl p-5">
-                            <div className="flex items-center justify-between text-[#00ff87] text-xs font-semibold uppercase tracking-wider">
+                        <div className="bg-surface border border-primary/30 rounded-2xl p-5">
+                            <div className="flex items-center justify-between text-primary-ink text-xs font-semibold uppercase tracking-wider">
                                 <span>In Gym Now</span>
-                                <span className="w-2.5 h-2.5 rounded-full bg-[#00ff87] animate-pulse" />
+                                <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
                             </div>
-                            <div className="text-4xl font-black font-mono text-[#00ff87] mt-2">
+                            <div className="text-4xl font-semibold font-mono text-primary-ink mt-2">
                                 {inGymCount}
                             </div>
-                            <div className="text-[11px] text-zinc-400 font-mono mt-1">
+                            <div className="text-[11px] text-ink-muted font-mono mt-1">
                                 Active floor athletes
                             </div>
                         </div>
                     </div>
 
                     {/* Live Entry Feed (Last 5) */}
-                    <div className="bg-[#111216] border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-4">
-                        <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
+                    <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
                             <div className="flex items-center gap-2">
-                                <Wifi className="w-4 h-4 text-[#00ff87]" />
-                                <h3 className="text-sm font-extrabold uppercase tracking-wider text-white">
+                                <Wifi className="w-4 h-4 text-primary-ink" />
+                                <h3 className="text-sm font-semibold uppercase tracking-wider text-ink">
                                     Live Entry Feed
                                 </h3>
                             </div>
-                            <span className="text-[10px] font-mono text-zinc-500 uppercase">
+                            <span className="text-[10px] font-mono text-ink-subtle uppercase">
                                 Last 5 Scans
                             </span>
                         </div>
 
                         {liveFeed.length === 0 ? (
-                            <div className="py-10 text-center text-xs font-mono text-zinc-500">
+                            <div className="py-10 text-center text-xs font-mono text-ink-subtle">
                                 Waiting for first athlete scan today...
                             </div>
                         ) : (
@@ -356,14 +356,14 @@ export default function AdminGateKioskPage() {
                                     return (
                                         <div
                                             key={item.id}
-                                            className="flex items-center justify-between bg-[#18191e] border border-zinc-800/90 rounded-xl px-4 py-3"
+                                            className="flex items-center justify-between bg-surface border border-line rounded-xl px-4 py-3"
                                         >
                                             <div className="flex items-center gap-3 min-w-0">
                                                 <div
                                                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
                                                         checkedOut
-                                                            ? "bg-sky-500/15 text-sky-400 border border-sky-500/30"
-                                                            : "bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30"
+                                                            ? "bg-sky-50 text-sky-700 border border-sky-200"
+                                                            : "bg-primary-soft text-primary-ink border border-primary/30"
                                                     }`}
                                                 >
                                                     {checkedOut ? (
@@ -373,10 +373,10 @@ export default function AdminGateKioskPage() {
                                                     )}
                                                 </div>
                                                 <div className="min-w-0">
-                                                    <div className="font-bold text-sm text-white truncate">
+                                                    <div className="font-bold text-sm text-ink truncate">
                                                         {item.memberName}
                                                     </div>
-                                                    <div className="text-[11px] font-mono text-zinc-400">
+                                                    <div className="text-[11px] font-mono text-ink-muted">
                                                         In: {item.time}
                                                         {checkedOut && ` • Out: ${item.checkOutTime}`}
                                                     </div>
@@ -385,12 +385,12 @@ export default function AdminGateKioskPage() {
 
                                             <div className="text-right shrink-0 ml-2">
                                                 {checkedOut ? (
-                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">
                                                         Exited {formatDuration(item.durationMins)}
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" />
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-primary-soft text-primary-ink border border-primary/30">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                                                         In Gym
                                                     </span>
                                                 )}
@@ -405,7 +405,7 @@ export default function AdminGateKioskPage() {
             </main>
 
             {/* Footer */}
-            <footer className="text-center text-[11px] font-mono text-zinc-600 pt-2 border-t border-zinc-900">
+            <footer className="text-center text-[11px] font-mono text-ink-subtle pt-2 border-t border-line">
                 IRONCORE ANTI-PROXY GATE SYSTEM • HMAC-SHA256 VERIFIED
             </footer>
         </div>

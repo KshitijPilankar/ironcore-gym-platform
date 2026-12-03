@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, Suspense } from "react";
 import Link from "next/link";
+import { Send, CheckCircle2, Search, Flame, CalendarClock, Utensils, Dumbbell } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 interface ChatMessage {
@@ -36,7 +37,7 @@ const INITIAL_CHAT_MEMBERS: ChatMember[] = [
         phone: "+91 98765 43209",
         plan: "Smart Pass",
         streakDays: 12,
-        avatarBg: "bg-emerald-600",
+        avatarBg: "bg-success",
         unreadCount: 2,
         metaWindowActive: true,
         windowHoursRemaining: 18,
@@ -220,7 +221,7 @@ const INITIAL_CHAT_MEMBERS: ChatMember[] = [
         phone: "+91 98765 43214",
         plan: "Smart Pass",
         streakDays: 9,
-        avatarBg: "bg-amber-600",
+        avatarBg: "bg-warning",
         unreadCount: 0,
         metaWindowActive: false,
         windowHoursRemaining: 0,
@@ -398,36 +399,36 @@ function ChatSuiteInner() {
     );
 
     return (
-        <div className="min-h-screen bg-[#0a0b0e] text-[#f4f4f5] flex flex-col font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink flex flex-col font-sans">
             {/* Top Navigation Bar */}
-            <header className="h-14 border-b border-zinc-800/80 bg-[#121418] px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20">
+            <header className="h-14 border-b border-line bg-surface px-4 sm:px-6 flex items-center justify-between flex-shrink-0 z-20">
                 <div className="flex items-center gap-3">
                     <Link
                         href="/admin"
-                        className="text-xs font-semibold text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors bg-[#1a1c22] px-3 py-1.5 rounded-lg border border-zinc-800 hover:border-zinc-700"
+                        className="text-xs font-semibold text-ink-muted hover:text-ink flex items-center gap-1.5 transition-colors bg-surface px-3 py-1.5 rounded-lg border border-line hover:border-line-strong"
                     >
                         <span>←</span> Back to CRM
                     </Link>
-                    <div className="h-4 w-px bg-zinc-800 hidden sm:block" />
+                    <div className="h-4 w-px bg-surface-muted hidden sm:block" />
                     <div className="flex items-center gap-2">
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#00ff87] animate-pulse" />
-                        <h1 className="text-xs sm:text-sm font-black tracking-tight text-white flex items-center gap-1.5">
-                            IRONCORE <span className="text-[#00ff87]">WHATSAPP LIVE CRM</span>
+                        <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
+                        <h1 className="text-xs sm:text-sm font-semibold tracking-tight text-ink flex items-center gap-1.5">
+                            IRONCORE <span className="text-primary-ink">WHATSAPP LIVE CRM</span>
                         </h1>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                    <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-[#181a20] border border-zinc-800 text-zinc-400">
-                        <span className="text-[#00ff87]">●</span> Meta Cloud API v20.0
+                    <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-mono font-medium px-2.5 py-1 rounded-md bg-surface-subtle border border-line text-ink-muted">
+                        <span className="text-primary-ink">●</span> Meta Cloud API v20.0
                     </span>
                     <a
                         href={`https://wa.me/${activeMember.phone.replace(/[^0-9]/g, "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-bold text-black bg-[#00ff87] hover:bg-[#00e57a] px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
+                        className="text-xs font-bold text-white bg-primary hover:bg-primary-hover px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm active:scale-95"
                     >
-                        <span>⚡</span>
+                        <Send className="w-3.5 h-3.5" />
                         <span className="hidden sm:inline">Direct WhatsApp Web</span>
                     </a>
                 </div>
@@ -435,8 +436,8 @@ function ChatSuiteInner() {
 
             {/* Notification Banner */}
             {notificationBanner && (
-                <div className="bg-[#00ff87]/15 border-b border-[#00ff87]/30 text-[#00ff87] text-xs font-semibold px-4 py-1.5 text-center transition-all flex items-center justify-center gap-2">
-                    <span>✓</span> {notificationBanner}
+                <div className="bg-primary-soft border-b border-primary/30 text-primary-ink text-xs font-semibold px-4 py-1.5 text-center transition-all flex items-center justify-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 shrink-0" /> {notificationBanner}
                 </div>
             )}
 
@@ -445,32 +446,32 @@ function ChatSuiteInner() {
                 {/* ================================================================= */}
                 {/* LEFT SIDEBAR: MEMBER ROSTER                                       */}
                 {/* ================================================================= */}
-                <div className="w-80 sm:w-88 flex-shrink-0 bg-[#121418] border border-zinc-800/90 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+                <div className="w-80 sm:w-88 flex-shrink-0 bg-surface border border-line rounded-2xl flex flex-col overflow-hidden shadow-xl">
                     {/* Search & Header */}
-                    <div className="p-3.5 border-b border-zinc-800/80 space-y-3">
+                    <div className="p-3.5 border-b border-line space-y-3">
                         <div className="flex items-center justify-between">
-                            <h2 className="text-xs font-black tracking-wider uppercase text-zinc-400">
+                            <h2 className="text-xs font-semibold tracking-wider uppercase text-ink-muted">
                                 Conversations ({members.length})
                             </h2>
-                            <span className="text-[10px] font-mono text-[#00ff87] font-semibold bg-[#00ff87]/10 px-2 py-0.5 rounded border border-[#00ff87]/20">
+                            <span className="text-[10px] font-mono text-primary-ink font-semibold bg-primary-soft px-2 py-0.5 rounded border border-primary/30">
                                 Live Gateway
                             </span>
                         </div>
 
                         <div className="relative">
-                            <span className="absolute left-3 top-2.5 text-zinc-500 text-xs">🔍</span>
+                            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-ink-subtle" />
                             <input
                                 type="text"
                                 placeholder="Search member name or phone..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full bg-[#181a20] border border-zinc-800 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]/60"
+                                className="w-full bg-surface-subtle border border-line rounded-xl pl-8 pr-3 py-1.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary/60"
                             />
                         </div>
                     </div>
 
                     {/* Member List */}
-                    <div className="flex-1 overflow-y-auto divide-y divide-zinc-800/50">
+                    <div className="flex-1 overflow-y-auto divide-y divide-line">
                         {filteredMembers.map((member) => {
                             const isSelected = member.id === selectedMemberId;
                             return (
@@ -479,13 +480,13 @@ function ChatSuiteInner() {
                                     onClick={() => selectMember(member.id)}
                                     className={`w-full text-left p-3.5 flex items-start gap-3 transition-colors ${
                                         isSelected
-                                            ? "bg-[#1c1f26] border-l-4 border-l-[#00ff87]"
-                                            : "hover:bg-[#181a20]/70"
+                                            ? "bg-primary-soft border-l-4 border-l-primary"
+                                            : "hover:bg-surface-subtle"
                                     }`}
                                 >
                                     {/* Avatar */}
                                     <div
-                                        className={`w-10 h-10 rounded-xl ${member.avatarBg} flex-shrink-0 flex items-center justify-center font-black text-white text-sm shadow-md`}
+                                        className={`w-10 h-10 rounded-xl ${member.avatarBg} flex-shrink-0 flex items-center justify-center font-semibold text-ink text-sm shadow-md`}
                                     >
                                         {member.name.charAt(0)}
                                     </div>
@@ -493,31 +494,31 @@ function ChatSuiteInner() {
                                     {/* Conversation Preview */}
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center justify-between gap-1">
-                                            <span className="font-bold text-xs text-white truncate">
+                                            <span className="font-bold text-xs text-ink truncate">
                                                 {member.name}
                                             </span>
-                                            <span className="text-[10px] font-mono text-zinc-500 whitespace-nowrap">
+                                            <span className="text-[10px] font-mono text-ink-subtle whitespace-nowrap">
                                                 {member.lastTime}
                                             </span>
                                         </div>
 
                                         <div className="flex items-center gap-1.5 mt-0.5">
-                                            <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-zinc-800 text-zinc-400">
+                                            <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-surface-muted text-ink-muted">
                                                 {member.plan}
                                             </span>
-                                            <span className="text-[10px] text-amber-400 font-bold">
-                                                🔥 {member.streakDays}d
+                                            <span className="text-[10px] text-warning-ink font-bold">
+                                                <Flame className="w-3 h-3 inline -mt-0.5" /> {member.streakDays}d
                                             </span>
                                         </div>
 
-                                        <p className="text-[11px] text-zinc-400 truncate mt-1">
+                                        <p className="text-[11px] text-ink-muted truncate mt-1">
                                             {member.lastMessage}
                                         </p>
                                     </div>
 
                                     {/* Unread Badge */}
                                     {member.unreadCount > 0 && (
-                                        <div className="w-5 h-5 rounded-full bg-[#00ff87] text-black text-[10px] font-black flex items-center justify-center flex-shrink-0 self-center">
+                                        <div className="w-5 h-5 rounded-full bg-primary text-white text-[10px] font-semibold flex items-center justify-center flex-shrink-0 self-center">
                                             {member.unreadCount}
                                         </div>
                                     )}
@@ -530,26 +531,26 @@ function ChatSuiteInner() {
                 {/* ================================================================= */}
                 {/* CENTER / RIGHT PANEL: CHAT WORKSTATION                            */}
                 {/* ================================================================= */}
-                <div className="flex-1 bg-[#121418] border border-zinc-800/90 rounded-2xl flex flex-col overflow-hidden shadow-xl">
+                <div className="flex-1 bg-surface border border-line rounded-2xl flex flex-col overflow-hidden shadow-xl">
                     {/* Active Conversation Header */}
-                    <div className="p-3.5 sm:p-4 border-b border-zinc-800/80 bg-[#15171d] flex items-center justify-between flex-shrink-0">
+                    <div className="p-3.5 sm:p-4 border-b border-line bg-surface flex items-center justify-between flex-shrink-0">
                         <div className="flex items-center gap-3">
                             <div
-                                className={`w-10 h-10 rounded-xl ${activeMember.avatarBg} flex items-center justify-center font-black text-white text-sm shadow`}
+                                className={`w-10 h-10 rounded-xl ${activeMember.avatarBg} flex items-center justify-center font-semibold text-ink text-sm shadow`}
                             >
                                 {activeMember.name.charAt(0)}
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h3 className="font-bold text-sm text-white">{activeMember.name}</h3>
-                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-[#00ff87]/10 text-[#00ff87] border border-[#00ff87]/30">
+                                    <h3 className="font-bold text-sm text-ink">{activeMember.name}</h3>
+                                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-primary-soft text-primary-ink border border-primary/30">
                                         {activeMember.plan}
                                     </span>
-                                    <span className="text-[10px] font-bold text-amber-400">
-                                        🔥 {activeMember.streakDays}d Streak
+                                    <span className="text-[10px] font-bold text-warning-ink">
+                                        <Flame className="w-3 h-3 inline -mt-0.5" /> {activeMember.streakDays}d Streak
                                     </span>
                                 </div>
-                                <span className="text-xs font-mono text-zinc-400">
+                                <span className="text-xs font-mono text-ink-muted">
                                     {activeMember.phone} • Renewal Due: {activeMember.dueDate}
                                 </span>
                             </div>
@@ -558,25 +559,25 @@ function ChatSuiteInner() {
                         {/* Meta 24-Hour Window Badge */}
                         <div className="flex items-center gap-2">
                             {activeMember.metaWindowActive ? (
-                                <div className="bg-[#00ff87]/10 border border-[#00ff87]/30 px-3 py-1.5 rounded-xl flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-[#00ff87] animate-pulse" />
+                                <div className="bg-primary-soft border border-primary/30 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                                     <div className="text-right">
-                                        <span className="text-[10px] font-bold text-[#00ff87] uppercase block tracking-wider leading-tight">
+                                        <span className="text-[10px] font-bold text-primary-ink uppercase block tracking-wider leading-tight">
                                             Meta 24h Window Active
                                         </span>
-                                        <span className="text-[10px] font-mono text-zinc-400 block leading-tight">
+                                        <span className="text-[10px] font-mono text-ink-muted block leading-tight">
                                             {activeMember.windowHoursRemaining}h remaining (Freeform enabled)
                                         </span>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-xl flex items-center gap-2">
-                                    <div className="w-2 h-2 rounded-full bg-amber-400" />
+                                <div className="bg-warning-soft border border-warning/30 px-3 py-1.5 rounded-xl flex items-center gap-2">
+                                    <div className="w-2 h-2 rounded-full bg-warning" />
                                     <div className="text-right">
-                                        <span className="text-[10px] font-bold text-amber-400 uppercase block tracking-wider leading-tight">
+                                        <span className="text-[10px] font-bold text-warning-ink uppercase block tracking-wider leading-tight">
                                             Template Message Mode
                                         </span>
-                                        <span className="text-[10px] font-mono text-zinc-400 block leading-tight">
+                                        <span className="text-[10px] font-mono text-ink-muted block leading-tight">
                                             Meta 24h window closed
                                         </span>
                                     </div>
@@ -586,41 +587,41 @@ function ChatSuiteInner() {
                     </div>
 
                     {/* Quick Template Action Pills Bar */}
-                    <div className="px-3.5 py-2.5 bg-[#181a20] border-b border-zinc-800/80 flex items-center gap-2 overflow-x-auto scrollbar-none">
-                        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider whitespace-nowrap pl-1">
+                    <div className="px-3.5 py-2.5 bg-surface-subtle border-b border-line flex items-center gap-2 overflow-x-auto scrollbar-none">
+                        <span className="text-[10px] font-bold text-ink-muted uppercase tracking-wider whitespace-nowrap pl-1">
                             Quick Templates:
                         </span>
                         <button
                             onClick={() => applyTemplate("fee")}
-                            className="px-3 py-1 rounded-lg bg-[#20232a] hover:bg-[#282c35] text-zinc-200 border border-zinc-700/80 text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
+                            className="px-3 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink border border-line-strong text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
                         >
-                            <span>📅</span> Send Fee Reminder
+                            <CalendarClock className="w-3.5 h-3.5" /> Send Fee Reminder
                         </button>
                         <button
                             onClick={() => applyTemplate("diet")}
-                            className="px-3 py-1 rounded-lg bg-[#20232a] hover:bg-[#282c35] text-zinc-200 border border-zinc-700/80 text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
+                            className="px-3 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink border border-line-strong text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
                         >
-                            <span>🥗</span> Send Diet Follow-up
+                            <Utensils className="w-3.5 h-3.5" /> Send Diet Follow-up
                         </button>
                         <button
                             onClick={() => applyTemplate("streak")}
-                            className="px-3 py-1 rounded-lg bg-[#20232a] hover:bg-[#282c35] text-zinc-200 border border-zinc-700/80 text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
+                            className="px-3 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink border border-line-strong text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
                         >
-                            <span>🔥</span> Send Streak Congratulation
+                            <Flame className="w-3.5 h-3.5" /> Send Streak Congratulation
                         </button>
                         <button
                             onClick={() => applyTemplate("checkin")}
-                            className="px-3 py-1 rounded-lg bg-[#20232a] hover:bg-[#282c35] text-zinc-200 border border-zinc-700/80 text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
+                            className="px-3 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink border border-line-strong text-[11px] font-semibold whitespace-nowrap transition-colors flex items-center gap-1.5"
                         >
-                            <span>🏋️</span> Workout Check-in
+                            <Dumbbell className="w-3.5 h-3.5" /> Workout Check-in
                         </button>
                     </div>
 
                     {/* Messages Thread Canvas */}
-                    <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-[#0c0d11]">
+                    <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 bg-surface-subtle">
                         {/* Session Date Indicator */}
                         <div className="flex justify-center my-2">
-                            <span className="bg-[#181a20] border border-zinc-800 text-zinc-400 text-[10px] font-mono px-3 py-1 rounded-full uppercase tracking-wider">
+                            <span className="bg-surface-subtle border border-line text-ink-muted text-[10px] font-mono px-3 py-1 rounded-full uppercase tracking-wider">
                                 End-to-End Encrypted via Meta WhatsApp Cloud API
                             </span>
                         </div>
@@ -635,24 +636,24 @@ function ChatSuiteInner() {
                                     <div
                                         className={`max-w-[80%] sm:max-w-[70%] rounded-2xl px-4 py-2.5 text-xs shadow-md transition-all ${
                                             isAdmin
-                                                ? "bg-[#0b3823] text-emerald-50 rounded-tr-xs border border-[#00ff87]/30"
-                                                : "bg-[#181a20] text-zinc-100 rounded-tl-xs border border-zinc-800"
+                                                ? "bg-primary-soft text-success-ink rounded-tr-xs border border-primary/30"
+                                                : "bg-surface-subtle text-ink rounded-tl-xs border border-line"
                                         }`}
                                     >
                                         {msg.isTemplate && (
-                                            <span className="text-[9px] uppercase tracking-wider font-mono font-bold text-[#00ff87] block mb-1">
+                                            <span className="text-[9px] uppercase tracking-wider font-mono font-bold text-primary-ink block mb-1">
                                                 ★ Verified Meta Template
                                             </span>
                                         )}
                                         <p className="leading-relaxed whitespace-pre-wrap">{msg.text}</p>
                                         <div
                                             className={`flex items-center gap-1 justify-end text-[10px] font-mono mt-1 ${
-                                                isAdmin ? "text-emerald-300/80" : "text-zinc-500"
+                                                isAdmin ? "text-success-ink/80" : "text-ink-subtle"
                                             }`}
                                         >
                                             <span>{msg.timestamp}</span>
                                             {isAdmin && (
-                                                <span className="text-[#00ff87] font-bold">
+                                                <span className="text-primary-ink font-bold">
                                                     {msg.status === "read" ? "✓✓" : "✓"}
                                                 </span>
                                             )}
@@ -665,13 +666,13 @@ function ChatSuiteInner() {
                     </div>
 
                     {/* Bottom Message Input Bar */}
-                    <div className="p-3 sm:p-4 border-t border-zinc-800/80 bg-[#15171d]">
+                    <div className="p-3 sm:p-4 border-t border-line bg-surface">
                         {!activeMember.metaWindowActive && (
-                            <div className="mb-2 text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg flex items-center justify-between">
+                            <div className="mb-2 text-[11px] text-warning-ink bg-warning-soft border border-warning/30 px-3 py-1.5 rounded-lg flex items-center justify-between">
                                 <span>
-                                    ⚠️ Meta 24-Hour window expired. Outgoing message will be sent as a verified HSM template.
+                                    Meta 24-hour window expired. Outgoing message will be sent as a verified HSM template.
                                 </span>
-                                <span className="font-bold text-amber-300 text-[10px]">HSM Mode</span>
+                                <span className="font-bold text-warning-ink text-[10px]">HSM Mode</span>
                             </div>
                         )}
 
@@ -685,16 +686,16 @@ function ChatSuiteInner() {
                                 }
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value)}
-                                className="flex-1 bg-[#1c1f26] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]/80"
+                                className="flex-1 bg-surface-subtle border border-line rounded-xl px-4 py-2.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary/60"
                             />
 
                             <button
                                 type="submit"
                                 disabled={!inputText.trim() || isSending}
-                                className="bg-[#00ff87] hover:bg-[#00e57a] disabled:opacity-40 disabled:hover:bg-[#00ff87] text-black font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-1.5 flex-shrink-0"
+                                className="bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:hover:bg-primary text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md active:scale-95 flex items-center gap-1.5 flex-shrink-0"
                             >
                                 <span>Send</span>
-                                <span>➤</span>
+                                <Send className="w-3.5 h-3.5" />
                             </button>
                         </form>
                     </div>
@@ -708,7 +709,7 @@ export default function AdminChatPage() {
     return (
         <Suspense
             fallback={
-                <div className="min-h-screen bg-[#0a0b0e] text-white flex items-center justify-center text-xs font-mono">
+                <div className="min-h-screen bg-surface-subtle text-ink flex items-center justify-center text-xs font-mono">
                     Loading IronCore WhatsApp CRM...
                 </div>
             }

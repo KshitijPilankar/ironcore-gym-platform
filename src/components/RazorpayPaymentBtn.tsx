@@ -202,7 +202,7 @@ export default function RazorpayPaymentBtn({
                     promoCode: promoCodeApplied,
                 },
                 theme: {
-                    color: '#00ff87',
+                    color: '#3B82F6',
                 },
                 handler: function (response: any) {
                     const now = new Date();

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { QrCode, Dumbbell, MessageCircle, Banknote, LogOut, CheckCircle2, Info, AlertTriangle, CreditCard, Sun, Moon, BarChart3, Users, ClipboardList, UserX, Loader2, Send, Download, Flame, Check, Smartphone, Trophy, UserPlus, Pencil, Search, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface Member {
@@ -890,24 +891,24 @@ export default function GymAdminDashboard() {
     if (!isMounted) return null;
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] p-6 lg:p-10 font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink p-6 lg:p-10 font-sans">
             <div className="max-w-6xl mx-auto space-y-8">
                 {/* Navigation & Header */}
                 <div>
                     <Link
                         href="/"
-                        className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1 mb-3"
+                        className="text-xs text-ink-muted hover:text-ink transition-colors flex items-center gap-1 mb-3"
                     >
                         ← Back to IronCore Site
                     </Link>
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
                                 IRONCORE CRM &{" "}
-                                <span className="text-[#00ff87]">WHATSAPP BILLING</span>
+                                <span className="text-primary-ink">WHATSAPP BILLING</span>
                             </h1>
-                            <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                            <p className="text-xs sm:text-sm text-ink-muted mt-1">
                                 Manage memberships, collect renewals, and track top gym streaks.
                             </p>
                         </div>
@@ -915,45 +916,45 @@ export default function GymAdminDashboard() {
                         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
                             <Link
                                 href="/admin/kiosk"
-                                className="bg-[#1b1c20] hover:bg-[#23252a] text-[#00ff87] border border-[#00ff87]/50 hover:border-[#00ff87] font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95"
+                                className="bg-surface hover:bg-surface-subtle text-primary-ink border border-primary/60 hover:border-primary font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95"
                             >
-                                <span>📱</span> Gate QR Kiosk
+                                <QrCode className="w-4 h-4" /> Gate QR Kiosk
                             </Link>
 
                             <Link
                                 href="/trainer"
-                                className="bg-[#1b1c20] hover:bg-[#23252a] text-zinc-200 border border-zinc-800 hover:border-[#00ff87]/50 font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm"
+                                className="bg-surface hover:bg-surface-subtle text-ink border border-line hover:border-primary/60 font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm"
                             >
-                                <span>🏋️</span> Trainer Portal →
+                                <Dumbbell className="w-4 h-4" /> Trainer Portal
                             </Link>
 
                             <Link
                                 href="/admin/chat"
-                                className="bg-[#1b1c20] hover:bg-[#23252a] text-[#00ff87] border border-[#00ff87]/40 hover:border-[#00ff87] font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95"
+                                className="bg-surface hover:bg-surface-subtle text-primary-ink border border-primary/30 hover:border-primary font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95"
                             >
-                                <span>💬</span> Member Live Chat
+                                <MessageCircle className="w-4 h-4" /> Member Live Chat
                             </Link>
 
                             <button
                                 onClick={() => handleOpenCashModal()}
-                                className="bg-[#1b1c20] hover:bg-[#252830] text-amber-400 border border-amber-500/40 hover:border-amber-400 font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
+                                className="bg-surface hover:bg-surface-subtle text-warning-ink border border-warning/30 hover:border-warning font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95 cursor-pointer"
                             >
-                                <span>💵</span> Record Cash / Desk
+                                <Banknote className="w-4 h-4" /> Record Cash / Desk
                             </button>
 
                             <button
                                 onClick={() => setIsAddModalOpen(true)}
-                                className="bg-[#00ff87] hover:bg-[#00e57a] text-black font-semibold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-lg shadow-[#00ff87]/20 active:scale-95 cursor-pointer"
+                                className="bg-primary hover:bg-primary-hover text-white font-semibold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-lg active:scale-95 cursor-pointer"
                             >
                                 <span>+</span> Add Member
                             </button>
 
                             <button
                                 onClick={handleAdminLogout}
-                                className="bg-[#1b1c20] hover:bg-red-500/10 hover:border-red-500/40 hover:text-red-400 text-zinc-400 font-semibold text-xs px-3.5 py-2.5 rounded-lg border border-zinc-800 transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
+                                className="bg-surface hover:bg-danger-soft hover:border-danger/30 hover:text-danger-ink text-ink-muted font-semibold text-xs px-3.5 py-2.5 rounded-lg border border-line transition-all flex items-center gap-1.5 cursor-pointer shadow-sm active:scale-95"
                                 title="Sign out of Owner CRM"
                             >
-                                <span>🚪</span> Sign Out
+                                <LogOut className="w-4 h-4" /> Sign Out
                             </button>
                         </div>
                     </div>
@@ -963,19 +964,19 @@ export default function GymAdminDashboard() {
                 {feedbackToast && (
                     <div
                         className={`p-4 rounded-2xl text-xs font-semibold flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-200 shadow-xl ${feedbackToast.type === "success"
-                                ? "bg-[#00ff87]/10 border border-[#00ff87]/40 text-[#00ff87]"
+                                ? "bg-primary-soft border border-primary/30 text-primary-ink"
                                 : feedbackToast.type === "warning"
-                                    ? "bg-amber-500/10 border border-amber-500/40 text-amber-300"
-                                    : "bg-red-500/10 border border-red-500/40 text-red-400"
+                                    ? "bg-warning-soft border border-warning/30 text-warning-ink"
+                                    : "bg-danger-soft border border-danger/30 text-danger-ink"
                             }`}
                     >
                         <div className="flex items-center gap-2.5">
                             <span className="text-sm">
                                 {feedbackToast.type === "success"
-                                    ? "✓"
+                                    ? <CheckCircle2 className="w-4 h-4" />
                                     : feedbackToast.type === "warning"
-                                        ? "⚡"
-                                        : "⚠️"}
+                                        ? <Info className="w-4 h-4" />
+                                        : <AlertTriangle className="w-4 h-4" />}
                             </span>
                             <span className="leading-relaxed">{feedbackToast.text}</span>
                         </div>
@@ -986,7 +987,7 @@ export default function GymAdminDashboard() {
                                     href={feedbackToast.actionUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="bg-[#00ff87] hover:bg-[#00e57a] text-black px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-1.5 whitespace-nowrap"
+                                    className="bg-primary hover:bg-primary-hover text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-1.5 whitespace-nowrap"
                                 >
                                     <span>Open WhatsApp Web</span>
                                     <span>↗</span>
@@ -994,7 +995,7 @@ export default function GymAdminDashboard() {
                             )}
                             <button
                                 onClick={() => setFeedbackToast(null)}
-                                className="text-zinc-400 hover:text-white px-2 py-1 text-xs cursor-pointer"
+                                className="text-ink-muted hover:text-ink px-2 py-1 text-xs cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -1005,106 +1006,106 @@ export default function GymAdminDashboard() {
                 {/* Roz ki Report — Real-Time KPIs (Zero Hardcoded Offsets) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {/* KPI 1: Collections & Cash vs Online Split */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm relative overflow-hidden">
+                    <div className="bg-surface border border-line rounded-xl p-5 shadow-sm relative overflow-hidden">
                         <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold tracking-wider text-[#00ff87] uppercase">
+                            <span className="text-[11px] font-semibold tracking-wider text-primary-ink uppercase">
                                 Roz ki Report • Collections
                             </span>
-                            <span className="flex items-center gap-1 text-[9px] font-mono text-[#00ff87] bg-[#00ff87]/10 px-2 py-0.5 rounded-full border border-[#00ff87]/20">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" /> Live
+                            <span className="flex items-center gap-1 text-[9px] font-mono text-primary-ink bg-primary-soft px-2 py-0.5 rounded-full border border-primary/30">
+                                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" /> Live
                             </span>
                         </div>
-                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
+                        <div className="text-3xl font-semibold text-ink mt-1 font-mono">
                             ₹{totalRevenue.toLocaleString("en-IN")}
                         </div>
-                        <div className="text-[10px] text-zinc-400 mt-1.5 font-mono flex items-center justify-between gap-2 border-t border-zinc-800/80 pt-1.5">
-                            <span>💳 Online: ₹{onlineRevenue.toLocaleString("en-IN")}</span>
-                            <span>💵 Cash: ₹{cashRevenue.toLocaleString("en-IN")}</span>
+                        <div className="text-[10px] text-ink-muted mt-1.5 font-mono flex items-center justify-between gap-2 border-t border-line pt-1.5">
+                            <span className="inline-flex items-center gap-1"><CreditCard className="w-3.5 h-3.5" /> Online: ₹{onlineRevenue.toLocaleString("en-IN")}</span>
+                            <span className="inline-flex items-center gap-1"><Banknote className="w-3.5 h-3.5" /> Cash: ₹{cashRevenue.toLocaleString("en-IN")}</span>
                         </div>
-                        <span className="text-[10px] text-[#00ff87] mt-0.5 block font-mono">
+                        <span className="text-[10px] text-primary-ink mt-0.5 block font-mono">
                             Today: ₹{todayRevenue.toLocaleString("en-IN")} • {payments.length} tx
                         </span>
                     </div>
 
                     {/* KPI 2: Pending Fees (Due + Overdue) */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
-                        <span className="text-[11px] font-semibold tracking-wider text-amber-500 uppercase">
+                    <div className="bg-surface border border-line rounded-xl p-5 shadow-sm">
+                        <span className="text-[11px] font-semibold tracking-wider text-warning-ink uppercase">
                             Pending Fees (Baaki)
                         </span>
-                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
+                        <div className="text-3xl font-semibold text-ink mt-1 font-mono">
                             ₹{pendingFeesAmount.toLocaleString("en-IN")}
                         </div>
-                        <span className="text-[10px] text-zinc-400 mt-1.5 block font-mono">
+                        <span className="text-[10px] text-ink-muted mt-1.5 block font-mono">
                             {members.filter((m) => m.status === "Due" || m.status === "Overdue").length} due / overdue athletes
                         </span>
                     </div>
 
                     {/* KPI 3: Aaj ki Attendance */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
-                        <span className="text-[11px] font-semibold tracking-wider text-sky-400 uppercase">
+                    <div className="bg-surface border border-line rounded-xl p-5 shadow-sm">
+                        <span className="text-[11px] font-semibold tracking-wider text-sky-700 uppercase">
                             Aaj ki Attendance
                         </span>
-                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
-                            {todayAttendance.length} <span className="text-sm font-normal text-zinc-400">check-ins</span>
+                        <div className="text-3xl font-semibold text-ink mt-1 font-mono">
+                            {todayAttendance.length} <span className="text-sm font-normal text-ink-muted">check-ins</span>
                         </div>
-                        <div className="text-[10px] text-zinc-400 mt-1.5 font-mono flex items-center gap-3">
-                            <span className="text-amber-300">☀️ Morning: {todayMorningCount}</span>
-                            <span className="text-indigo-300">🌙 Evening: {todayEveningCount}</span>
+                        <div className="text-[10px] text-ink-muted mt-1.5 font-mono flex items-center gap-3">
+                            <span className="text-warning-ink inline-flex items-center gap-1"><Sun className="w-3.5 h-3.5" /> Morning: {todayMorningCount}</span>
+                            <span className="text-indigo-700 inline-flex items-center gap-1"><Moon className="w-3.5 h-3.5" /> Evening: {todayEveningCount}</span>
                         </div>
                     </div>
 
                     {/* KPI 4: Real Active Roster & Absent Radar */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm">
-                        <span className="text-[11px] font-semibold tracking-wider text-emerald-400 uppercase">
+                    <div className="bg-surface border border-line rounded-xl p-5 shadow-sm">
+                        <span className="text-[11px] font-semibold tracking-wider text-success-ink uppercase">
                             Total Roster &amp; Smart Pass
                         </span>
-                        <div className="text-3xl font-extrabold text-white mt-1 font-mono">
+                        <div className="text-3xl font-semibold text-ink mt-1 font-mono">
                             {members.length}{" "}
-                            <span className="text-sm font-normal text-zinc-400">
+                            <span className="text-sm font-normal text-ink-muted">
                                 ({members.filter((m) => m.plan.toLowerCase().includes("smart")).length} Smart)
                             </span>
                         </div>
-                        <span className="text-[10px] text-red-400 mt-1.5 block font-mono">
-                            🚨 {absentMembers.length} gayab members (7+ days absent)
+                        <span className="text-[10px] text-danger-ink mt-1.5 block font-mono">
+                            <AlertTriangle className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />{absentMembers.length} gayab members (7+ days absent)
                         </span>
                     </div>
                 </div>
 
                 {/* 7-Day Attendance Bar Chart */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 shadow-sm space-y-4">
+                <div className="bg-surface border border-line rounded-xl p-5 shadow-sm space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <h3 className="text-xs font-extrabold uppercase tracking-wider text-white flex items-center gap-2">
-                                <span>📊</span> 7-Day Gym Footfall Trend
+                            <h3 className="text-xs font-semibold uppercase tracking-wider text-ink flex items-center gap-2">
+                                <BarChart3 className="w-4 h-4" /> 7-Day Gym Footfall Trend
                             </h3>
-                            <p className="text-[11px] text-zinc-400">
+                            <p className="text-[11px] text-ink-muted">
                                 Daily verified QR Gate &amp; Athlete Portal check-ins across the last 7 days
                             </p>
                         </div>
-                        <span className="text-[10px] font-mono text-[#00ff87] bg-[#00ff87]/10 border border-[#00ff87]/20 px-2.5 py-1 rounded-full self-start sm:self-auto">
+                        <span className="text-[10px] font-mono text-primary-ink bg-primary-soft border border-primary/30 px-2.5 py-1 rounded-full self-start sm:self-auto">
                             {attendanceLogs.length} Total Logged Visits
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-7 gap-2 sm:gap-4 items-end h-32 pt-4 px-1 border-t border-zinc-800/60">
+                    <div className="grid grid-cols-7 gap-2 sm:gap-4 items-end h-32 pt-4 px-1 border-t border-line">
                         {sevenDayChartData.map((bar) => {
                             const heightPct = Math.max(12, Math.round((bar.count / maxChartCount) * 100));
                             return (
                                 <div key={bar.iso} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                                    <span className="text-[10px] font-mono font-bold text-zinc-300">
+                                    <span className="text-[10px] font-mono font-bold text-ink-muted">
                                         {bar.count}
                                     </span>
-                                    <div className="w-full max-w-[42px] bg-[#1b1c20] rounded-t-lg h-20 flex items-end overflow-hidden border border-zinc-800/80">
+                                    <div className="w-full max-w-[42px] bg-surface rounded-t-lg h-20 flex items-end overflow-hidden border border-line">
                                         <div
                                             className={`w-full rounded-t-md transition-all duration-500 ${
-                                                bar.isToday ? "bg-[#00ff87]" : "bg-emerald-500/50"
+                                                bar.isToday ? "bg-primary" : "bg-success-soft"
                                             }`}
                                             style={{ height: `${heightPct}%` }}
                                         />
                                     </div>
                                     <span
                                         className={`text-[10px] font-mono ${
-                                            bar.isToday ? "text-[#00ff87] font-bold" : "text-zinc-500"
+                                            bar.isToday ? "text-primary-ink font-bold" : "text-ink-subtle"
                                         }`}
                                     >
                                         {bar.isToday ? "Today" : bar.weekday}
@@ -1116,50 +1117,50 @@ export default function GymAdminDashboard() {
                 </div>
 
                 {/* Operations & Revenue Table Container */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div className="bg-surface border border-line rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
                     {/* View Mode Tabs, Bulk Dispatch & CSV Export Controls */}
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-zinc-800/80 pb-3">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-line pb-3">
                         <div className="flex items-center gap-2 flex-wrap">
                             <button
                                 onClick={() => setActiveTab("members")}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     activeTab === "members"
-                                        ? "bg-[#1b1c20] text-[#00ff87] border border-[#00ff87]/40 shadow-sm"
-                                        : "text-zinc-400 hover:text-white"
+                                        ? "bg-surface text-primary-ink border border-primary/30 shadow-sm"
+                                        : "text-ink-muted hover:text-ink"
                                 }`}
                             >
-                                <span>🛡️ Members ({filteredMembers.length})</span>
+                                <Users className="w-3.5 h-3.5" /><span>Members ({filteredMembers.length})</span>
                             </button>
                             <button
                                 onClick={() => setActiveTab("attendance")}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     activeTab === "attendance"
-                                        ? "bg-[#1b1c20] text-[#00ff87] border border-[#00ff87]/40 shadow-sm"
-                                        : "text-zinc-400 hover:text-white"
+                                        ? "bg-surface text-primary-ink border border-primary/30 shadow-sm"
+                                        : "text-ink-muted hover:text-ink"
                                 }`}
                             >
-                                <span>📋 Aaj ki Attendance ({todayAttendance.length})</span>
+                                <ClipboardList className="w-3.5 h-3.5" /><span>Aaj ki Attendance ({todayAttendance.length})</span>
                             </button>
                             <button
                                 onClick={() => setActiveTab("absent")}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     activeTab === "absent"
-                                        ? "bg-[#1b1c20] text-red-400 border border-red-500/40 shadow-sm"
-                                        : "text-zinc-400 hover:text-white"
+                                        ? "bg-surface text-danger-ink border border-danger/30 shadow-sm"
+                                        : "text-ink-muted hover:text-ink"
                                 }`}
                             >
-                                <span>🚨 Gayab Members (7+ Days) ({absentMembers.length})</span>
+                                <UserX className="w-3.5 h-3.5" /><span>Gayab Members (7+ Days) ({absentMembers.length})</span>
                             </button>
                             <button
                                 onClick={() => setActiveTab("payments")}
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                                     activeTab === "payments"
-                                        ? "bg-[#1b1c20] text-[#00ff87] border border-[#00ff87]/40 shadow-sm"
-                                        : "text-zinc-400 hover:text-white"
+                                        ? "bg-surface text-primary-ink border border-primary/30 shadow-sm"
+                                        : "text-ink-muted hover:text-ink"
                                 }`}
                             >
-                                <span>💳 Collections ({payments.length})</span>
-                                <span className="w-2 h-2 rounded-full bg-[#00ff87] animate-pulse" />
+                                <CreditCard className="w-3.5 h-3.5" /><span>Collections ({payments.length})</span>
+                                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                             </button>
                         </div>
 
@@ -1173,19 +1174,19 @@ export default function GymAdminDashboard() {
                                         disabled={isBulkSending || members.filter((m) => m.status === "Due" || m.status === "Overdue").length === 0}
                                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm ${
                                             isBulkSending
-                                                ? "bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed"
-                                                : "bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 cursor-pointer active:scale-95"
+                                                ? "bg-surface-muted text-ink-subtle border border-line-strong cursor-not-allowed"
+                                                : "bg-warning-soft hover:bg-amber-100 text-warning-ink border border-warning/30 cursor-pointer active:scale-95"
                                         }`}
                                         title="Send WhatsApp renewal reminders to all due or overdue members"
                                     >
                                         {isBulkSending ? (
                                             <>
-                                                <span className="animate-spin text-xs">🌀</span>
+                                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                                 <span>Reminding ({bulkProgress?.current}/{bulkProgress?.total})...</span>
                                             </>
                                         ) : (
                                             <>
-                                                <span>⚡</span>
+                                                <Send className="w-3.5 h-3.5" />
                                                 <span>Remind All Due ({members.filter((m) => m.status === "Due" || m.status === "Overdue").length})</span>
                                             </>
                                         )}
@@ -1194,10 +1195,10 @@ export default function GymAdminDashboard() {
                                     {/* Export Roster CSV */}
                                     <button
                                         onClick={handleExportRosterCSV}
-                                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1b1c20] hover:bg-[#252830] text-zinc-300 hover:text-white border border-zinc-800 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
+                                        className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface hover:bg-surface-subtle text-ink-muted hover:text-ink border border-line transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
                                         title="Download Members Roster as CSV spreadsheet"
                                     >
-                                        <span>📄</span>
+                                        <Download className="w-3.5 h-3.5" />
                                         <span>Export Roster CSV</span>
                                     </button>
                                 </>
@@ -1207,20 +1208,20 @@ export default function GymAdminDashboard() {
                                 <button
                                     onClick={() => handleBulkReengageAbsent(filteredAbsentMembers)}
                                     disabled={isAbsentSending || filteredAbsentMembers.length === 0}
-                                    className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 shadow-sm ${
+                                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 shadow-sm ${
                                         isAbsentSending
-                                            ? "bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed"
-                                            : "bg-[#00ff87] hover:bg-[#00e57a] text-black cursor-pointer active:scale-95"
+                                            ? "bg-surface-muted text-ink-subtle border border-line-strong cursor-not-allowed"
+                                            : "bg-primary hover:bg-primary-hover text-white cursor-pointer active:scale-95"
                                     }`}
                                 >
                                     {isAbsentSending ? (
                                         <>
-                                            <span className="animate-spin text-xs">🌀</span>
+                                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                             <span>Messaging ({absentProgress?.current}/{absentProgress?.total})...</span>
                                         </>
                                     ) : (
                                         <>
-                                            <span>📲</span>
+                                            <Send className="w-3.5 h-3.5" />
                                             <span>Sabko Message Bhejo ({filteredAbsentMembers.length})</span>
                                         </>
                                     )}
@@ -1230,18 +1231,18 @@ export default function GymAdminDashboard() {
                             {activeTab === "payments" && (
                                 <button
                                     onClick={handleExportRevenueCSV}
-                                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#1b1c20] hover:bg-[#252830] text-[#00ff87] border border-[#00ff87]/30 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
+                                    className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface hover:bg-surface-subtle text-primary-ink border border-primary/30 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
                                     title="Download Payment Collections as CSV spreadsheet"
                                 >
-                                    <span>📊</span>
+                                    <Download className="w-3.5 h-3.5" />
                                     <span>Export Revenue CSV</span>
                                 </button>
                             )}
 
                             {/* Search Input */}
                             <div className="relative w-full sm:w-52">
-                                <span className="absolute left-3 top-2 text-zinc-500 text-xs">
-                                    🔍
+                                <span className="absolute left-3 top-2 text-ink-subtle text-xs">
+                                    <Search className="w-3.5 h-3.5" />
                                 </span>
                                 <input
                                     type="text"
@@ -1252,7 +1253,7 @@ export default function GymAdminDashboard() {
                                     }
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full bg-[#1b1c20] border border-zinc-800/90 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]/60"
+                                    className="w-full bg-surface border border-line rounded-lg pl-8 pr-3 py-1.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary/60"
                                 />
                             </div>
                         </div>
@@ -1263,7 +1264,7 @@ export default function GymAdminDashboard() {
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
                                 <thead>
-                                    <tr className="text-zinc-500 border-b border-zinc-800/80 pb-2">
+                                    <tr className="text-ink-subtle border-b border-line pb-2">
                                         <th className="py-3 font-medium">Member</th>
                                         <th className="py-3 font-medium">Plan</th>
                                         <th className="py-3 font-medium">Due Date</th>
@@ -1272,7 +1273,7 @@ export default function GymAdminDashboard() {
                                         <th className="py-3 font-medium text-right">Quick Action</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-zinc-800/50">
+                                <tbody className="divide-y divide-line">
                                     {filteredMembers.map((member) => {
                                         const isSending = sendingId === member.id;
                                         const isSent = sentId === member.id;
@@ -1280,40 +1281,40 @@ export default function GymAdminDashboard() {
                                         return (
                                             <tr
                                                 key={member.id}
-                                                className="hover:bg-[#1a1b1f]/60 transition-colors"
+                                                className="hover:bg-surface transition-colors"
                                             >
-                                                <td className="py-3.5 font-semibold text-zinc-100">
+                                                <td className="py-3.5 font-semibold text-ink">
                                                     <div>{member.name}</div>
-                                                    <div className="text-[10px] font-mono font-normal text-zinc-500">
+                                                    <div className="text-[10px] font-mono font-normal text-ink-subtle">
                                                         +{member.phone}
                                                     </div>
                                                 </td>
-                                                <td className="py-3.5 text-zinc-400 font-mono">{member.plan}</td>
-                                                <td className="py-3.5 text-zinc-400 font-mono">
+                                                <td className="py-3.5 text-ink-muted font-mono">{member.plan}</td>
+                                                <td className="py-3.5 text-ink-muted font-mono">
                                                     <div>{member.dueDate}</div>
                                                     {(() => {
                                                         const days = calculateDaysLeft(member.dueDate);
                                                         if (days < 0) {
                                                             return (
-                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-red-500/15 text-red-400 border border-red-500/30">
+                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-danger-soft text-danger-ink border border-danger/30">
                                                                     Overdue ({Math.abs(days)}d)
                                                                 </span>
                                                             );
                                                         } else if (days === 0) {
                                                             return (
-                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-amber-500/15 text-amber-400 border border-amber-500/30 animate-pulse">
+                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-warning-soft text-warning-ink border border-warning/30 animate-pulse">
                                                                     Expires Today
                                                                 </span>
                                                             );
                                                         } else if (days <= 7) {
                                                             return (
-                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-warning-soft text-warning-ink border border-warning/30">
                                                                     {days}d Left
                                                                 </span>
                                                             );
                                                         } else {
                                                             return (
-                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30">
+                                                                <span className="text-[9px] px-1.5 py-0.2 rounded font-mono font-bold uppercase bg-primary-soft text-primary-ink border border-primary/30">
                                                                     {days}d Left
                                                                 </span>
                                                             );
@@ -1321,17 +1322,17 @@ export default function GymAdminDashboard() {
                                                     })()}
                                                 </td>
                                                 <td className="py-3.5">
-                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 font-mono">
-                                                        🔥 {member.streakDays}d
+                                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-warning-soft text-warning-ink border border-warning/30 font-mono">
+                                                        <Flame className="w-3.5 h-3.5 inline -mt-0.5" /> {member.streakDays}d
                                                     </span>
                                                 </td>
                                                 <td className="py-3.5">
                                                     <span
                                                         className={`inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono ${member.status === "Paid"
-                                                                ? "bg-[#00ff87]/10 text-[#00ff87]"
+                                                                ? "bg-primary-soft text-primary-ink"
                                                                 : member.status === "Overdue"
-                                                                    ? "bg-red-500/10 text-red-400"
-                                                                    : "bg-amber-500/10 text-amber-400"
+                                                                    ? "bg-danger-soft text-danger-ink"
+                                                                    : "bg-warning-soft text-warning-ink"
                                                             }`}
                                                     >
                                                         {member.status}
@@ -1342,28 +1343,28 @@ export default function GymAdminDashboard() {
                                                         {/* Quick Cash Record for this member */}
                                                         <button
                                                             onClick={() => handleOpenCashModal(member)}
-                                                            className="p-1.5 rounded-lg bg-[#181a20] hover:bg-amber-500/20 text-zinc-400 hover:text-amber-400 border border-zinc-800 hover:border-amber-500/30 transition-colors text-xs font-semibold cursor-pointer"
+                                                            className="p-1.5 rounded-lg bg-surface-subtle hover:bg-warning-soft text-ink-muted hover:text-warning-ink border border-line hover:border-warning/30 transition-colors text-xs font-semibold cursor-pointer"
                                                             title="Record Cash / Desk Payment for this member"
                                                         >
-                                                            💵
+                                                            <Banknote className="w-3.5 h-3.5" />
                                                         </button>
 
                                                         {/* Edit Member Details */}
                                                         <button
                                                             onClick={() => handleOpenEdit(member)}
-                                                            className="p-1.5 rounded-lg bg-[#181a20] hover:bg-zinc-800 text-zinc-400 hover:text-white border border-zinc-800 transition-colors text-xs font-semibold cursor-pointer"
+                                                            className="p-1.5 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink-muted hover:text-ink border border-line transition-colors text-xs font-semibold cursor-pointer"
                                                             title="Edit Member Details"
                                                         >
-                                                            ✏️
+                                                            <Pencil className="w-3.5 h-3.5" />
                                                         </button>
 
                                                         {/* Delete Member */}
                                                         <button
                                                             onClick={() => handleDeleteMember(member)}
-                                                            className="p-1.5 rounded-lg bg-[#181a20] hover:bg-red-500/20 text-zinc-400 hover:text-red-400 border border-zinc-800 hover:border-red-500/30 transition-colors text-xs font-semibold cursor-pointer"
+                                                            className="p-1.5 rounded-lg bg-surface-subtle hover:bg-danger-soft text-ink-muted hover:text-danger-ink border border-line hover:border-danger/30 transition-colors text-xs font-semibold cursor-pointer"
                                                             title="Remove Member from Roster"
                                                         >
-                                                            🗑️
+                                                            <Trash2 className="w-3.5 h-3.5" />
                                                         </button>
 
                                                         {/* Primary 1-Click Action: Smart API Dispatch with auto-fallback */}
@@ -1371,25 +1372,25 @@ export default function GymAdminDashboard() {
                                                             onClick={() => handleSmartReminderDispatch(member)}
                                                             disabled={isSending}
                                                             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all shadow-sm active:scale-95 cursor-pointer ${isSent
-                                                                    ? "bg-[#00ff87]/20 border border-[#00ff87] text-[#00ff87]"
+                                                                    ? "bg-primary-soft border border-primary text-primary-ink"
                                                                     : isSending
-                                                                        ? "bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed"
-                                                                        : "bg-[#00ff87]/10 hover:bg-[#00ff87]/20 border border-[#00ff87]/30 text-[#00ff87]"
+                                                                        ? "bg-surface-muted text-ink-subtle border border-line-strong cursor-not-allowed"
+                                                                        : "bg-primary-soft hover:bg-blue-100 border border-primary/30 text-primary-ink"
                                                                 }`}
                                                         >
                                                             {isSending ? (
                                                                 <>
-                                                                    <span className="animate-spin text-xs">🌀</span>
+                                                                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
                                                                     <span className="hidden md:inline">Sending...</span>
                                                                 </>
                                                             ) : isSent ? (
                                                                 <>
-                                                                    <span>✓</span>
+                                                                    <Check className="w-3.5 h-3.5" />
                                                                     <span className="hidden md:inline">Dispatched</span>
                                                                 </>
                                                             ) : (
                                                                 <>
-                                                                    <span>💬</span>
+                                                                    <MessageCircle className="w-3.5 h-3.5" />
                                                                     <span className="hidden md:inline">Remind</span>
                                                                 </>
                                                             )}
@@ -1400,10 +1401,10 @@ export default function GymAdminDashboard() {
                                                             href={buildPersonalizedWhatsAppUrl(member)}
                                                             target="_blank"
                                                             rel="noopener noreferrer"
-                                                            className="px-2 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#252830] text-zinc-400 hover:text-[#00ff87] border border-zinc-800 transition-colors text-xs font-semibold flex items-center gap-1"
+                                                            className="px-2 py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink-muted hover:text-primary-ink border border-line transition-colors text-xs font-semibold flex items-center gap-1"
                                                             title="Direct WhatsApp Web"
                                                         >
-                                                            <span>📱</span>
+                                                            <Smartphone className="w-3.5 h-3.5" />
                                                             <span className="hidden sm:inline text-[10px]">WA</span>
                                                         </a>
                                                     </div>
@@ -1418,45 +1419,45 @@ export default function GymAdminDashboard() {
                         /* Active Tab View: Aaj ki Attendance (Today's Register + Morning/Evening Split) */
                         <div className="space-y-4">
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <div className="bg-[#1b1c20] border border-zinc-800/80 rounded-xl p-4 flex items-center justify-between">
+                                <div className="bg-surface border border-line rounded-xl p-4 flex items-center justify-between">
                                     <div>
-                                        <span className="text-[10px] font-bold uppercase text-zinc-400 block">
+                                        <span className="text-[10px] font-bold uppercase text-ink-muted block">
                                             Today&apos;s Total Check-Ins
                                         </span>
-                                        <span className="text-2xl font-black text-white font-mono">
+                                        <span className="text-2xl font-semibold text-ink font-mono">
                                             {todayAttendance.length}
                                         </span>
                                     </div>
-                                    <span className="text-xl">📋</span>
+                                    <ClipboardList className="w-5 h-5 text-primary-ink" />
                                 </div>
-                                <div className="bg-[#1b1c20] border border-amber-500/20 rounded-xl p-4 flex items-center justify-between">
+                                <div className="bg-surface border border-warning/30 rounded-xl p-4 flex items-center justify-between">
                                     <div>
-                                        <span className="text-[10px] font-bold uppercase text-amber-400 block">
+                                        <span className="text-[10px] font-bold uppercase text-warning-ink block">
                                             Morning Batch (&lt;12 PM)
                                         </span>
-                                        <span className="text-2xl font-black text-amber-300 font-mono">
+                                        <span className="text-2xl font-semibold text-warning-ink font-mono">
                                             {todayMorningCount}
                                         </span>
                                     </div>
-                                    <span className="text-xl">☀️</span>
+                                    <Sun className="w-5 h-5 text-warning-ink" />
                                 </div>
-                                <div className="bg-[#1b1c20] border border-indigo-500/20 rounded-xl p-4 flex items-center justify-between">
+                                <div className="bg-surface border border-indigo-200 rounded-xl p-4 flex items-center justify-between">
                                     <div>
-                                        <span className="text-[10px] font-bold uppercase text-indigo-400 block">
+                                        <span className="text-[10px] font-bold uppercase text-indigo-700 block">
                                             Evening Batch (12 PM+)
                                         </span>
-                                        <span className="text-2xl font-black text-indigo-300 font-mono">
+                                        <span className="text-2xl font-semibold text-indigo-700 font-mono">
                                             {todayEveningCount}
                                         </span>
                                     </div>
-                                    <span className="text-xl">🌙</span>
+                                    <Moon className="w-5 h-5 text-indigo-700" />
                                 </div>
                             </div>
 
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead>
-                                        <tr className="text-zinc-500 border-b border-zinc-800/80 pb-2">
+                                        <tr className="text-ink-subtle border-b border-line pb-2">
                                             <th className="py-3 font-medium">Athlete</th>
                                             <th className="py-3 font-medium">Date (IST)</th>
                                             <th className="py-3 font-medium">Entry Time</th>
@@ -1466,10 +1467,10 @@ export default function GymAdminDashboard() {
                                             <th className="py-3 font-medium text-right">Method</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-zinc-800/50">
+                                    <tbody className="divide-y divide-line">
                                         {todayAttendance.length === 0 ? (
                                             <tr>
-                                                <td colSpan={7} className="py-8 text-center text-zinc-500 font-mono">
+                                                <td colSpan={7} className="py-8 text-center text-ink-subtle font-mono">
                                                     Aaj abhi tak koi gate check-in record nahi hua hai.
                                                 </td>
                                             </tr>
@@ -1488,38 +1489,38 @@ export default function GymAdminDashboard() {
                                                                 : `${Math.floor(att.durationMins / 60)}h ${att.durationMins % 60 > 0 ? `${att.durationMins % 60}m` : ""}`.trim()
                                                             : "—";
                                                     return (
-                                                    <tr key={att.id} className="hover:bg-[#1a1b1f]/60 transition-colors">
-                                                        <td className="py-3.5 font-semibold text-zinc-100">
+                                                    <tr key={att.id} className="hover:bg-surface transition-colors">
+                                                        <td className="py-3.5 font-semibold text-ink">
                                                             <div>{att.memberName}</div>
-                                                            <div className="text-[10px] font-mono font-normal text-zinc-500">
+                                                            <div className="text-[10px] font-mono font-normal text-ink-subtle">
                                                                 +{att.memberPhone}
                                                             </div>
                                                         </td>
-                                                        <td className="py-3.5 font-mono text-zinc-400">{att.date}</td>
-                                                        <td className="py-3.5 font-mono text-[#00ff87] font-bold">{att.time}</td>
+                                                        <td className="py-3.5 font-mono text-ink-muted">{att.date}</td>
+                                                        <td className="py-3.5 font-mono text-primary-ink font-bold">{att.time}</td>
                                                         <td className="py-3.5 font-mono">
                                                             {att.checkOutTime ? (
-                                                                <span className="text-sky-300 font-semibold">{att.checkOutTime}</span>
+                                                                <span className="text-sky-700 font-semibold">{att.checkOutTime}</span>
                                                             ) : (
-                                                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30">
-                                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" />
+                                                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary-soft text-primary-ink border border-primary/30">
+                                                                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                                                                     In Gym
                                                                 </span>
                                                             )}
                                                         </td>
-                                                        <td className="py-3.5 font-mono text-zinc-300">{durLabel}</td>
+                                                        <td className="py-3.5 font-mono text-ink-muted">{durLabel}</td>
                                                         <td className="py-3.5">
                                                             <span
                                                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase ${
                                                                     att.batch === "Morning"
-                                                                        ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                                                                        : "bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                                                                        ? "bg-warning-soft text-warning-ink border border-warning/30"
+                                                                        : "bg-indigo-50 text-indigo-700 border border-indigo-200"
                                                                 }`}
                                                             >
                                                                 {att.batch}
                                                             </span>
                                                         </td>
-                                                        <td className="py-3.5 text-right font-mono text-zinc-400">
+                                                        <td className="py-3.5 text-right font-mono text-ink-muted">
                                                             {att.method}
                                                         </td>
                                                     </tr>
@@ -1533,11 +1534,11 @@ export default function GymAdminDashboard() {
                     ) : activeTab === "absent" ? (
                         /* Active Tab View: Gayab Members (7+ Days Churn Radar) */
                         <div className="space-y-3">
-                            <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-xs text-red-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div className="p-3.5 rounded-xl bg-danger-soft border border-danger/30 text-xs text-danger-ink flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <span>
-                                    🚨 Athletes listed below have not visited in <strong>7+ days</strong>. Tap &quot;Sabko Message Bhejo&quot; to send a warm WhatsApp check-in!
+                                    Athletes listed below have not visited in <strong>7+ days</strong>. Tap &quot;Sabko Message Bhejo&quot; to send a warm WhatsApp check-in!
                                 </span>
-                                <span className="text-[10px] font-mono text-red-300">
+                                <span className="text-[10px] font-mono text-danger-ink">
                                     Message: &quot;Sab theek? Aapka plan abhi baaki hai, kal milte hain gym mein!&quot;
                                 </span>
                             </div>
@@ -1545,7 +1546,7 @@ export default function GymAdminDashboard() {
                             <div className="overflow-x-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead>
-                                        <tr className="text-zinc-500 border-b border-zinc-800/80 pb-2">
+                                        <tr className="text-ink-subtle border-b border-line pb-2">
                                             <th className="py-3 font-medium">Athlete</th>
                                             <th className="py-3 font-medium">Last Visit</th>
                                             <th className="py-3 font-medium">Absent For</th>
@@ -1553,11 +1554,11 @@ export default function GymAdminDashboard() {
                                             <th className="py-3 font-medium text-right">Re-Engage</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-zinc-800/50">
+                                    <tbody className="divide-y divide-line">
                                         {filteredAbsentMembers.length === 0 ? (
                                             <tr>
-                                                <td colSpan={5} className="py-8 text-center text-[#00ff87] font-mono">
-                                                    🎉 Sabhi members active hain! Koi 7+ din se gayab nahi hai.
+                                                <td colSpan={5} className="py-8 text-center text-primary-ink font-mono">
+                                                    Sabhi members active hain! Koi 7+ din se gayab nahi hai.
                                                 </td>
                                             </tr>
                                         ) : (
@@ -1566,24 +1567,24 @@ export default function GymAdminDashboard() {
                                                 const isSending = sendingId === m.id;
                                                 const isSent = sentId === m.id;
                                                 return (
-                                                    <tr key={m.id} className="hover:bg-[#1a1b1f]/60 transition-colors">
-                                                        <td className="py-3.5 font-semibold text-zinc-100">
+                                                    <tr key={m.id} className="hover:bg-surface transition-colors">
+                                                        <td className="py-3.5 font-semibold text-ink">
                                                             <div>{m.name}</div>
-                                                            <div className="text-[10px] font-mono font-normal text-zinc-500">
+                                                            <div className="text-[10px] font-mono font-normal text-ink-subtle">
                                                                 +{m.phone}
                                                             </div>
                                                         </td>
-                                                        <td className="py-3.5 font-mono text-zinc-400">
+                                                        <td className="py-3.5 font-mono text-ink-muted">
                                                             {m.lastVisitDate || "Never Recorded"}
                                                         </td>
                                                         <td className="py-3.5">
-                                                            <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-red-500/15 text-red-400 border border-red-500/30">
+                                                            <span className="px-2 py-0.5 rounded font-mono font-bold text-[10px] bg-danger-soft text-danger-ink border border-danger/30">
                                                                 {daysAbsent >= 999 ? "7+ Days" : `${daysAbsent} Days Absent`}
                                                             </span>
                                                         </td>
                                                         <td className="py-3.5">
-                                                            <span className="text-zinc-300 font-mono mr-2">{m.plan}</span>
-                                                            <span className="text-[10px] font-mono uppercase text-zinc-400">
+                                                            <span className="text-ink-muted font-mono mr-2">{m.plan}</span>
+                                                            <span className="text-[10px] font-mono uppercase text-ink-muted">
                                                                 [{m.status}]
                                                             </span>
                                                         </td>
@@ -1594,20 +1595,20 @@ export default function GymAdminDashboard() {
                                                                     disabled={isSending}
                                                                     className={`px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                                                                         isSent
-                                                                            ? "bg-[#00ff87]/20 text-[#00ff87] border border-[#00ff87]"
-                                                                            : "bg-[#00ff87]/10 hover:bg-[#00ff87]/20 text-[#00ff87] border border-[#00ff87]/30"
+                                                                            ? "bg-primary-soft text-primary-ink border border-primary"
+                                                                            : "bg-primary-soft hover:bg-blue-100 text-primary-ink border border-primary/30"
                                                                     }`}
                                                                 >
-                                                                    {isSending ? "Sending..." : isSent ? "✓ Sent" : "💬 Message Bhejo"}
+                                                                    {isSending ? "Sending..." : isSent ? "✓ Sent" : "Message Bhejo"}
                                                                 </button>
                                                                 <a
                                                                     href={buildAbsentWhatsAppUrl(m)}
                                                                     target="_blank"
                                                                     rel="noopener noreferrer"
-                                                                    className="px-2 py-1.5 rounded-lg bg-[#181a20] hover:bg-[#252830] text-zinc-400 hover:text-[#00ff87] border border-zinc-800 text-xs font-semibold"
+                                                                    className="px-2 py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink-muted hover:text-primary-ink border border-line text-xs font-semibold"
                                                                     title="Open WhatsApp Web"
                                                                 >
-                                                                    📱 WA
+                                                                    WA
                                                                 </a>
                                                             </div>
                                                         </td>
@@ -1624,7 +1625,7 @@ export default function GymAdminDashboard() {
                         <div className="overflow-x-auto">
                             <table className="w-full text-left text-xs">
                                 <thead>
-                                    <tr className="text-zinc-500 border-b border-zinc-800/80 pb-2">
+                                    <tr className="text-ink-subtle border-b border-line pb-2">
                                         <th className="py-3 font-medium">Payment ID</th>
                                         <th className="py-3 font-medium">Plan Activated</th>
                                         <th className="py-3 font-medium">Amount</th>
@@ -1634,10 +1635,10 @@ export default function GymAdminDashboard() {
                                         <th className="py-3 font-medium text-right">Verification</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-zinc-800/50">
+                                <tbody className="divide-y divide-line">
                                     {filteredPayments.length === 0 ? (
                                         <tr>
-                                            <td colSpan={7} className="py-8 text-center text-zinc-500 font-mono">
+                                            <td colSpan={7} className="py-8 text-center text-ink-subtle font-mono">
                                                 No online payments matching search query.
                                             </td>
                                         </tr>
@@ -1645,28 +1646,28 @@ export default function GymAdminDashboard() {
                                         filteredPayments.map((p) => (
                                             <tr
                                                 key={p.paymentId || p.id}
-                                                className="hover:bg-[#1a1b1f]/60 transition-colors"
+                                                className="hover:bg-surface transition-colors"
                                             >
-                                                <td className="py-3.5 font-mono text-zinc-200 font-medium">
+                                                <td className="py-3.5 font-mono text-ink font-medium">
                                                     {p.paymentId}
                                                 </td>
-                                                <td className="py-3.5 text-zinc-300 font-semibold">
+                                                <td className="py-3.5 text-ink-muted font-semibold">
                                                     {p.planName}
                                                 </td>
-                                                <td className="py-3.5 font-mono text-[#00ff87] font-bold text-sm">
+                                                <td className="py-3.5 font-mono text-primary-ink font-bold text-sm">
                                                     ₹{Number(p.amount).toLocaleString("en-IN")}
                                                 </td>
-                                                <td className="py-3.5 font-mono text-zinc-400">
+                                                <td className="py-3.5 font-mono text-ink-muted">
                                                     {p.memberPhone
                                                         ? `+${p.memberPhone}`
                                                         : p.memberName || "Guest Member"}
                                                 </td>
-                                                <td className="py-3.5 font-mono text-zinc-500 text-[11px]">
+                                                <td className="py-3.5 font-mono text-ink-subtle text-[11px]">
                                                     {p.date} • {p.time}
                                                 </td>
                                                 <td className="py-3.5">
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-[#00ff87] border border-emerald-500/20 font-mono">
-                                                        <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87]" />
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-success-soft text-primary-ink border border-success/30 font-mono">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                                                         Captured
                                                     </span>
                                                 </td>
@@ -1675,7 +1676,7 @@ export default function GymAdminDashboard() {
                                                         href={`https://dashboard.razorpay.com/app/payments/${p.paymentId}`}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="text-[11px] font-semibold text-zinc-400 hover:text-white bg-[#1b1c20] hover:bg-zinc-800 border border-zinc-800 px-2.5 py-1 rounded-lg transition-all"
+                                                        className="text-[11px] font-semibold text-ink-muted hover:text-ink bg-surface hover:bg-surface-muted border border-line px-2.5 py-1 rounded-lg transition-all"
                                                     >
                                                         Verify ↗
                                                     </a>
@@ -1690,21 +1691,21 @@ export default function GymAdminDashboard() {
                 </div>
 
                 {/* Monthly Streak Cup Banner */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div className="bg-surface border border-line rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <div className="flex items-center gap-2">
-                                <span className="text-[#00ff87] text-base">🎗️</span>
-                                <h3 className="text-sm font-bold text-zinc-200">
+                                <Trophy className="w-4 h-4 text-primary-ink" />
+                                <h3 className="text-sm font-bold text-ink">
                                     Monthly Streak Cup ({new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", month: "long", year: "numeric" }).format(new Date())})
                                 </h3>
                             </div>
-                            <p className="text-xs text-zinc-500 mt-0.5">
+                            <p className="text-xs text-ink-subtle mt-0.5">
                                 Top consistent members eligible for Whey Protein & Gym
                                 Merchandise rewards.
                             </p>
                         </div>
-                        <div className="self-start sm:self-auto bg-[#1e2025] border border-zinc-800 text-zinc-300 text-[10px] font-semibold px-3 py-1 rounded-full">
+                        <div className="self-start sm:self-auto bg-surface border border-line text-ink-muted text-[10px] font-semibold px-3 py-1 rounded-full">
                             Reward: 1x Isolate Whey Tub
                         </div>
                     </div>
@@ -1715,29 +1716,28 @@ export default function GymAdminDashboard() {
                             .sort((a, b) => (b.streakDays || 0) - (a.streakDays || 0))
                             .slice(0, 3)
                             .map((topMember, idx) => {
-                                const medalEmoji = idx === 0 ? "🥇" : idx === 1 ? "🥈" : "🥉";
-                                const rankColor = idx === 0 ? "text-[#00ff87]" : idx === 1 ? "text-zinc-300" : "text-amber-500";
+                                const rankColor = idx === 0 ? "text-primary-ink" : idx === 1 ? "text-ink-muted" : "text-warning-ink";
                                 return (
                                     <div
                                         key={topMember.id || idx}
-                                        className="bg-[#1b1c20] border border-zinc-800/80 rounded-lg p-3.5 flex items-center justify-between"
+                                        className="bg-surface border border-line rounded-lg p-3.5 flex items-center justify-between"
                                     >
                                         <div className="flex items-center gap-2.5">
-                                            <span className="text-base">{medalEmoji}</span>
+                                            <Trophy className={`w-4 h-4 ${rankColor}`} />
                                             <div>
                                                 <span className={`text-[10px] font-bold ${rankColor} uppercase tracking-wider block font-mono`}>
                                                     Rank #{idx + 1}
                                                 </span>
-                                                <span className="text-xs font-semibold text-zinc-200 mt-0.5 block truncate max-w-[130px]">
+                                                <span className="text-xs font-semibold text-ink mt-0.5 block truncate max-w-[130px]">
                                                     {topMember.name}
                                                 </span>
-                                                <span className="text-[10px] text-zinc-500 font-mono">
+                                                <span className="text-[10px] text-ink-subtle font-mono">
                                                     +{topMember.phone}
                                                 </span>
                                             </div>
                                         </div>
-                                        <span className="text-xs font-bold text-amber-400 font-mono">
-                                            🔥 {topMember.streakDays || 0}d
+                                        <span className="text-xs font-bold text-warning-ink font-mono">
+                                            <Flame className="w-3.5 h-3.5 inline -mt-0.5" /> {topMember.streakDays || 0}d
                                         </span>
                                     </div>
                                 );
@@ -1748,15 +1748,15 @@ export default function GymAdminDashboard() {
 
             {/* Add Member Modal */}
             {isAddModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-                    <div className="bg-[#141518] border border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                <span>➕</span> Add New Member
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+                    <div className="bg-surface border border-line rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
+                            <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                                <UserPlus className="w-4 h-4" /> Add New Member
                             </h3>
                             <button
                                 onClick={() => setIsAddModalOpen(false)}
-                                className="text-zinc-500 hover:text-white text-sm cursor-pointer"
+                                className="text-ink-subtle hover:text-ink text-sm cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -1764,7 +1764,7 @@ export default function GymAdminDashboard() {
 
                         <form onSubmit={handleAddMember} className="space-y-3.5 text-xs">
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     Full Name
                                 </label>
                                 <input
@@ -1775,12 +1775,12 @@ export default function GymAdminDashboard() {
                                     onChange={(e) =>
                                         setNewMember({ ...newMember, name: e.target.value })
                                     }
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     WhatsApp Phone (with Country Code)
                                 </label>
                                 <input
@@ -1791,13 +1791,13 @@ export default function GymAdminDashboard() {
                                     onChange={(e) =>
                                         setNewMember({ ...newMember, phone: e.target.value })
                                     }
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Plan
                                     </label>
                                     <select
@@ -1805,7 +1805,7 @@ export default function GymAdminDashboard() {
                                         onChange={(e) =>
                                             setNewMember({ ...newMember, plan: e.target.value })
                                         }
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     >
                                         <option value="Smart Pass">Smart Pass</option>
                                         <option value="Standard">Standard</option>
@@ -1814,7 +1814,7 @@ export default function GymAdminDashboard() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Current Streak (Days)
                                     </label>
                                     <input
@@ -1827,13 +1827,13 @@ export default function GymAdminDashboard() {
                                                 streakDays: Number(e.target.value),
                                             })
                                         }
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     Due Date
                                 </label>
                                 <input
@@ -1843,21 +1843,21 @@ export default function GymAdminDashboard() {
                                     onChange={(e) =>
                                         setNewMember({ ...newMember, dueDate: e.target.value })
                                     }
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-line">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium transition-colors cursor-pointer"
+                                    className="px-4 py-2 rounded-lg bg-surface-muted hover:bg-line text-ink-muted font-medium transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 rounded-lg bg-[#00ff87] hover:bg-[#00e57a] text-black font-semibold transition-colors shadow-lg shadow-[#00ff87]/20 cursor-pointer"
+                                    className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold transition-colors shadow-lg cursor-pointer"
                                 >
                                     Save Member
                                 </button>
@@ -1869,15 +1869,15 @@ export default function GymAdminDashboard() {
 
             {/* Edit Member Modal */}
             {isEditModalOpen && editingMember && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-                    <div className="bg-[#141518] border border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                <span>✏️</span> Edit Member Details
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+                    <div className="bg-surface border border-line rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
+                            <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                                <Pencil className="w-4 h-4" /> Edit Member Details
                             </h3>
                             <button
                                 onClick={() => setIsEditModalOpen(false)}
-                                className="text-zinc-500 hover:text-white text-sm cursor-pointer"
+                                className="text-ink-subtle hover:text-ink text-sm cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -1885,7 +1885,7 @@ export default function GymAdminDashboard() {
 
                         <form onSubmit={handleSaveEdit} className="space-y-3.5 text-xs">
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     Full Name
                                 </label>
                                 <input
@@ -1895,12 +1895,12 @@ export default function GymAdminDashboard() {
                                     onChange={(e) =>
                                         setEditingMember({ ...editingMember, name: e.target.value })
                                     }
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     WhatsApp Phone
                                 </label>
                                 <input
@@ -1910,13 +1910,13 @@ export default function GymAdminDashboard() {
                                     onChange={(e) =>
                                         setEditingMember({ ...editingMember, phone: e.target.value })
                                     }
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87] font-mono"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary font-mono"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Plan
                                     </label>
                                     <select
@@ -1924,7 +1924,7 @@ export default function GymAdminDashboard() {
                                         onChange={(e) =>
                                             setEditingMember({ ...editingMember, plan: e.target.value })
                                         }
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     >
                                         <option value="Smart Pass">Smart Pass</option>
                                         <option value="Standard">Standard</option>
@@ -1933,7 +1933,7 @@ export default function GymAdminDashboard() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Membership Status
                                     </label>
                                     <select
@@ -1944,7 +1944,7 @@ export default function GymAdminDashboard() {
                                                 status: e.target.value as "Due" | "Paid" | "Overdue",
                                             })
                                         }
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     >
                                         <option value="Paid">Paid</option>
                                         <option value="Due">Due</option>
@@ -1955,7 +1955,7 @@ export default function GymAdminDashboard() {
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Due Date
                                     </label>
                                     <input
@@ -1965,12 +1965,12 @@ export default function GymAdminDashboard() {
                                         onChange={(e) =>
                                             setEditingMember({ ...editingMember, dueDate: e.target.value })
                                         }
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Streak (Days)
                                     </label>
                                     <input
@@ -1983,22 +1983,22 @@ export default function GymAdminDashboard() {
                                                 streakDays: Number(e.target.value),
                                             })
                                         }
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-line">
                                 <button
                                     type="button"
                                     onClick={() => setIsEditModalOpen(false)}
-                                    className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium transition-colors cursor-pointer"
+                                    className="px-4 py-2 rounded-lg bg-surface-muted hover:bg-line text-ink-muted font-medium transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 rounded-lg bg-[#00ff87] hover:bg-[#00e57a] text-black font-semibold transition-colors shadow-lg shadow-[#00ff87]/20 cursor-pointer"
+                                    className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold transition-colors shadow-lg cursor-pointer"
                                 >
                                     Save Changes
                                 </button>
@@ -2010,20 +2010,20 @@ export default function GymAdminDashboard() {
 
             {/* Record Cash / Desk Payment Modal */}
             {isCashModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4 animate-in fade-in duration-150">
-                    <div className="bg-[#141518] border border-zinc-800 rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4 animate-in fade-in duration-150">
+                    <div className="bg-surface border border-line rounded-2xl w-full max-w-lg p-6 sm:p-7 shadow-2xl space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
                             <div>
-                                <h3 className="text-base font-bold text-white flex items-center gap-2">
-                                    <span>💵</span> Record Cash / Desk Payment
+                                <h3 className="text-base font-bold text-ink flex items-center gap-2">
+                                    <Banknote className="w-4 h-4" /> Record Cash / Desk Payment
                                 </h3>
-                                <p className="text-[11px] text-zinc-400 mt-0.5">
+                                <p className="text-[11px] text-ink-muted mt-0.5">
                                     Record counter collection &amp; activate membership for {getDurationDaysAndPrice(cashForm.plan, cashForm.durationId).days} days.
                                 </p>
                             </div>
                             <button
                                 onClick={() => setIsCashModalOpen(false)}
-                                className="text-zinc-500 hover:text-white text-sm cursor-pointer"
+                                className="text-ink-subtle hover:text-ink text-sm cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -2032,7 +2032,7 @@ export default function GymAdminDashboard() {
                         <form onSubmit={handleRecordCashPayment} className="space-y-3.5 text-xs">
                             {/* Member Selection Shortcut */}
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     Select Existing Member (or type below for new walk-in)
                                 </label>
                                 <select
@@ -2058,9 +2058,9 @@ export default function GymAdminDashboard() {
                                             });
                                         }
                                     }}
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 >
-                                    <option value="">➕ New Walk-in Member (Type details below)</option>
+                                    <option value="">+ New Walk-in Member (Type details below)</option>
                                     {members.map((m) => (
                                         <option key={m.id} value={m.id}>
                                             {m.name} (+{m.phone}) — {m.plan} [{m.status}]
@@ -2071,7 +2071,7 @@ export default function GymAdminDashboard() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Member Name
                                     </label>
                                     <input
@@ -2080,12 +2080,12 @@ export default function GymAdminDashboard() {
                                         placeholder="e.g. Kshitij Pilankar"
                                         value={cashForm.name}
                                         onChange={(e) => setCashForm({ ...cashForm, name: e.target.value })}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         WhatsApp Phone
                                     </label>
                                     <input
@@ -2094,14 +2094,14 @@ export default function GymAdminDashboard() {
                                         placeholder="9004884885"
                                         value={cashForm.phone}
                                         onChange={(e) => setCashForm({ ...cashForm, phone: e.target.value })}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87] font-mono"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary font-mono"
                                     />
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Plan Tier
                                     </label>
                                     <select
@@ -2115,7 +2115,7 @@ export default function GymAdminDashboard() {
                                                 amount: price,
                                             });
                                         }}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     >
                                         <option value="Smart Athlete Pass">Smart Athlete Pass</option>
                                         <option value="Standard Gym Plan">Standard Gym Plan</option>
@@ -2124,7 +2124,7 @@ export default function GymAdminDashboard() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Duration (Validity)
                                     </label>
                                     <select
@@ -2138,7 +2138,7 @@ export default function GymAdminDashboard() {
                                                 amount: price,
                                             });
                                         }}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     >
                                         <option value="1m">1 Mahina (30 Days)</option>
                                         <option value="3m">3 Mahine (90 Days)</option>
@@ -2149,13 +2149,13 @@ export default function GymAdminDashboard() {
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Payment Method
                                     </label>
                                     <select
                                         value={cashForm.mode}
                                         onChange={(e) => setCashForm({ ...cashForm, mode: e.target.value })}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     >
                                         <option value="Cash at Desk">Cash at Desk</option>
                                         <option value="Desk UPI / QR">Desk UPI / QR</option>
@@ -2164,7 +2164,7 @@ export default function GymAdminDashboard() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-zinc-400 mb-1 font-medium">
+                                    <label className="block text-ink-muted mb-1 font-medium">
                                         Amount Received (₹)
                                     </label>
                                     <input
@@ -2173,13 +2173,13 @@ export default function GymAdminDashboard() {
                                         min="1"
                                         value={cashForm.amount}
                                         onChange={(e) => setCashForm({ ...cashForm, amount: e.target.value })}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87] font-mono font-bold text-amber-400"
+                                        className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary font-mono font-bold text-warning-ink"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-zinc-400 mb-1 font-medium">
+                                <label className="block text-ink-muted mb-1 font-medium">
                                     Desk Notes (Optional)
                                 </label>
                                 <input
@@ -2187,23 +2187,23 @@ export default function GymAdminDashboard() {
                                     placeholder="e.g. Received cash at morning shift by front desk"
                                     value={cashForm.notes}
                                     onChange={(e) => setCashForm({ ...cashForm, notes: e.target.value })}
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-lg px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-zinc-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-line">
                                 <button
                                     type="button"
                                     onClick={() => setIsCashModalOpen(false)}
-                                    className="px-4 py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium transition-colors cursor-pointer"
+                                    className="px-4 py-2 rounded-lg bg-surface-muted hover:bg-line text-ink-muted font-medium transition-colors cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2.5 rounded-lg bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold transition-colors shadow-lg shadow-[#00ff87]/20 flex items-center gap-1.5 cursor-pointer"
+                                    className="px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold transition-colors shadow-lg flex items-center gap-1.5 cursor-pointer"
                                 >
-                                    <span>✓</span>
+                                    <Check className="w-3.5 h-3.5" />
                                     <span>Confirm Collection &amp; Activate ({getDurationDaysAndPrice(cashForm.plan, cashForm.durationId).days} Days)</span>
                                 </button>
                             </div>

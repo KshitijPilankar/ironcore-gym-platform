@@ -434,7 +434,7 @@ export default function MuscleHeatmapPage() {
                             </div>
 
                             {/* Sleek Dark Scrollable Roster */}
-                            <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#d1d5db_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#141518] [&::-webkit-scrollbar-thumb]:bg-zinc-700 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
+                            <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#d1d5db_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-line-strong [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-ink-subtle">
                                 {filteredSlugs.map((slug) => {
                                     const meta = MUSCLE_META[slug];
                                     const sets = DEFAULT_VOLUME[slug] || 0;
