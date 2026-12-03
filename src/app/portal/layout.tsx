@@ -81,37 +81,38 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     ];
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] flex flex-col font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink flex flex-col font-sans">
             {/* Persistent Top Navigation Bar */}
-            <header className="sticky top-0 z-40 bg-[#121316]/90 backdrop-blur-md border-b border-zinc-800/80">
+            <header className="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-line">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
                     {/* Brand */}
-                    <Link href="/portal" className="flex items-center gap-2.5 group">
-                        <div className="w-9 h-9 rounded-xl bg-[#00ff87] text-black font-black flex items-center justify-center shadow-md shadow-[#00ff87]/20 group-hover:scale-105 transition-transform">
-                            <Dumbbell className="w-5 h-5" />
+                    <Link href="/portal" className="flex items-center gap-3 rounded-lg">
+                        <div className="w-8 h-8 rounded-lg bg-ink text-white flex items-center justify-center">
+                            <Dumbbell className="w-4 h-4" />
                         </div>
-                        <div>
-                            <span className="font-black text-sm tracking-tight uppercase text-white block leading-none">
+                        <div className="flex flex-col gap-0.5">
+                            <span className="font-semibold text-sm tracking-tight text-ink leading-none">
                                 {currentGym.shortName}
                             </span>
-                            <span className="text-[10px] font-mono font-bold tracking-widest text-[#00ff87] uppercase leading-none">
-                                ATHLETE PORTAL
+                            <span className="text-xs text-ink-subtle leading-none">
+                                Member portal
                             </span>
                         </div>
                     </Link>
 
                     {/* Desktop Navigation Links */}
-                    <nav className="hidden md:flex items-center gap-1 bg-[#181a20] p-1 rounded-xl border border-zinc-800">
+                    <nav aria-label="Portal" className="hidden md:flex items-center gap-1">
                         {navItems.map((item) => {
                             const isActive = pathname === item.href;
                             return (
                                 <Link
                                     key={item.href}
                                     href={item.href}
-                                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                                    aria-current={isActive ? "page" : undefined}
+                                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                                         isActive
-                                            ? "bg-[#00ff87] text-black shadow-sm font-bold"
-                                            : "text-zinc-400 hover:text-white hover:bg-zinc-800/60"
+                                            ? "bg-primary-soft text-primary-ink"
+                                            : "text-ink-muted hover:text-ink hover:bg-surface-muted"
                                     }`}
                                 >
                                     {item.icon}
@@ -123,20 +124,17 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
                     {/* Right User Actions */}
                     <div className="flex items-center gap-3">
-                        <div className="hidden sm:flex items-center gap-2 text-xs">
-                            <span className="w-2 h-2 rounded-full bg-[#00ff87] animate-pulse" />
-                            <span className="font-semibold text-zinc-300">
-                                {memberName}
-                            </span>
-                        </div>
+                        <span className="hidden sm:block text-sm font-medium text-ink-muted max-w-[10rem] truncate">
+                            {memberName}
+                        </span>
 
                         <button
                             onClick={handleSignOut}
-                            className="bg-[#181a20] hover:bg-red-500/10 hover:border-red-500/40 hover:text-red-400 text-zinc-400 border border-zinc-800 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer active:scale-95"
+                            className="h-9 px-3 rounded-lg border border-line bg-surface text-sm font-medium text-ink-muted hover:text-danger hover:border-danger/40 hover:bg-danger-soft transition-colors flex items-center gap-2 cursor-pointer"
                             title="Sign out of Athlete Portal"
                         >
-                            <LogOut className="w-3.5 h-3.5" />
-                            <span className="hidden sm:inline">Sign Out</span>
+                            <LogOut className="w-4 h-4" />
+                            <span className="hidden sm:inline">Sign out</span>
                         </button>
                     </div>
                 </div>
@@ -148,29 +146,28 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             </main>
 
             {/* Mobile Bottom Tab Bar */}
-            <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#121316]/95 backdrop-blur-xl border-t border-zinc-800 px-1 py-1.5 flex items-center justify-around shadow-2xl">
+            <nav aria-label="Portal" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around">
                 {navItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (
                         <Link
                             key={item.href}
                             href={item.href}
-                            className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${
+                            aria-current={isActive ? "page" : undefined}
+                            className={`flex flex-col items-center justify-center gap-1 min-w-0 flex-1 py-1 rounded-lg transition-colors ${
                                 isActive
-                                    ? "text-[#00ff87] font-bold scale-105"
-                                    : "text-zinc-500 hover:text-zinc-300 font-medium"
+                                    ? "text-primary-ink font-semibold"
+                                    : "text-ink-subtle hover:text-ink font-medium"
                             }`}
                         >
-                            <div className={`p-1 rounded-lg ${isActive ? "bg-[#00ff87]/15" : ""}`}>
-                                {item.icon}
-                            </div>
-                            <span className="text-[10px] mt-0.5 tracking-tight">
+                            {item.icon}
+                            <span className="text-[10px] leading-none tracking-tight truncate max-w-full">
                                 {item.name}
                             </span>
                         </Link>
                     );
                 })}
-            </div>
+            </nav>
         </div>
     );
 }
