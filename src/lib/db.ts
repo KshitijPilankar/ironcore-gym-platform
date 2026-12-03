@@ -63,6 +63,8 @@ export interface AttendanceRecord {
     memberName: string;
     date: string; // YYYY-MM-DD (IST)
     time: string; // e.g. 07:30 AM
+    checkOutTime?: string; // e.g. 09:05 AM
+    durationMins?: number;
     batch: 'Morning' | 'Evening';
     method: 'QR' | 'Portal' | 'Desk';
     createdAt?: string;
@@ -572,6 +574,8 @@ export async function getAttendanceFromDb(filters?: {
                     memberName: row.member_name,
                     date: row.date,
                     time: row.time,
+                    checkOutTime: row.check_out_time || undefined,
+                    durationMins: typeof row.duration_mins === 'number' ? row.duration_mins : undefined,
                     batch: (row.batch === 'Morning' || row.batch === 'Evening' ? row.batch : 'Morning'),
                     method: (row.method || 'QR') as 'QR' | 'Portal' | 'Desk',
                     createdAt: row.created_at,
@@ -616,6 +620,8 @@ export async function saveAttendanceToDb(record: AttendanceRecord): Promise<Atte
             member_name: record.memberName,
             date: record.date,
             time: record.time,
+            check_out_time: record.checkOutTime ?? null,
+            duration_mins: record.durationMins ?? null,
             batch: record.batch,
             method: record.method || 'QR',
         });
@@ -627,6 +633,71 @@ export async function saveAttendanceToDb(record: AttendanceRecord): Promise<Atte
     }
 
     return record;
+}
+
+/**
+ * Update an attendance log with check-out time and duration
+ */
+export async function updateAttendanceCheckOutInDb(
+    id: string,
+    phone: string,
+    date: string,
+    checkOutTime: string,
+    durationMins: number
+): Promise<AttendanceRecord | null> {
+    const targetTen = normalizePhoneTen(phone);
+    let updatedRecord: AttendanceRecord | null = null;
+
+    const idx = globalAttendanceStore.findIndex(
+        (a) =>
+            a.id === id ||
+            (normalizePhoneTen(a.memberPhone) === targetTen && a.date === date)
+    );
+
+    if (idx >= 0) {
+        globalAttendanceStore[idx] = {
+            ...globalAttendanceStore[idx],
+            checkOutTime,
+            durationMins,
+        };
+        updatedRecord = globalAttendanceStore[idx];
+    }
+
+    const supabase = getSupabaseClient();
+    if (supabase) {
+        try {
+            const { data, error } = await supabase
+                .from('attendance_logs')
+                .update({
+                    check_out_time: checkOutTime,
+                    duration_mins: durationMins,
+                })
+                .eq('id', id)
+                .select('*')
+                .maybeSingle();
+
+            if (error) {
+                console.warn('[Supabase Attendance Check-Out Warning]:', error.message);
+            } else if (data) {
+                updatedRecord = {
+                    id: data.id,
+                    memberPhone: data.member_phone,
+                    memberName: data.member_name,
+                    date: data.date,
+                    time: data.time,
+                    checkOutTime: data.check_out_time || checkOutTime,
+                    durationMins: typeof data.duration_mins === 'number' ? data.duration_mins : durationMins,
+                    batch: (data.batch === 'Morning' || data.batch === 'Evening' ? data.batch : 'Morning'),
+                    method: (data.method || 'QR') as 'QR' | 'Portal' | 'Desk',
+                    createdAt: data.created_at,
+                };
+            }
+        } catch (err) {
+            console.warn('[Supabase Attendance Check-Out Error]:', err);
+        }
+    }
+
+    return updatedRecord;
 }
 
 /**

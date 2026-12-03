@@ -138,3 +138,90 @@ export function verifySignedToken(token: string): { valid: boolean; payload?: an
         return { valid: false };
     }
 }
+
+export const GATE_QR_TTL_MS = 45 * 1000; // 45 seconds validity (15s grace over 30s refresh)
+const usedGateTokens = new Map<string, number>();
+
+/**
+ * Generates a short-lived signed Gate QR token: IRONCORE_GATE:<timestamp>:<hmacSignature>
+ */
+export function createGateQrToken(now = Date.now()): {
+    token: string;
+    issuedAt: number;
+    expiresAt: number;
+} {
+    const payload = `IRONCORE_GATE:${now}`;
+    const signature = crypto
+        .createHmac("sha256", SESSION_SECRET)
+        .update(payload)
+        .digest("hex");
+
+    return {
+        token: `${payload}:${signature}`,
+        issuedAt: now,
+        expiresAt: now + GATE_QR_TTL_MS,
+    };
+}
+
+/**
+ * Verifies a rotating Gate QR token (HMAC-SHA256 + 45s expiry + per-member replay protection).
+ */
+export function verifyGateQrToken(
+    token: unknown,
+    memberKey?: string
+): { valid: boolean; error?: string } {
+    const EXPIRED_MSG = "QR expired — please scan the live screen at reception";
+
+    if (typeof token !== "string" || !token.trim()) {
+        return { valid: false, error: EXPIRED_MSG };
+    }
+
+    const parts = token.trim().split(":");
+    if (parts.length !== 3) {
+        return { valid: false, error: EXPIRED_MSG };
+    }
+
+    const [prefix, tsStr, sig] = parts;
+    if (prefix !== "IRONCORE_GATE" || !/^\d+$/.test(tsStr) || !sig) {
+        return { valid: false, error: EXPIRED_MSG };
+    }
+
+    const issuedAt = Number(tsStr);
+    const now = Date.now();
+    if (!Number.isFinite(issuedAt) || issuedAt > now + 5000 || now - issuedAt > GATE_QR_TTL_MS) {
+        return { valid: false, error: EXPIRED_MSG };
+    }
+
+    const expectedSig = crypto
+        .createHmac("sha256", SESSION_SECRET)
+        .update(`IRONCORE_GATE:${tsStr}`)
+        .digest("hex");
+
+    try {
+        const sigBuf = Buffer.from(sig, "utf8");
+        const expectedBuf = Buffer.from(expectedSig, "utf8");
+        if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+            return { valid: false, error: EXPIRED_MSG };
+        }
+    } catch {
+        return { valid: false, error: EXPIRED_MSG };
+    }
+
+    // Prune expired replay entries periodically
+    if (usedGateTokens.size > 500) {
+        for (const [k, exp] of usedGateTokens.entries()) {
+            if (exp < now) usedGateTokens.delete(k);
+        }
+    }
+
+    if (memberKey) {
+        const replayKey = `${memberKey}:${token.trim()}`;
+        const existingExp = usedGateTokens.get(replayKey);
+        if (existingExp && existingExp >= now) {
+            return { valid: false, error: EXPIRED_MSG };
+        }
+        usedGateTokens.set(replayKey, issuedAt + GATE_QR_TTL_MS);
+    }
+
+    return { valid: true };
+}

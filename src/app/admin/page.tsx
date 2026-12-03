@@ -21,6 +21,8 @@ interface AttendanceLog {
     memberName: string;
     date: string;
     time: string;
+    checkOutTime?: string;
+    durationMins?: number;
     batch: string;
     method: string;
 }
@@ -912,6 +914,13 @@ export default function GymAdminDashboard() {
 
                         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
                             <Link
+                                href="/admin/kiosk"
+                                className="bg-[#1b1c20] hover:bg-[#23252a] text-[#00ff87] border border-[#00ff87]/50 hover:border-[#00ff87] font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-md active:scale-95"
+                            >
+                                <span>📱</span> Gate QR Kiosk
+                            </Link>
+
+                            <Link
                                 href="/trainer"
                                 className="bg-[#1b1c20] hover:bg-[#23252a] text-zinc-200 border border-zinc-800 hover:border-[#00ff87]/50 font-bold text-xs px-3.5 py-2.5 rounded-lg flex items-center gap-1.5 transition-all shadow-sm"
                             >
@@ -1451,6 +1460,8 @@ export default function GymAdminDashboard() {
                                             <th className="py-3 font-medium">Athlete</th>
                                             <th className="py-3 font-medium">Date (IST)</th>
                                             <th className="py-3 font-medium">Entry Time</th>
+                                            <th className="py-3 font-medium">Exit Time</th>
+                                            <th className="py-3 font-medium">Duration</th>
                                             <th className="py-3 font-medium">Batch</th>
                                             <th className="py-3 font-medium text-right">Method</th>
                                         </tr>
@@ -1458,7 +1469,7 @@ export default function GymAdminDashboard() {
                                     <tbody className="divide-y divide-zinc-800/50">
                                         {todayAttendance.length === 0 ? (
                                             <tr>
-                                                <td colSpan={5} className="py-8 text-center text-zinc-500 font-mono">
+                                                <td colSpan={7} className="py-8 text-center text-zinc-500 font-mono">
                                                     Aaj abhi tak koi gate check-in record nahi hua hai.
                                                 </td>
                                             </tr>
@@ -1469,7 +1480,14 @@ export default function GymAdminDashboard() {
                                                         a.memberName.toLowerCase().includes(searchQuery.toLowerCase()) ||
                                                         a.memberPhone.includes(searchQuery)
                                                 )
-                                                .map((att) => (
+                                                .map((att) => {
+                                                    const durLabel =
+                                                        typeof att.durationMins === "number"
+                                                            ? att.durationMins < 60
+                                                                ? `${att.durationMins}m`
+                                                                : `${Math.floor(att.durationMins / 60)}h ${att.durationMins % 60 > 0 ? `${att.durationMins % 60}m` : ""}`.trim()
+                                                            : "—";
+                                                    return (
                                                     <tr key={att.id} className="hover:bg-[#1a1b1f]/60 transition-colors">
                                                         <td className="py-3.5 font-semibold text-zinc-100">
                                                             <div>{att.memberName}</div>
@@ -1479,6 +1497,17 @@ export default function GymAdminDashboard() {
                                                         </td>
                                                         <td className="py-3.5 font-mono text-zinc-400">{att.date}</td>
                                                         <td className="py-3.5 font-mono text-[#00ff87] font-bold">{att.time}</td>
+                                                        <td className="py-3.5 font-mono">
+                                                            {att.checkOutTime ? (
+                                                                <span className="text-sky-300 font-semibold">{att.checkOutTime}</span>
+                                                            ) : (
+                                                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30">
+                                                                    <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" />
+                                                                    In Gym
+                                                                </span>
+                                                            )}
+                                                        </td>
+                                                        <td className="py-3.5 font-mono text-zinc-300">{durLabel}</td>
                                                         <td className="py-3.5">
                                                             <span
                                                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase ${
@@ -1494,7 +1523,8 @@ export default function GymAdminDashboard() {
                                                             {att.method}
                                                         </td>
                                                     </tr>
-                                                ))
+                                                    );
+                                                })
                                         )}
                                     </tbody>
                                 </table>
@@ -1666,7 +1696,7 @@ export default function GymAdminDashboard() {
                             <div className="flex items-center gap-2">
                                 <span className="text-[#00ff87] text-base">🎗️</span>
                                 <h3 className="text-sm font-bold text-zinc-200">
-                                    Monthly Streak Cup (November 2026)
+                                    Monthly Streak Cup ({new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", month: "long", year: "numeric" }).format(new Date())})
                                 </h3>
                             </div>
                             <p className="text-xs text-zinc-500 mt-0.5">

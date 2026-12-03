@@ -70,10 +70,16 @@ CREATE TABLE IF NOT EXISTS public.attendance_logs (
     member_name TEXT NOT NULL,
     date DATE NOT NULL DEFAULT CURRENT_DATE,
     time TEXT NOT NULL,
+    check_out_time TEXT,
+    duration_mins INTEGER,
     batch TEXT NOT NULL DEFAULT 'Morning',
     method TEXT DEFAULT 'QR',
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Ensure check-out columns exist on existing deployments
+ALTER TABLE public.attendance_logs ADD COLUMN IF NOT EXISTS check_out_time TEXT;
+ALTER TABLE public.attendance_logs ADD COLUMN IF NOT EXISTS duration_mins INTEGER;
 
 CREATE INDEX IF NOT EXISTS idx_attendance_date ON public.attendance_logs (date);
 CREATE INDEX IF NOT EXISTS idx_attendance_member_phone ON public.attendance_logs (member_phone);
