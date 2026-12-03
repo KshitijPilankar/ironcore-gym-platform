@@ -298,13 +298,14 @@ export default function RazorpayPaymentBtn({
                     }).catch((err) => console.error('Auto-login call failed:', err));
 
                     // 3. Post to backend record endpoint for server-side persistence
+                    // (server verifies the signature and reads amount/plan/member from Razorpay)
                     fetch('/api/payment/record', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                            ...paymentRecord,
-                            durationDays,
-                            status: 'Captured',
+                            paymentId: response.razorpay_payment_id,
+                            orderId: response.razorpay_order_id,
+                            signature: response.razorpay_signature,
                         }),
                     }).catch(() => {});
 
