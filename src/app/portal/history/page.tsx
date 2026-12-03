@@ -528,7 +528,7 @@ export default function WorkoutHistoryPage() {
                             ← Back to Athlete Hub
                         </Link>
                         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                            WORKOUT <span className="text-primary-ink">HISTORY & SESSIONS</span>
+                            Workout <span className="text-primary-ink">History & Sessions</span>
                         </h1>
                         <p className="text-xs text-ink-muted mt-1">
                             Mobile circular stopwatch, live set logger, progressive overload tracking, and performance export.

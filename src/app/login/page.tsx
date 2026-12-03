@@ -221,7 +221,7 @@ export default function MemberLoginPage() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-primary-ink font-bold">
                         Athlete Access Gateway
                     </span>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink uppercase">
+                    <h1 className="text-2xl font-semibold tracking-tight text-ink">
                         Member Sign In
                     </h1>
                     <p className="text-xs text-ink-muted">

@@ -182,8 +182,8 @@ export default function MuscleHeatmapPage() {
                             ← Back to Athlete Hub
                         </Link>
                         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                            ANATOMICAL{" "}
-                            <span className="text-primary-ink">VOLUME HEATMAP</span>
+                            Anatomical{" "}
+                            <span className="text-primary-ink">Volume Heatmap</span>
                         </h1>
                         <p className="text-xs text-ink-muted mt-1">
                             High-precision vector silhouette powered by openGym geometry. Inspect training volume load, target sets, and structural balance in real time.

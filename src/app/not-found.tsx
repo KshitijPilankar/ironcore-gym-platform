@@ -18,7 +18,7 @@ export default function NotFound() {
                     <span className="text-[11px] font-mono uppercase tracking-wider text-primary-ink font-bold bg-primary-soft border border-primary/30 px-3 py-1 rounded-full inline-block">
                         ERROR 404
                     </span>
-                    <h1 className="text-3xl font-semibold text-ink tracking-tight uppercase mt-1">
+                    <h1 className="text-3xl font-semibold text-ink tracking-tight mt-1">
                         Station Not Found
                     </h1>
                     <p className="text-xs text-ink-muted max-w-sm mx-auto leading-relaxed">

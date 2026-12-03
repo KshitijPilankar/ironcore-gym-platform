@@ -101,7 +101,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
                     </Link>
 
                     {/* Desktop Navigation Links */}
-                    <nav aria-label="Portal" className="hidden md:flex items-center gap-1">
+                    <nav aria-label="Portal" className="hidden lg:flex items-center gap-1">
                         {navItems.map((item) => {
                             const isActive = pathname === item.href;
                             return (
@@ -109,7 +109,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
                                     key={item.href}
                                     href={item.href}
                                     aria-current={isActive ? "page" : undefined}
-                                    className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                                    className={`flex items-center gap-2 px-2.5 xl:px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                                         isActive
                                             ? "bg-primary-soft text-primary-ink"
                                             : "text-ink-muted hover:text-ink hover:bg-surface-muted"
@@ -124,13 +124,13 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
                     {/* Right User Actions */}
                     <div className="flex items-center gap-3">
-                        <span className="hidden sm:block text-sm font-medium text-ink-muted max-w-[10rem] truncate">
+                        <span className="hidden sm:block lg:hidden xl:block text-sm font-medium text-ink-muted max-w-[10rem] truncate">
                             {memberName}
                         </span>
 
                         <button
                             onClick={handleSignOut}
-                            className="h-9 px-3 rounded-lg border border-line bg-surface text-sm font-medium text-ink-muted hover:text-danger hover:border-danger/40 hover:bg-danger-soft transition-colors flex items-center gap-2 cursor-pointer"
+                            className="h-9 px-3 rounded-lg border border-line bg-surface text-sm font-medium whitespace-nowrap shrink-0 text-ink-muted hover:text-danger hover:border-danger/40 hover:bg-danger-soft transition-colors flex items-center gap-2 cursor-pointer"
                             title="Sign out of Athlete Portal"
                         >
                             <LogOut className="w-4 h-4" />
@@ -141,12 +141,12 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
             </header>
 
             {/* Main Content Area */}
-            <main className="flex-1 pb-20 md:pb-10">
+            <main className="flex-1 pb-20 lg:pb-10">
                 {children}
             </main>
 
             {/* Mobile Bottom Tab Bar */}
-            <nav aria-label="Portal" className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around">
+            <nav aria-label="Portal" className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-md border-t border-line px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] flex items-center justify-around">
                 {navItems.map((item) => {
                     const isActive = pathname === item.href;
                     return (

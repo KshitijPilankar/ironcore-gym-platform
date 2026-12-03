@@ -413,7 +413,7 @@ function ChatSuiteInner() {
                     <div className="flex items-center gap-2">
                         <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
                         <h1 className="text-xs sm:text-sm font-semibold tracking-tight text-ink flex items-center gap-1.5">
-                            IRONCORE <span className="text-primary-ink">WHATSAPP LIVE CRM</span>
+                            IronCore <span className="text-primary-ink">WhatsApp Live CRM</span>
                         </h1>
                     </div>
                 </div>

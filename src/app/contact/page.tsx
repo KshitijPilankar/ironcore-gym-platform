@@ -9,7 +9,7 @@ export default function ContactPage() {
                 <Link href="/" className="inline-flex items-center gap-2 text-sm text-success-ink hover:underline mb-8">
                     <ArrowLeft className="w-4 h-4" /> Back to Home
                 </Link>
-                <h1 className="text-3xl font-semibold uppercase tracking-tight mb-4">Contact Us</h1>
+                <h1 className="text-3xl font-semibold tracking-tight mb-4">Contact Us</h1>
                 <p className="text-ink-muted text-sm mb-8">
                     Have questions about memberships, digital app access, or billing? Reach out to {currentGym.name}.
                 </p>

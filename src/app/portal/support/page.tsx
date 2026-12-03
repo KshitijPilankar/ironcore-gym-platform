@@ -199,7 +199,7 @@ export default function AthleteSupportFullPage() {
                             ← Back to Athlete Hub
                         </Link>
                         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                            COACH & DESK <span className="text-primary-ink">LIVE SUPPORT</span>
+                            Coach & Desk <span className="text-primary-ink">Live Support</span>
                         </h1>
                         <p className="text-xs text-ink-muted mt-1">
                             Direct two-way channel with IronCore coaches, trainers, and front-desk staff.

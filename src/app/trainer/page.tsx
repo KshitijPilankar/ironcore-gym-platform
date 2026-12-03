@@ -435,7 +435,7 @@ export default function TrainerPortalPage() {
                             </Link>
                         </div>
                         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-                            IRONCORE <span className="text-primary-ink">TRAINER PORTAL</span>
+                            IronCore <span className="text-primary-ink">Trainer Portal</span>
                         </h1>
                         <p className="text-xs text-ink-muted mt-1">
                             Track client attendance &amp; goals, build macro diet charts, and push daily workouts.

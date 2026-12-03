@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-warning-ink font-bold bg-warning-soft border border-warning/30 px-2 py-0.5 rounded-full inline-block">
                         Owner &amp; Desk Clearance Only
                     </span>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink uppercase mt-2">
+                    <h1 className="text-2xl font-semibold tracking-tight text-ink mt-2">
                         Gym Owner CRM Login
                     </h1>
                     <p className="text-xs text-ink-muted">

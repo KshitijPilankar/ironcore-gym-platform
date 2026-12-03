@@ -29,7 +29,7 @@ export default function GlobalError({
                     <span className="text-[11px] font-mono uppercase tracking-wider text-danger-ink font-bold bg-danger-soft border border-danger/30 px-3 py-1 rounded-full inline-block">
                         SYSTEM FAULT RECOVERED
                     </span>
-                    <h1 className="text-2xl font-semibold text-ink tracking-tight uppercase mt-1">
+                    <h1 className="text-2xl font-semibold text-ink tracking-tight mt-1">
                         Something Went Wrong
                     </h1>
                     <p className="text-xs text-ink-muted max-w-sm mx-auto leading-relaxed">

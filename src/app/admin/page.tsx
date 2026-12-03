@@ -905,8 +905,8 @@ export default function GymAdminDashboard() {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-                                IRONCORE CRM &{" "}
-                                <span className="text-primary-ink">WHATSAPP BILLING</span>
+                                IronCore CRM &{" "}
+                                <span className="text-primary-ink">WhatsApp Billing</span>
                             </h1>
                             <p className="text-xs sm:text-sm text-ink-muted mt-1">
                                 Manage memberships, collect renewals, and track top gym streaks.
@@ -1098,7 +1098,7 @@ export default function GymAdminDashboard() {
                                     <div className="w-full max-w-[42px] bg-surface rounded-t-lg h-20 flex items-end overflow-hidden border border-line">
                                         <div
                                             className={`w-full rounded-t-md transition-all duration-500 ${
-                                                bar.isToday ? "bg-primary" : "bg-success-soft"
+                                                bar.isToday ? "bg-primary" : "bg-primary/25"
                                             }`}
                                             style={{ height: `${heightPct}%` }}
                                         />

@@ -9,7 +9,7 @@ export default function PrivacyPage() {
                 <Link href="/" className="inline-flex items-center gap-2 text-success-ink hover:underline">
                     <ArrowLeft className="w-4 h-4" /> Back to Home
                 </Link>
-                <h1 className="text-3xl font-semibold uppercase tracking-tight text-ink">Privacy Policy</h1>
+                <h1 className="text-3xl font-semibold tracking-tight text-ink">Privacy Policy</h1>
                 <p className="text-ink-muted">Last Updated: November 2026</p>
 
                 <section className="space-y-2">

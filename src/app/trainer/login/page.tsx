@@ -65,7 +65,7 @@ export default function TrainerLoginPage() {
                     <span className="text-[10px] font-mono uppercase tracking-wider text-primary-ink font-bold bg-primary-soft border border-primary/30 px-2.5 py-0.5 rounded-full inline-block">
                         Coach &amp; Trainer Console
                     </span>
-                    <h1 className="text-2xl font-semibold tracking-tight text-ink uppercase mt-2">
+                    <h1 className="text-2xl font-semibold tracking-tight text-ink mt-2">
                         Trainer Sign In
                     </h1>
                     <p className="text-xs text-ink-muted">
