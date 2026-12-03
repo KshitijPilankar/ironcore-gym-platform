@@ -129,17 +129,17 @@ export default function MuscleHeatmapPage() {
         const target = TARGET_VOLUME[slug] || 12;
         const ratio = sets / target;
 
-        if (sets === 0) return "#18191d"; // Muted Slate (Untrained)
-        if (ratio < 0.45) return "#0b3b24"; // Level 1: Deep Pine
-        if (ratio < 0.70) return "#0e6138"; // Level 2: Forest Green
-        if (ratio < 0.90) return "#00a855"; // Level 3: Jade Green
-        return "#00ff87"; // Level 4: Electric Neon Peak
+        if (sets === 0) return "#e5e7eb"; // Neutral (Untrained)
+        if (ratio < 0.45) return "#bfdbfe"; // Level 1
+        if (ratio < 0.70) return "#93c5fd"; // Level 2
+        if (ratio < 0.90) return "#60a5fa"; // Level 3
+        return "#2563eb"; // Level 4: Peak
     };
 
     const getHeatBorderColor = (slug: string) => {
         const isSelected = selectedMuscle === slug;
-        if (isSelected) return "#ffffff";
-        return "#0e0e10";
+        if (isSelected) return "#111827";
+        return "#ffffff";
     };
 
     // Safe Geometry Access
@@ -170,32 +170,32 @@ export default function MuscleHeatmapPage() {
     });
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] pt-8 sm:pt-10 pb-28 px-4 sm:px-8 font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink pt-8 sm:pt-10 pb-28 px-4 sm:px-8 font-sans">
             <div className="max-w-6xl mx-auto space-y-6">
                 {/* Navigation & Header with Clear Spacing */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
                     <div>
                         <Link
                             href="/portal"
-                            className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 mb-2"
+                            className="text-xs text-ink-muted hover:text-ink transition-colors flex items-center gap-1.5 mb-2"
                         >
                             ← Back to Athlete Hub
                         </Link>
-                        <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+                        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
                             ANATOMICAL{" "}
-                            <span className="text-[#00ff87]">VOLUME HEATMAP</span>
+                            <span className="text-primary-ink">VOLUME HEATMAP</span>
                         </h1>
-                        <p className="text-xs text-zinc-400 mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                             High-precision vector silhouette powered by openGym geometry. Inspect training volume load, target sets, and structural balance in real time.
                         </p>
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <div className="bg-[#141518] border border-zinc-800 rounded-xl px-4 py-2.5 text-right shadow-sm">
-                            <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider block">
+                        <div className="bg-surface border border-line rounded-xl px-4 py-2.5 text-right shadow-sm">
+                            <span className="text-[10px] text-ink-muted uppercase font-bold tracking-wider block">
                                 Total Volume
                             </span>
-                            <span className="text-xl font-black text-[#00ff87] font-mono">
+                            <span className="text-xl font-semibold text-primary-ink font-mono">
                                 {totalWeeklySets} Sets
                             </span>
                         </div>
@@ -205,15 +205,15 @@ export default function MuscleHeatmapPage() {
                 {/* Main Grid: Body Model + Dynamic Inspector */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     {/* Left Column: Authentic Vector Silhouette */}
-                    <div className="lg:col-span-5 bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 flex flex-col items-center space-y-5 shadow-xl">
+                    <div className="lg:col-span-5 bg-surface border border-line rounded-2xl p-5 flex flex-col items-center space-y-5 shadow-xl">
                         {/* Perspective & Gender Toggle Controls */}
                         <div className="flex items-center justify-between w-full gap-2">
-                            <div className="flex items-center bg-[#1b1c20] p-1 rounded-xl border border-zinc-800 flex-1">
+                            <div className="flex items-center bg-surface p-1 rounded-xl border border-line flex-1">
                                 <button
                                     onClick={() => setViewMode("front")}
                                     className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${viewMode === "front"
-                                            ? "bg-[#00ff87] text-black shadow-md shadow-[#00ff87]/20"
-                                            : "text-zinc-400 hover:text-white"
+                                            ? "bg-primary text-white shadow-md"
+                                            : "text-ink-muted hover:text-ink"
                                         }`}
                                 >
                                     Front View
@@ -221,20 +221,20 @@ export default function MuscleHeatmapPage() {
                                 <button
                                     onClick={() => setViewMode("back")}
                                     className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all ${viewMode === "back"
-                                            ? "bg-[#00ff87] text-black shadow-md shadow-[#00ff87]/20"
-                                            : "text-zinc-400 hover:text-white"
+                                            ? "bg-primary text-white shadow-md"
+                                            : "text-ink-muted hover:text-ink"
                                         }`}
                                 >
                                     Back View
                                 </button>
                             </div>
 
-                            <div className="flex items-center bg-[#1b1c20] p-1 rounded-xl border border-zinc-800">
+                            <div className="flex items-center bg-surface p-1 rounded-xl border border-line">
                                 <button
                                     onClick={() => setGender("male")}
                                     className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${gender === "male"
-                                            ? "bg-zinc-700 text-white"
-                                            : "text-zinc-400 hover:text-white"
+                                            ? "bg-line text-ink"
+                                            : "text-ink-muted hover:text-ink"
                                         }`}
                                 >
                                     Male
@@ -242,8 +242,8 @@ export default function MuscleHeatmapPage() {
                                 <button
                                     onClick={() => setGender("female")}
                                     className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all ${gender === "female"
-                                            ? "bg-zinc-700 text-white"
-                                            : "text-zinc-400 hover:text-white"
+                                            ? "bg-line text-ink"
+                                            : "text-ink-muted hover:text-ink"
                                         }`}
                                 >
                                     Female
@@ -252,12 +252,12 @@ export default function MuscleHeatmapPage() {
                         </div>
 
                         {/* SVG Canvas with Grid Background */}
-                        <div className="relative w-full max-w-[320px] h-[480px] bg-[#0c0d0f] rounded-2xl border border-zinc-800/90 flex flex-col items-center justify-center p-3 overflow-hidden shadow-inner">
-                            <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
+                        <div className="relative w-full max-w-[320px] h-[480px] bg-surface-subtle rounded-2xl border border-line flex flex-col items-center justify-center p-3 overflow-hidden shadow-inner">
+                            <div className="absolute inset-0 bg-[radial-gradient(#d1d5db_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
 
                             <svg
                                 viewBox={currentView.vb}
-                                className="w-full h-full drop-shadow-[0_4px_16px_rgba(0,0,0,0.6)] cursor-pointer select-none z-10"
+                                className="w-full h-full drop-shadow-[0_4px_12px_rgba(17,24,39,0.08)] cursor-pointer select-none z-10"
                             >
                                 {/* 1. Inert Silhouette Bones/Head/Hands/Feet */}
                                 {INERT_PARTS.map((part) =>
@@ -265,8 +265,8 @@ export default function MuscleHeatmapPage() {
                                         <path
                                             key={`inert-${part}-${idx}`}
                                             d={d}
-                                            fill="#202227"
-                                            stroke="#0e0e10"
+                                            fill="#e5e7eb"
+                                            stroke="#ffffff"
                                             strokeWidth={2}
                                             className="pointer-events-none"
                                         />
@@ -295,16 +295,16 @@ export default function MuscleHeatmapPage() {
                         </div>
 
                         {/* Heatmap Legend Bar */}
-                        <div className="flex items-center justify-between w-full max-w-[280px] text-[10px] text-zinc-400 font-semibold px-2">
+                        <div className="flex items-center justify-between w-full max-w-[280px] text-[10px] text-ink-muted font-semibold px-2">
                             <span className="uppercase tracking-wider">Training Volume</span>
                             <div className="flex items-center gap-1.5">
-                                <span className="text-zinc-500">Less</span>
-                                <span className="w-3 h-3 rounded-sm bg-[#18191d] border border-zinc-800" title="0 sets" />
-                                <span className="w-3 h-3 rounded-sm bg-[#0b3b24]" title="Low volume" />
-                                <span className="w-3 h-3 rounded-sm bg-[#0e6138]" title="Moderate volume" />
-                                <span className="w-3 h-3 rounded-sm bg-[#00a855]" title="High volume" />
-                                <span className="w-3 h-3 rounded-sm bg-[#00ff87]" title="Peak volume" />
-                                <span className="text-[#00ff87] font-bold">More</span>
+                                <span className="text-ink-subtle">Less</span>
+                                <span className="w-3 h-3 rounded-sm bg-[#e5e7eb]" title="0 sets" />
+                                <span className="w-3 h-3 rounded-sm bg-[#bfdbfe]" title="Low volume" />
+                                <span className="w-3 h-3 rounded-sm bg-[#93c5fd]" title="Moderate volume" />
+                                <span className="w-3 h-3 rounded-sm bg-[#60a5fa]" title="High volume" />
+                                <span className="w-3 h-3 rounded-sm bg-[#2563eb]" title="Peak volume" />
+                                <span className="text-primary-ink font-bold">More</span>
                             </div>
                         </div>
                     </div>
@@ -312,30 +312,30 @@ export default function MuscleHeatmapPage() {
                     {/* Right Column: Detailed Muscle Inspector & Weekly Volume Roster */}
                     <div className="lg:col-span-7 space-y-6">
                         {/* Focused Muscle Card */}
-                        <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 shadow-xl space-y-5">
+                        <div className="bg-surface border border-line rounded-2xl p-6 shadow-xl space-y-5">
                             <div className="flex items-center justify-between">
                                 <div>
                                     <div className="flex items-center gap-2">
-                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 uppercase tracking-wider">
+                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-surface-muted text-ink-muted uppercase tracking-wider">
                                             {currentMeta.category}
                                         </span>
                                         <span
                                             className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${completionPercentage >= 85
-                                                    ? "bg-[#00ff87]/10 text-[#00ff87]"
-                                                    : "bg-amber-500/10 text-amber-400"
+                                                    ? "bg-primary-soft text-primary-ink"
+                                                    : "bg-warning-soft text-warning-ink"
                                                 }`}
                                         >
                                             {completionPercentage >= 85 ? "Optimal" : "Underworked"}
                                         </span>
                                     </div>
-                                    <h3 className="text-2xl font-black text-white mt-1.5">
+                                    <h3 className="text-2xl font-semibold text-ink mt-1.5">
                                         {currentMeta.label}
                                     </h3>
                                 </div>
 
                                 <button
                                     onClick={autoAlignView}
-                                    className="bg-[#1b1c20] hover:bg-[#23252a] text-zinc-300 border border-zinc-800 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"
+                                    className="bg-surface hover:bg-surface-subtle text-ink-muted border border-line px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"
                                     title="Rotate model to best anatomical view"
                                 >
                                     Auto-Align View ↺
@@ -344,31 +344,31 @@ export default function MuscleHeatmapPage() {
 
                             {/* Metric Statistics */}
                             <div className="grid grid-cols-3 gap-3">
-                                <div className="bg-[#1b1c20] p-4 rounded-xl border border-zinc-800/80">
-                                    <span className="text-[10px] text-zinc-400 uppercase font-semibold block">
+                                <div className="bg-surface p-4 rounded-xl border border-line">
+                                    <span className="text-[10px] text-ink-muted uppercase font-semibold block">
                                         Weekly Sets
                                     </span>
-                                    <span className="text-2xl font-black text-[#00ff87] font-mono mt-1 block">
+                                    <span className="text-2xl font-semibold text-primary-ink font-mono mt-1 block">
                                         {currentSets}{" "}
-                                        <span className="text-xs font-normal text-zinc-500">sets</span>
+                                        <span className="text-xs font-normal text-ink-subtle">sets</span>
                                     </span>
                                 </div>
 
-                                <div className="bg-[#1b1c20] p-4 rounded-xl border border-zinc-800/80">
-                                    <span className="text-[10px] text-zinc-400 uppercase font-semibold block">
+                                <div className="bg-surface p-4 rounded-xl border border-line">
+                                    <span className="text-[10px] text-ink-muted uppercase font-semibold block">
                                         Target Load
                                     </span>
-                                    <span className="text-2xl font-black text-white font-mono mt-1 block">
+                                    <span className="text-2xl font-semibold text-ink font-mono mt-1 block">
                                         {currentTarget}{" "}
-                                        <span className="text-xs font-normal text-zinc-500">sets</span>
+                                        <span className="text-xs font-normal text-ink-subtle">sets</span>
                                     </span>
                                 </div>
 
-                                <div className="bg-[#1b1c20] p-4 rounded-xl border border-zinc-800/80">
-                                    <span className="text-[10px] text-zinc-400 uppercase font-semibold block">
+                                <div className="bg-surface p-4 rounded-xl border border-line">
+                                    <span className="text-[10px] text-ink-muted uppercase font-semibold block">
                                         Completion
                                     </span>
-                                    <span className="text-2xl font-black text-white font-mono mt-1 block">
+                                    <span className="text-2xl font-semibold text-ink font-mono mt-1 block">
                                         {completionPercentage}%
                                     </span>
                                 </div>
@@ -376,15 +376,15 @@ export default function MuscleHeatmapPage() {
 
                             {/* Progress Load Bar */}
                             <div className="space-y-1.5">
-                                <div className="flex justify-between text-xs font-bold text-zinc-400">
+                                <div className="flex justify-between text-xs font-bold text-ink-muted">
                                     <span>Weekly Target Progress</span>
-                                    <span className="text-[#00ff87] font-mono">
+                                    <span className="text-primary-ink font-mono">
                                         {currentSets} / {currentTarget} sets
                                     </span>
                                 </div>
-                                <div className="w-full bg-[#1b1c20] h-2.5 rounded-full overflow-hidden border border-zinc-800">
+                                <div className="w-full bg-surface h-2.5 rounded-full overflow-hidden border border-line">
                                     <div
-                                        className="bg-[#00ff87] h-full rounded-full transition-all duration-500"
+                                        className="bg-primary h-full rounded-full transition-all duration-500"
                                         style={{
                                             width: `${Math.min(100, completionPercentage)}%`,
                                         }}
@@ -393,15 +393,15 @@ export default function MuscleHeatmapPage() {
                             </div>
 
                             {/* Recommended Exercises Chips */}
-                            <div className="space-y-2 pt-2 border-t border-zinc-800/80">
-                                <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider block">
+                            <div className="space-y-2 pt-2 border-t border-line">
+                                <span className="text-[10px] text-ink-muted uppercase font-bold tracking-wider block">
                                     Recommended Exercises
                                 </span>
                                 <div className="flex flex-wrap gap-2">
                                     {(RECOMMENDED_EXERCISES[selectedMuscle] || ["Compound Movements", "Accessory Sets"]).map((ex, i) => (
                                         <span
                                             key={i}
-                                            className="px-2.5 py-1 rounded-md bg-[#1b1c20] text-zinc-300 text-xs border border-zinc-800 hover:border-[#00ff87]/40 transition-colors cursor-pointer"
+                                            className="px-2.5 py-1 rounded-md bg-surface text-ink-muted text-xs border border-line hover:border-primary/30 transition-colors cursor-pointer"
                                         >
                                             • {ex}
                                         </span>
@@ -411,9 +411,9 @@ export default function MuscleHeatmapPage() {
                         </div>
 
                         {/* Weekly Load List with Custom Sleek Dark Scrollbar */}
-                        <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 shadow-xl space-y-4">
+                        <div className="bg-surface border border-line rounded-2xl p-6 shadow-xl space-y-4">
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                                <h4 className="text-sm font-bold text-ink flex items-center gap-2">
                                     <span>Weekly Load by Anatomy ({filteredSlugs.length})</span>
                                 </h4>
 
@@ -423,8 +423,8 @@ export default function MuscleHeatmapPage() {
                                             key={cat}
                                             onClick={() => setFilterCategory(cat)}
                                             className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all border ${filterCategory === cat
-                                                    ? "bg-[#00ff87] text-black border-[#00ff87]"
-                                                    : "bg-[#1b1c20] text-zinc-400 border-zinc-800 hover:text-white"
+                                                    ? "bg-primary text-white border-primary"
+                                                    : "bg-surface text-ink-muted border-line hover:text-ink"
                                                 }`}
                                         >
                                             {cat}
@@ -434,7 +434,7 @@ export default function MuscleHeatmapPage() {
                             </div>
 
                             {/* Sleek Dark Scrollable Roster */}
-                            <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#3f3f46_#141518] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#141518] [&::-webkit-scrollbar-thumb]:bg-zinc-700 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
+                            <div className="space-y-2 max-h-[300px] overflow-y-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#d1d5db_transparent] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-[#141518] [&::-webkit-scrollbar-thumb]:bg-zinc-700 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-zinc-600">
                                 {filteredSlugs.map((slug) => {
                                     const meta = MUSCLE_META[slug];
                                     const sets = DEFAULT_VOLUME[slug] || 0;
@@ -451,8 +451,8 @@ export default function MuscleHeatmapPage() {
                                                 if (!meta.anterior && viewMode !== "back") setViewMode("back");
                                             }}
                                             className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${isSelected
-                                                    ? "bg-[#1b1c20] border-[#00ff87]/80 shadow-md shadow-[#00ff87]/5"
-                                                    : "bg-[#16171b]/70 border-zinc-800/60 hover:bg-[#1b1c20] hover:border-zinc-700"
+                                                    ? "bg-surface border-primary/60 shadow-md"
+                                                    : "bg-surface border-line hover:bg-surface-subtle hover:border-line-strong"
                                                 }`}
                                         >
                                             <div className="flex items-center gap-3">
@@ -461,23 +461,23 @@ export default function MuscleHeatmapPage() {
                                                     style={{ backgroundColor: getHeatColor(slug) }}
                                                 />
                                                 <div>
-                                                    <span className="text-xs font-bold text-zinc-200 block">
+                                                    <span className="text-xs font-bold text-ink block">
                                                         {meta?.label || slug}
                                                     </span>
-                                                    <span className="text-[10px] text-zinc-500 font-mono">
+                                                    <span className="text-[10px] text-ink-subtle font-mono">
                                                         {sets} / {target} sets • {ratio}%
                                                     </span>
                                                 </div>
                                             </div>
 
                                             <div className="flex items-center gap-3">
-                                                <div className="w-24 bg-zinc-800 h-1.5 rounded-full overflow-hidden hidden sm:block">
+                                                <div className="w-24 bg-surface-muted h-1.5 rounded-full overflow-hidden hidden sm:block">
                                                     <div
-                                                        className="bg-[#00ff87] h-full rounded-full transition-all"
+                                                        className="bg-primary h-full rounded-full transition-all"
                                                         style={{ width: `${Math.min(100, ratio)}%` }}
                                                     />
                                                 </div>
-                                                <span className="text-xs font-mono font-bold text-white min-w-[32px] text-right">
+                                                <span className="text-xs font-mono font-bold text-ink min-w-[32px] text-right">
                                                     {sets}s
                                                 </span>
                                             </div>

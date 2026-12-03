@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { FileText, Save, Check, Dumbbell, Trash2, Play } from "lucide-react";
 
 interface WorkoutExercise {
     id: string;
@@ -515,21 +516,21 @@ export default function WorkoutHistoryPage() {
     const cumulativeVolume = logs.reduce((acc, curr) => acc + curr.totalVolumeKg, 0);
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] pt-8 sm:pt-10 pb-28 px-4 sm:px-8 font-sans selection:bg-[#00ff87]/30 print:bg-white print:text-black print:p-0">
+        <div className="min-h-screen bg-surface-subtle text-ink pt-8 sm:pt-10 pb-28 px-4 sm:px-8 font-sans print:bg-white print:text-black print:p-0">
             <div className="max-w-5xl mx-auto space-y-6">
                 {/* Navigation & Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5 print:hidden">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5 print:hidden">
                     <div>
                         <Link
                             href="/portal"
-                            className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 mb-2"
+                            className="text-xs text-ink-muted hover:text-ink transition-colors flex items-center gap-1.5 mb-2"
                         >
                             ← Back to Athlete Hub
                         </Link>
-                        <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-                            WORKOUT <span className="text-[#00ff87]">HISTORY & SESSIONS</span>
+                        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                            WORKOUT <span className="text-primary-ink">HISTORY & SESSIONS</span>
                         </h1>
-                        <p className="text-xs text-zinc-400 mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                             Mobile circular stopwatch, live set logger, progressive overload tracking, and performance export.
                         </p>
                     </div>
@@ -538,29 +539,29 @@ export default function WorkoutHistoryPage() {
                         {!isLiveActive ? (
                             <button
                                 onClick={startLiveWorkout}
-                                className="bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-[#00ff87]/20 flex items-center gap-2"
+                                className="bg-primary hover:bg-primary-hover text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition-all shadow-lg flex items-center gap-2"
                             >
                                 <span>▶</span> Start Live Workout
                             </button>
                         ) : (
                             <div className="flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping" />
-                                <span className="text-xs font-mono font-bold text-red-400">Workout In Progress</span>
+                                <span className="w-2.5 h-2.5 rounded-full bg-danger animate-ping" />
+                                <span className="text-xs font-mono font-bold text-danger-ink">Workout In Progress</span>
                             </div>
                         )}
 
                         <button
                             onClick={() => setShowQuickLogModal(true)}
-                            className="bg-[#141518] hover:bg-[#1b1c20] border border-zinc-800 text-zinc-300 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-all"
+                            className="bg-surface hover:bg-surface-subtle border border-line text-ink-muted font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-all"
                         >
                             + Quick Manual Log
                         </button>
 
                         <button
                             onClick={() => window.print()}
-                            className="bg-[#141518] hover:bg-[#1b1c20] border border-zinc-800 text-zinc-300 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5"
+                            className="bg-surface hover:bg-surface-subtle border border-line text-ink-muted font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5"
                         >
-                            <span>📄</span> Export PDF
+                            <FileText className="w-4 h-4" /> Export PDF
                         </button>
                     </div>
                 </div>
@@ -569,12 +570,12 @@ export default function WorkoutHistoryPage() {
                 {/* MOBILE CIRCULAR STOPWATCH / TIMER ACTIVE CARD                            */}
                 {/* ========================================================================= */}
                 {isLiveActive && (
-                    <div className="bg-[#121418] border-2 border-[#00ff87]/80 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-[#00ff87]/10 flex flex-col items-center justify-center space-y-6 animate-in fade-in duration-300">
-                        <div className="w-full flex items-center justify-between text-xs font-semibold text-zinc-400 border-b border-zinc-800/80 pb-3">
-                            <span className="uppercase tracking-widest text-[#00ff87] font-bold">
+                    <div className="bg-surface border-2 border-primary/60 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col items-center justify-center space-y-6 animate-in fade-in duration-300">
+                        <div className="w-full flex items-center justify-between text-xs font-semibold text-ink-muted border-b border-line pb-3">
+                            <span className="uppercase tracking-wider text-primary-ink font-bold">
                                 {isResting ? "REST INTERVAL" : `${activeSplit.toUpperCase()} ACTIVE`}
                             </span>
-                            <span className="font-mono text-zinc-500">
+                            <span className="font-mono text-ink-subtle">
                                 {isPaused ? "PAUSED" : "RECORDING"}
                             </span>
                         </div>
@@ -582,12 +583,12 @@ export default function WorkoutHistoryPage() {
                         {/* Circular Gauge Ring */}
                         <div className="relative w-64 h-64 flex items-center justify-center select-none">
                             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 200 200">
-                                <circle cx="100" cy="100" r={radius} stroke="#1c1e24" strokeWidth="12" fill="transparent" />
+                                <circle cx="100" cy="100" r={radius} stroke="#e5e7eb" strokeWidth="12" fill="transparent" />
                                 <circle
                                     cx="100"
                                     cy="100"
                                     r={radius}
-                                    stroke={isResting ? "#38bdf8" : "#00ff87"}
+                                    stroke={isResting ? "#0ea5e9" : "#3b82f6"}
                                     strokeWidth="12"
                                     strokeDasharray={circumference}
                                     strokeDashoffset={strokeDashoffset}
@@ -598,10 +599,10 @@ export default function WorkoutHistoryPage() {
                             </svg>
 
                             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                                <span className="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight">
+                                <span className="text-4xl sm:text-5xl font-semibold text-ink font-mono tracking-tight">
                                     {isResting ? formatTime(restSecondsLeft) : formatTime(elapsedSeconds)}
                                 </span>
-                                <span className="text-xs font-semibold text-zinc-400 mt-1">
+                                <span className="text-xs font-semibold text-ink-muted mt-1">
                                     {isResting ? `Workout time: ${formatTime(elapsedSeconds)}` : `Remaining time: 60:00`}
                                 </span>
                             </div>
@@ -611,7 +612,7 @@ export default function WorkoutHistoryPage() {
                         <div className="flex items-center gap-4">
                             <button
                                 onClick={resetCurrentTimer}
-                                className="w-14 h-14 rounded-2xl bg-[#1b1d24] hover:bg-[#252833] text-zinc-300 border border-zinc-700/80 flex items-center justify-center text-xl transition-all shadow-md active:scale-95"
+                                className="w-14 h-14 rounded-2xl bg-surface hover:bg-surface-subtle text-ink-muted border border-line-strong flex items-center justify-center text-xl transition-all shadow-md active:scale-95"
                                 title="Reset timer"
                             >
                                 ↺
@@ -621,8 +622,8 @@ export default function WorkoutHistoryPage() {
                                 onClick={togglePause}
                                 className={`w-20 h-14 rounded-2xl flex items-center justify-center text-2xl font-bold transition-all active:scale-95 ${
                                     isPaused
-                                        ? "bg-[#00e57a] text-black font-black hover:bg-[#00ff87]"
-                                        : "bg-[#1b1d24] text-[#00ff87] border border-[#00ff87]/40 hover:bg-[#22252e]"
+                                        ? "bg-primary-hover text-white font-semibold hover:bg-primary"
+                                        : "bg-surface text-primary-ink border border-primary/30 hover:bg-surface-subtle"
                                 }`}
                                 title={isPaused ? "Resume" : "Pause"}
                             >
@@ -631,7 +632,7 @@ export default function WorkoutHistoryPage() {
 
                             <button
                                 onClick={cancelLiveWorkout}
-                                className="w-14 h-14 rounded-2xl bg-[#1b1d24] hover:bg-red-500/20 text-red-400 border border-zinc-700/80 flex items-center justify-center text-base transition-all shadow-md active:scale-95"
+                                className="w-14 h-14 rounded-2xl bg-surface hover:bg-danger-soft text-danger-ink border border-line-strong flex items-center justify-center text-base transition-all shadow-md active:scale-95"
                                 title="Discard workout"
                             >
                                 ✕
@@ -642,47 +643,47 @@ export default function WorkoutHistoryPage() {
                         <div className="w-full flex flex-col sm:flex-row items-center gap-3 pt-2">
                             <button
                                 onClick={handleSaveDraft}
-                                className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#1c1e24] hover:bg-[#262932] text-zinc-200 border border-zinc-700/90 text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md active:scale-[0.98]"
+                                className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-surface-subtle hover:bg-surface-muted text-ink border border-line-strong text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md active:scale-[0.98]"
                             >
-                                <span>💾</span>
+                                <Save className="w-4 h-4" />
                                 <span>Save Progress as Draft</span>
                             </button>
 
                             <button
                                 onClick={handleFinishAndSaveFinal}
-                                className="w-full sm:flex-1 bg-[#00ff87] hover:bg-[#00e57a] text-black text-xs font-black py-3 px-4 rounded-xl border border-[#00ff87]/50 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
+                                className="w-full sm:flex-1 bg-primary hover:bg-primary-hover text-white text-xs font-semibold py-3 px-4 rounded-xl border border-primary/60 transition-all flex items-center justify-center gap-2 active:scale-[0.98]"
                             >
-                                <span>✓</span>
+                                <Check className="w-4 h-4" />
                                 <span>Complete & Log Final Session</span>
                             </button>
                         </div>
 
                         {/* Live Exercises Tracker */}
-                        <div className="w-full space-y-4 pt-4 border-t border-zinc-800/80">
+                        <div className="w-full space-y-4 pt-4 border-t border-line">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs font-bold text-white uppercase tracking-wider">
+                                <span className="text-xs font-bold text-ink uppercase tracking-wider">
                                     Session Movements & Sets
                                 </span>
-                                <span className="text-[11px] text-zinc-500 font-mono">Click ✕ to delete accidental sets</span>
+                                <span className="text-[11px] text-ink-subtle font-mono">Click ✕ to delete accidental sets</span>
                             </div>
 
                             <div className="space-y-3">
                                 {activeExercises.map((ex) => (
-                                    <div key={ex.id} className="bg-[#181a20] border border-zinc-800 rounded-xl p-4 space-y-3">
+                                    <div key={ex.id} className="bg-surface-subtle border border-line rounded-xl p-4 space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <h4 className="text-xs font-bold text-white flex items-center gap-2">
-                                                <span className="text-[#00ff87]">🏋️</span> {ex.name}
+                                            <h4 className="text-xs font-bold text-ink flex items-center gap-2">
+                                                <Dumbbell className="w-3.5 h-3.5 text-primary-ink" /> {ex.name}
                                             </h4>
                                             <div className="flex items-center gap-3">
                                                 <button
                                                     onClick={() => addSetToExercise(ex.id)}
-                                                    className="text-[11px] font-bold text-[#00ff87] hover:underline"
+                                                    className="text-[11px] font-bold text-primary-ink hover:underline"
                                                 >
                                                     + Add Set
                                                 </button>
                                                 <button
                                                     onClick={() => removeExerciseFromActive(ex.id)}
-                                                    className="text-[11px] font-bold text-zinc-500 hover:text-red-400"
+                                                    className="text-[11px] font-bold text-ink-subtle hover:text-danger-ink"
                                                     title="Remove exercise"
                                                 >
                                                     Remove
@@ -695,13 +696,13 @@ export default function WorkoutHistoryPage() {
                                                 <div
                                                     key={set.setNumber}
                                                     className={`flex items-center justify-between p-2.5 rounded-lg text-xs font-mono border transition-all ${set.completed
-                                                            ? "bg-[#00ff87]/10 border-[#00ff87]/30 text-white"
-                                                            : "bg-[#121418] border-zinc-800 text-zinc-400"
+                                                            ? "bg-primary-soft border-primary/30 text-ink"
+                                                            : "bg-surface border-line text-ink-muted"
                                                         }`}
                                                 >
                                                     <div className="flex items-center gap-3">
-                                                        <span className="font-bold text-zinc-500">Set {set.setNumber}</span>
-                                                        <span className="text-white font-bold">{set.weightKg} kg</span>
+                                                        <span className="font-bold text-ink-subtle">Set {set.setNumber}</span>
+                                                        <span className="text-ink font-bold">{set.weightKg} kg</span>
                                                         <span>× {set.reps} reps</span>
                                                     </div>
 
@@ -709,8 +710,8 @@ export default function WorkoutHistoryPage() {
                                                         <button
                                                             onClick={() => toggleSetComplete(ex.id, set.setNumber)}
                                                             className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${set.completed
-                                                                    ? "bg-[#00ff87] text-black"
-                                                                    : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                                                                    ? "bg-primary text-white"
+                                                                    : "bg-surface-muted text-ink-muted hover:bg-line"
                                                                 }`}
                                                         >
                                                             {set.completed ? "✓ Done" : "Mark Set"}
@@ -719,7 +720,7 @@ export default function WorkoutHistoryPage() {
                                                         {/* DELETE INDIVIDUAL SET BUTTON */}
                                                         <button
                                                             onClick={() => deleteSetFromExercise(ex.id, set.setNumber)}
-                                                            className="w-7 h-7 rounded-md bg-zinc-800/80 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 flex items-center justify-center transition-colors text-xs font-bold"
+                                                            className="w-7 h-7 rounded-md bg-surface-muted hover:bg-danger-soft text-ink-muted hover:text-danger-ink flex items-center justify-center transition-colors text-xs font-bold"
                                                             title={`Delete Set ${set.setNumber}`}
                                                         >
                                                             ✕
@@ -737,11 +738,11 @@ export default function WorkoutHistoryPage() {
                                         placeholder="Add another exercise (e.g. Incline DB Press)..."
                                         value={newExerciseName}
                                         onChange={(e) => setNewExerciseName(e.target.value)}
-                                        className="flex-1 bg-[#181a20] border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]"
+                                        className="flex-1 bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary"
                                     />
                                     <button
                                         type="submit"
-                                        className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-xl transition-all"
+                                        className="px-4 py-2 bg-surface-muted hover:bg-line text-ink text-xs font-bold rounded-xl transition-all"
                                     >
                                         + Add
                                     </button>
@@ -752,53 +753,53 @@ export default function WorkoutHistoryPage() {
                 )}
 
                 {/* Printable Official Header */}
-                <div className="hidden print:block border-b-2 border-black pb-4 mb-6">
-                    <h2 className="text-2xl font-black tracking-tight text-black">
+                <div className="hidden print:block border-b-2 border-ink pb-4 mb-6">
+                    <h2 className="text-2xl font-semibold tracking-tight text-ink">
                         IRONCORE ATHLETE PERFORMANCE REPORT
                     </h2>
-                    <p className="text-xs text-zinc-600">
+                    <p className="text-xs text-ink-subtle">
                         Generated on {new Date().toLocaleDateString()} • Verified by IronCore & openGym Engine
                     </p>
                 </div>
 
                 {/* KPI Volume Stats */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="bg-[#141518] print:bg-zinc-100 border border-zinc-800/80 print:border-zinc-300 rounded-2xl p-5">
-                        <span className="text-[10px] text-zinc-400 print:text-zinc-600 uppercase font-bold tracking-wider block">
+                    <div className="bg-surface print:bg-zinc-100 border border-line print:border-zinc-300 rounded-2xl p-5">
+                        <span className="text-[10px] text-ink-muted print:text-zinc-600 uppercase font-bold tracking-wider block">
                             Total Logged Sessions
                         </span>
-                        <span className="text-2xl font-black text-white print:text-black font-mono mt-1 block">
+                        <span className="text-2xl font-semibold text-ink print:text-black font-mono mt-1 block">
                             {totalSessions} Completed
                         </span>
                     </div>
 
-                    <div className="bg-[#141518] print:bg-zinc-100 border border-zinc-800/80 print:border-zinc-300 rounded-2xl p-5">
-                        <span className="text-[10px] text-zinc-400 print:text-zinc-600 uppercase font-bold tracking-wider block">
+                    <div className="bg-surface print:bg-zinc-100 border border-line print:border-zinc-300 rounded-2xl p-5">
+                        <span className="text-[10px] text-ink-muted print:text-zinc-600 uppercase font-bold tracking-wider block">
                             Cumulative Volume Lifted
                         </span>
-                        <span className="text-2xl font-black text-[#00ff87] print:text-emerald-700 font-mono mt-1 block">
-                            {(cumulativeVolume / 1000).toFixed(1)}k <span className="text-xs font-normal text-zinc-400">kg</span>
+                        <span className="text-2xl font-semibold text-primary-ink print:text-emerald-700 font-mono mt-1 block">
+                            {(cumulativeVolume / 1000).toFixed(1)}k <span className="text-xs font-normal text-ink-muted">kg</span>
                         </span>
                     </div>
 
-                    <div className="bg-[#141518] print:bg-zinc-100 border border-zinc-800/80 print:border-zinc-300 rounded-2xl p-5">
-                        <span className="text-[10px] text-zinc-400 print:text-zinc-600 uppercase font-bold tracking-wider block">
+                    <div className="bg-surface print:bg-zinc-100 border border-line print:border-zinc-300 rounded-2xl p-5">
+                        <span className="text-[10px] text-ink-muted print:text-zinc-600 uppercase font-bold tracking-wider block">
                             Avg Session Length
                         </span>
-                        <span className="text-2xl font-black text-zinc-200 print:text-black font-mono mt-1 block">
-                            ~65 <span className="text-xs font-normal text-zinc-400">min</span>
+                        <span className="text-2xl font-semibold text-ink print:text-black font-mono mt-1 block">
+                            ~65 <span className="text-xs font-normal text-ink-muted">min</span>
                         </span>
                     </div>
                 </div>
 
                 {/* Past Sessions List */}
                 <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-zinc-400 px-1">
-                        <h3 className="text-sm font-bold text-white print:text-black uppercase tracking-wider">
+                    <div className="flex items-center justify-between text-xs text-ink-muted px-1">
+                        <h3 className="text-sm font-bold text-ink print:text-black uppercase tracking-wider">
                             Past Training Sessions ({logs.length})
                         </h3>
-                        <span className="text-[11px] text-[#00ff87] font-semibold">
-                            💡 Tip: Click any card to inspect or resume session
+                        <span className="text-[11px] text-primary-ink font-semibold">
+                            Tip: click any card to inspect or resume session
                         </span>
                     </div>
 
@@ -807,37 +808,37 @@ export default function WorkoutHistoryPage() {
                             <div
                                 key={log.id}
                                 onClick={() => setInspectedSession(log)}
-                                className="bg-[#141518] hover:bg-[#181a20] print:bg-zinc-50 border border-zinc-800/80 hover:border-[#00ff87]/60 print:border-zinc-300 rounded-2xl p-5 shadow-lg space-y-4 group cursor-pointer transition-all duration-200 relative hover:shadow-[#00ff87]/5"
+                                className="bg-surface hover:bg-surface-subtle print:bg-zinc-50 border border-line hover:border-primary/60 print:border-zinc-300 rounded-2xl p-5 shadow-lg space-y-4 group cursor-pointer transition-all duration-200 relative"
                             >
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/60 print:border-zinc-200 pb-3">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line print:border-zinc-200 pb-3">
                                     <div className="flex items-center gap-3">
-                                        <span className="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-[#00ff87]/10 text-[#00ff87] border border-[#00ff87]/30 group-hover:bg-[#00ff87] group-hover:text-black transition-colors">
+                                        <span className="px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider bg-primary-soft text-primary-ink border border-primary/30 group-hover:bg-primary group-hover:text-white transition-colors">
                                             {log.split}
                                         </span>
                                         {log.status === "In-Progress" && (
-                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-warning-soft text-warning-ink border border-warning/30">
                                                 Draft / Incomplete
                                             </span>
                                         )}
-                                        <span className="text-xs font-mono text-zinc-400 print:text-zinc-600 font-bold">
+                                        <span className="text-xs font-mono text-ink-muted print:text-zinc-600 font-bold">
                                             {log.date}
                                         </span>
                                     </div>
 
                                     <div className="flex items-center gap-4 text-xs font-mono">
-                                        <span className="text-zinc-400 print:text-zinc-600">
-                                            Duration: <strong className="text-white print:text-black">{log.durationMinutes}m</strong>
+                                        <span className="text-ink-muted print:text-zinc-600">
+                                            Duration: <strong className="text-ink print:text-black">{log.durationMinutes}m</strong>
                                         </span>
-                                        <span className="text-zinc-400 print:text-zinc-600">
-                                            Volume: <strong className="text-[#00ff87] print:text-emerald-700">{log.totalVolumeKg} kg</strong>
+                                        <span className="text-ink-muted print:text-zinc-600">
+                                            Volume: <strong className="text-primary-ink print:text-emerald-700">{log.totalVolumeKg} kg</strong>
                                         </span>
 
                                         <button
                                             onClick={(e) => deletePastLog(log.id, e)}
-                                            className="print:hidden text-zinc-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-zinc-800/60 transition-colors"
+                                            className="print:hidden text-ink-subtle hover:text-danger-ink p-1.5 rounded-lg hover:bg-surface-muted transition-colors"
                                             title="Delete this session"
                                         >
-                                            🗑️
+                                            <Trash2 className="w-4 h-4" />
                                         </button>
                                     </div>
                                 </div>
@@ -846,19 +847,19 @@ export default function WorkoutHistoryPage() {
                                     {log.exercises.map((item, idx) => (
                                         <div
                                             key={idx}
-                                            className="flex items-center justify-between bg-[#1b1c20] group-hover:bg-[#1e2026] print:bg-white border border-zinc-800/80 print:border-zinc-200 rounded-xl p-3 text-xs transition-colors"
+                                            className="flex items-center justify-between bg-surface group-hover:bg-surface-subtle print:bg-white border border-line print:border-zinc-200 rounded-xl p-3 text-xs transition-colors"
                                         >
-                                            <span className="font-semibold text-zinc-200 print:text-black truncate pr-2">
+                                            <span className="font-semibold text-ink print:text-black truncate pr-2">
                                                 • {item.name}
                                             </span>
-                                            <span className="font-mono text-zinc-400 print:text-zinc-700 whitespace-nowrap">
+                                            <span className="font-mono text-ink-muted print:text-zinc-700 whitespace-nowrap">
                                                 {item.sets} sets × {item.reps} @ {item.weightKg}kg
                                             </span>
                                         </div>
                                     ))}
                                 </div>
 
-                                <div className="flex items-center justify-end text-[11px] font-semibold text-[#00ff87] pt-1">
+                                <div className="flex items-center justify-end text-[11px] font-semibold text-primary-ink pt-1">
                                     <span>View Details & Resume Sets →</span>
                                 </div>
                             </div>
@@ -869,50 +870,50 @@ export default function WorkoutHistoryPage() {
 
             {/* Session Inspection Modal */}
             {inspectedSession && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 print:hidden animate-in fade-in duration-150">
-                    <div className="bg-[#141518] border border-zinc-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-5">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4 print:hidden animate-in fade-in duration-150">
+                    <div className="bg-surface border border-line rounded-3xl w-full max-w-lg p-6 shadow-2xl space-y-5">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
                             <div>
-                                <span className="text-[10px] font-mono text-[#00ff87] uppercase tracking-wider block font-bold">
+                                <span className="text-[10px] font-mono text-primary-ink uppercase tracking-wider block font-bold">
                                     {inspectedSession.split} • {inspectedSession.date}
                                 </span>
-                                <h3 className="text-xl font-black text-white mt-0.5">Session Overview</h3>
+                                <h3 className="text-xl font-semibold text-ink mt-0.5">Session Overview</h3>
                             </div>
                             <button
                                 onClick={() => setInspectedSession(null)}
-                                className="text-zinc-400 hover:text-white text-base px-2 py-1"
+                                className="text-ink-muted hover:text-ink text-base px-2 py-1"
                             >
                                 ✕
                             </button>
                         </div>
 
                         <div className="grid grid-cols-3 gap-2 text-center">
-                            <div className="bg-[#1b1c20] p-3 rounded-xl border border-zinc-800/80">
-                                <span className="text-[10px] text-zinc-400 uppercase font-semibold block">Duration</span>
-                                <span className="text-lg font-black text-white font-mono">{inspectedSession.durationMinutes}m</span>
+                            <div className="bg-surface p-3 rounded-xl border border-line">
+                                <span className="text-[10px] text-ink-muted uppercase font-semibold block">Duration</span>
+                                <span className="text-lg font-semibold text-ink font-mono">{inspectedSession.durationMinutes}m</span>
                             </div>
-                            <div className="bg-[#1b1c20] p-3 rounded-xl border border-zinc-800/80">
-                                <span className="text-[10px] text-zinc-400 uppercase font-semibold block">Volume Lifted</span>
-                                <span className="text-lg font-black text-[#00ff87] font-mono">{inspectedSession.totalVolumeKg} kg</span>
+                            <div className="bg-surface p-3 rounded-xl border border-line">
+                                <span className="text-[10px] text-ink-muted uppercase font-semibold block">Volume Lifted</span>
+                                <span className="text-lg font-semibold text-primary-ink font-mono">{inspectedSession.totalVolumeKg} kg</span>
                             </div>
-                            <div className="bg-[#1b1c20] p-3 rounded-xl border border-zinc-800/80">
-                                <span className="text-[10px] text-zinc-400 uppercase font-semibold block">Movements</span>
-                                <span className="text-lg font-black text-zinc-200 font-mono">{inspectedSession.exercises.length}</span>
+                            <div className="bg-surface p-3 rounded-xl border border-line">
+                                <span className="text-[10px] text-ink-muted uppercase font-semibold block">Movements</span>
+                                <span className="text-lg font-semibold text-ink font-mono">{inspectedSession.exercises.length}</span>
                             </div>
                         </div>
 
                         <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
-                            <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider block">
+                            <span className="text-xs font-bold text-ink-muted uppercase tracking-wider block">
                                 Exercise Set Breakdown
                             </span>
 
                             {inspectedSession.exercises.map((ex, i) => (
-                                <div key={i} className="bg-[#181a20] border border-zinc-800/90 rounded-xl p-3.5 space-y-2">
+                                <div key={i} className="bg-surface-subtle border border-line rounded-xl p-3.5 space-y-2">
                                     <div className="flex items-center justify-between text-xs">
-                                        <span className="font-bold text-white flex items-center gap-1.5">
-                                            <span className="text-[#00ff87]">🏋️</span> {ex.name}
+                                        <span className="font-bold text-ink flex items-center gap-1.5">
+                                            <Dumbbell className="w-3.5 h-3.5 text-primary-ink" /> {ex.name}
                                         </span>
-                                        <span className="font-mono text-zinc-400 text-[11px]">
+                                        <span className="font-mono text-ink-muted text-[11px]">
                                             {ex.sets} sets • {ex.weightKg}kg
                                         </span>
                                     </div>
@@ -924,8 +925,8 @@ export default function WorkoutHistoryPage() {
                                                 <span
                                                     key={sIdx}
                                                     className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${isDone
-                                                            ? "bg-[#00ff87]/20 text-[#00ff87] border border-[#00ff87]/30"
-                                                            : "bg-zinc-800 text-zinc-400 border border-zinc-700"
+                                                            ? "bg-primary-soft text-primary-ink border border-primary/30"
+                                                            : "bg-surface-muted text-ink-muted border border-line-strong"
                                                         }`}
                                                 >
                                                     Set {sIdx + 1}: {isDone ? "✓ Done" : "Skipped"}
@@ -937,26 +938,26 @@ export default function WorkoutHistoryPage() {
                             ))}
                         </div>
 
-                        <div className="pt-3 border-t border-zinc-800 flex items-center justify-between gap-3">
+                        <div className="pt-3 border-t border-line flex items-center justify-between gap-3">
                             <button
                                 onClick={() => deletePastLog(inspectedSession.id)}
-                                className="px-3.5 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold transition-colors border border-red-500/30"
+                                className="px-3.5 py-2 rounded-xl bg-danger-soft hover:bg-red-100 text-danger-ink text-xs font-bold transition-colors border border-danger/30"
                             >
-                                🗑️ Delete
+                                <Trash2 className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />Delete
                             </button>
 
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setInspectedSession(null)}
-                                    className="px-4 py-2 rounded-xl bg-[#1b1c20] hover:bg-zinc-800 text-zinc-300 text-xs font-semibold transition-colors"
+                                    className="px-4 py-2 rounded-xl bg-surface hover:bg-surface-muted text-ink-muted text-xs font-semibold transition-colors"
                                 >
                                     Close
                                 </button>
                                 <button
                                     onClick={() => resumePastSession(inspectedSession)}
-                                    className="px-4 py-2 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black text-xs font-extrabold transition-all shadow-lg shadow-[#00ff87]/20 flex items-center gap-1.5"
+                                    className="px-4 py-2 rounded-xl bg-primary hover:bg-primary-hover text-white text-xs font-semibold transition-all shadow-lg flex items-center gap-1.5"
                                 >
-                                    <span>⚡</span> Resume Session
+                                    <Play className="w-3.5 h-3.5" /> Resume session
                                 </button>
                             </div>
                         </div>
@@ -966,22 +967,22 @@ export default function WorkoutHistoryPage() {
 
             {/* Manual Quick Log Modal */}
             {showQuickLogModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 print:hidden">
-                    <div className="bg-[#141518] border border-zinc-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-                            <h3 className="text-base font-bold text-white">Log Past Session Manually</h3>
-                            <button onClick={() => setShowQuickLogModal(false)} className="text-zinc-400 hover:text-white text-sm">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 backdrop-blur-sm p-4 print:hidden">
+                    <div className="bg-surface border border-line rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+                        <div className="flex items-center justify-between border-b border-line pb-3">
+                            <h3 className="text-base font-bold text-ink">Log Past Session Manually</h3>
+                            <button onClick={() => setShowQuickLogModal(false)} className="text-ink-muted hover:text-ink text-sm">
                                 ✕
                             </button>
                         </div>
 
                         <form onSubmit={handleManualQuickLog} className="space-y-3.5 text-xs">
                             <div>
-                                <label className="text-zinc-400 font-semibold block mb-1">Workout Split</label>
+                                <label className="text-ink-muted font-semibold block mb-1">Workout Split</label>
                                 <select
                                     value={manualSplit}
                                     onChange={(e) => setManualSplit(e.target.value)}
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 >
                                     <option value="Push Day">Push Day (Chest, Shoulders, Triceps)</option>
                                     <option value="Pull Day">Pull Day (Back, Lats, Biceps)</option>
@@ -992,19 +993,19 @@ export default function WorkoutHistoryPage() {
                             </div>
 
                             <div>
-                                <label className="text-zinc-400 font-semibold block mb-1">Exercise Name</label>
+                                <label className="text-ink-muted font-semibold block mb-1">Exercise Name</label>
                                 <input
                                     type="text"
                                     required
                                     value={manualExercise}
                                     onChange={(e) => setManualExercise(e.target.value)}
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
                             <div className="grid grid-cols-3 gap-2">
                                 <div>
-                                    <label className="text-zinc-400 font-semibold block mb-1">Sets</label>
+                                    <label className="text-ink-muted font-semibold block mb-1">Sets</label>
                                     <input
                                         type="number"
                                         min="1"
@@ -1012,11 +1013,11 @@ export default function WorkoutHistoryPage() {
                                         required
                                         value={manualSets}
                                         onChange={(e) => setManualSets(parseInt(e.target.value) || 1)}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-zinc-400 font-semibold block mb-1">Reps</label>
+                                    <label className="text-ink-muted font-semibold block mb-1">Reps</label>
                                     <input
                                         type="number"
                                         min="1"
@@ -1024,11 +1025,11 @@ export default function WorkoutHistoryPage() {
                                         required
                                         value={manualReps}
                                         onChange={(e) => setManualReps(parseInt(e.target.value) || 1)}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-zinc-400 font-semibold block mb-1">Weight (kg)</label>
+                                    <label className="text-ink-muted font-semibold block mb-1">Weight (kg)</label>
                                     <input
                                         type="number"
                                         min="0"
@@ -1036,13 +1037,13 @@ export default function WorkoutHistoryPage() {
                                         required
                                         value={manualWeight}
                                         onChange={(e) => setManualWeight(parseFloat(e.target.value) || 0)}
-                                        className="w-full bg-[#1b1c20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                        className="w-full bg-surface border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="text-zinc-400 font-semibold block mb-1">Duration (minutes)</label>
+                                <label className="text-ink-muted font-semibold block mb-1">Duration (minutes)</label>
                                 <input
                                     type="number"
                                     min="5"
@@ -1050,7 +1051,7 @@ export default function WorkoutHistoryPage() {
                                     required
                                     value={manualDuration}
                                     onChange={(e) => setManualDuration(parseInt(e.target.value) || 60)}
-                                    className="w-full bg-[#1b1c20] border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#00ff87]"
+                                    className="w-full bg-surface border border-line rounded-xl px-3 py-2 text-ink focus:outline-none focus:border-primary"
                                 />
                             </div>
 
@@ -1058,13 +1059,13 @@ export default function WorkoutHistoryPage() {
                                 <button
                                     type="button"
                                     onClick={() => setShowQuickLogModal(false)}
-                                    className="px-4 py-2 bg-[#1b1c20] hover:bg-[#25272e] text-zinc-300 rounded-xl font-semibold transition-colors"
+                                    className="px-4 py-2 bg-surface hover:bg-surface-subtle text-ink-muted rounded-xl font-semibold transition-colors"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-4 py-2 bg-[#00ff87] hover:bg-[#00e57a] text-black rounded-xl font-bold transition-all shadow-md shadow-[#00ff87]/20"
+                                    className="px-4 py-2 bg-primary hover:bg-primary-hover text-white rounded-xl font-bold transition-all shadow-md"
                                 >
                                     Save Entry
                                 </button>

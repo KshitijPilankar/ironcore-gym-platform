@@ -323,23 +323,23 @@ function QrGateInner() {
     return (
         <div className="p-4 sm:p-6 lg:p-10 max-w-5xl mx-auto space-y-6">
             {/* Header */}
-            <div className="border-b border-zinc-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="border-b border-line pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <span className="text-[10px] font-bold tracking-widest text-[#00ff87] uppercase font-mono">
+                    <span className="text-[10px] font-bold tracking-wider text-primary-ink uppercase font-mono">
                         ANTI-PROXY LIVE GATE SCANNER
                     </span>
-                    <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5 flex items-center gap-2">
-                        <QrCode className="w-7 h-7 text-[#00ff87]" />
+                    <h1 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mt-0.5 flex items-center gap-2">
+                        <QrCode className="w-7 h-7 text-primary-ink" />
                         <span>Scan Gym Gate QR</span>
                     </h1>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-ink-muted mt-1">
                         Point your camera at the rotating QR screen at reception to Check-In or Check-Out.
                     </p>
                 </div>
 
                 <Link
                     href="/portal"
-                    className="self-start sm:self-auto text-xs font-semibold text-zinc-400 hover:text-white bg-[#181a20] border border-zinc-800 px-3.5 py-2 rounded-xl transition-all"
+                    className="self-start sm:self-auto text-xs font-semibold text-ink-muted hover:text-ink bg-surface-subtle border border-line px-3.5 py-2 rounded-xl transition-all"
                 >
                     ← Hub
                 </Link>
@@ -347,21 +347,21 @@ function QrGateInner() {
 
             {/* Expired / Due Plan Alert Banner */}
             {member.status !== "Paid" && (
-                <div className="bg-red-500/10 border border-red-500/40 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="bg-danger-soft border border-danger/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-3">
-                        <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                        <AlertTriangle className="w-5 h-5 text-danger-ink shrink-0 mt-0.5" />
                         <div>
-                            <h3 className="text-xs sm:text-sm font-extrabold text-red-300 uppercase tracking-wide">
+                            <h3 className="text-xs sm:text-sm font-semibold text-danger-ink uppercase tracking-wide">
                                 Membership {member.status} • Renewal Required
                             </h3>
-                            <p className="text-xs text-red-200/80 mt-0.5">
+                            <p className="text-xs text-danger-ink/80 mt-0.5">
                                 Aapka {member.plan} ({member.dueDate}) due/expired hai. Uninterrupted gate entry ke liye pass turant renew karein.
                             </p>
                         </div>
                     </div>
                     <Link
                         href="/portal/billing"
-                        className="self-start sm:self-auto bg-red-500 hover:bg-red-400 text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all whitespace-nowrap"
+                        className="self-start sm:self-auto bg-danger hover:bg-danger-ink text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all whitespace-nowrap"
                     >
                         Renew Pass Now →
                     </Link>
@@ -373,10 +373,10 @@ function QrGateInner() {
                 <div
                     className={`p-4 rounded-2xl text-xs font-bold flex items-center gap-2.5 border ${
                         checkinFeedback.type === "success"
-                            ? "bg-[#00ff87]/15 border-[#00ff87]/40 text-[#00ff87]"
+                            ? "bg-primary-soft border-primary/30 text-primary-ink"
                             : checkinFeedback.type === "info"
-                                ? "bg-sky-500/15 border-sky-500/40 text-sky-300"
-                                : "bg-red-500/15 border-red-500/40 text-red-400"
+                                ? "bg-sky-50 border-sky-200 text-sky-700"
+                                : "bg-danger-soft border-danger/30 text-danger-ink"
                     }`}
                 >
                     <Sparkles className="w-4 h-4 shrink-0" />
@@ -387,44 +387,44 @@ function QrGateInner() {
             {/* Main 2-Column Layout */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 {/* Left: UPI-Style Camera Scanner Box */}
-                <div className="lg:col-span-5 bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4 shadow-xl">
-                    <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87]">
+                <div className="lg:col-span-5 bg-surface border border-line rounded-2xl p-5 sm:p-6 flex flex-col items-center text-center space-y-4 shadow-xl">
+                    <div className="flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-wider text-primary-ink">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         <span>UPI-STYLE GATE SCANNER</span>
                     </div>
 
                     {/* Scanner Viewport */}
-                    <div className="relative w-full max-w-[300px] aspect-square rounded-2xl overflow-hidden bg-[#0a0b0d] border border-zinc-800 flex items-center justify-center">
+                    <div className="relative w-full max-w-[300px] aspect-square rounded-2xl overflow-hidden bg-surface-subtle border border-line flex items-center justify-center">
                         <div id={SCANNER_ELEMENT_ID} className="w-full h-full" />
 
                         {/* Neon Green UPI Corner Brackets Overlay */}
                         <div className="pointer-events-none absolute inset-4">
-                            <span className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-[#00ff87] rounded-tl-lg" />
-                            <span className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-[#00ff87] rounded-tr-lg" />
-                            <span className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-[#00ff87] rounded-bl-lg" />
-                            <span className="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-[#00ff87] rounded-br-lg" />
+                            <span className="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-primary rounded-tl-lg" />
+                            <span className="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-primary rounded-tr-lg" />
+                            <span className="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-primary rounded-bl-lg" />
+                            <span className="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-primary rounded-br-lg" />
                             {scannerState === "scanning" && (
-                                <div className="absolute inset-x-2 top-1/2 h-0.5 bg-gradient-to-r from-transparent via-[#00ff87] to-transparent shadow-[0_0_12px_#00ff87] animate-pulse" />
+                                <div className="absolute inset-x-2 top-1/2 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent animate-pulse" />
                             )}
                         </div>
 
                         {/* Idle / Error / Loading Overlay */}
                         {scannerState !== "scanning" && (
-                            <div className="absolute inset-0 bg-[#0a0b0d]/90 flex flex-col items-center justify-center p-5 space-y-3">
+                            <div className="absolute inset-0 bg-surface-subtle flex flex-col items-center justify-center p-5 space-y-3">
                                 {scannerState === "error" ? (
                                     <>
-                                        <CameraOff className="w-10 h-10 text-red-400" />
-                                        <p className="text-xs text-red-300 leading-relaxed">{cameraError}</p>
+                                        <CameraOff className="w-10 h-10 text-danger-ink" />
+                                        <p className="text-xs text-danger-ink leading-relaxed">{cameraError}</p>
                                     </>
                                 ) : scannerState === "starting" ? (
                                     <>
-                                        <RefreshCw className="w-8 h-8 text-[#00ff87] animate-spin" />
-                                        <p className="text-xs font-mono text-zinc-300">Starting rear camera...</p>
+                                        <RefreshCw className="w-8 h-8 text-primary-ink animate-spin" />
+                                        <p className="text-xs font-mono text-ink-muted">Starting rear camera...</p>
                                     </>
                                 ) : (
                                     <>
-                                        <Camera className="w-10 h-10 text-[#00ff87]" />
-                                        <p className="text-xs text-zinc-300">
+                                        <Camera className="w-10 h-10 text-primary-ink" />
+                                        <p className="text-xs text-ink-muted">
                                             {hasCheckedInToday && !hasCheckedOutToday
                                                 ? "Scan the Gate QR again to Check Out, or tap Exit Gym below."
                                                 : hasCheckedOutToday
@@ -442,7 +442,7 @@ function QrGateInner() {
                         {scannerState === "scanning" ? (
                             <button
                                 onClick={stopScanner}
-                                className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                                className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-surface-muted hover:bg-line text-ink border border-line-strong transition-all flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <CameraOff className="w-4 h-4" />
                                 <span>Close Camera</span>
@@ -451,10 +451,10 @@ function QrGateInner() {
                             <button
                                 onClick={startScanner}
                                 disabled={isSubmitting || hasCheckedOutToday}
-                                className={`w-full py-3.5 px-5 rounded-xl font-extrabold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
+                                className={`w-full py-3.5 px-5 rounded-xl font-semibold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                                     hasCheckedOutToday
-                                        ? "bg-zinc-800 text-zinc-500 border border-zinc-700 cursor-not-allowed"
-                                        : "bg-[#00ff87] hover:bg-[#00e57a] text-black shadow-lg shadow-[#00ff87]/20 active:scale-95 cursor-pointer"
+                                        ? "bg-surface-muted text-ink-subtle border border-line-strong cursor-not-allowed"
+                                        : "bg-primary hover:bg-primary-hover text-white shadow-lg active:scale-95 cursor-pointer"
                                 }`}
                             >
                                 <Camera className="w-4 h-4" />
@@ -472,13 +472,13 @@ function QrGateInner() {
 
                         {/* In-Gym Status & Direct Check-Out Button */}
                         {hasCheckedInToday && !hasCheckedOutToday && (
-                            <div className="bg-[#181a20] border border-[#00ff87]/30 rounded-xl p-3.5 space-y-3 text-left">
+                            <div className="bg-surface-subtle border border-primary/30 rounded-xl p-3.5 space-y-3 text-left">
                                 <div className="flex items-center justify-between">
-                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#00ff87]">
-                                        <span className="w-2 h-2 rounded-full bg-[#00ff87] animate-pulse" />
+                                    <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-primary-ink">
+                                        <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                                         IN GYM SINCE {todayLog?.time}
                                     </span>
-                                    <span className="text-[10px] font-mono text-zinc-400">
+                                    <span className="text-[10px] font-mono text-ink-muted">
                                         {todayLog?.batch}
                                     </span>
                                 </div>
@@ -486,7 +486,7 @@ function QrGateInner() {
                                 <button
                                     onClick={() => submitAttendance({ action: "checkout" })}
                                     disabled={isSubmitting}
-                                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                                    className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-sky-50 hover:bg-sky-50 text-sky-700 border border-sky-200 transition-all flex items-center justify-center gap-2 cursor-pointer"
                                 >
                                     <LogOut className="w-4 h-4" />
                                     <span>Check Out / Exit Gym</span>
@@ -495,14 +495,14 @@ function QrGateInner() {
                         )}
 
                         {hasCheckedOutToday && (
-                            <div className="bg-[#181a20] border border-sky-500/30 rounded-xl p-3.5 text-left space-y-1">
-                                <div className="flex items-center gap-1.5 text-xs font-bold text-sky-300">
-                                    <CheckCircle2 className="w-4 h-4 text-[#00ff87]" />
+                            <div className="bg-surface-subtle border border-sky-200 rounded-xl p-3.5 text-left space-y-1">
+                                <div className="flex items-center gap-1.5 text-xs font-bold text-sky-700">
+                                    <CheckCircle2 className="w-4 h-4 text-primary-ink" />
                                     <span>Today&apos;s Session Completed</span>
                                 </div>
-                                <div className="text-[11px] font-mono text-zinc-400">
+                                <div className="text-[11px] font-mono text-ink-muted">
                                     In: {todayLog?.time} • Out: {todayLog?.checkOutTime} • Duration:{" "}
-                                    <span className="text-white font-bold">
+                                    <span className="text-ink font-bold">
                                         {formatDuration(todayLog?.durationMins)}
                                     </span>
                                 </div>
@@ -514,21 +514,21 @@ function QrGateInner() {
                 {/* Right: 7-Day Weekly Tracker & Recent Gate History */}
                 <div className="lg:col-span-7 space-y-6">
                     {/* Streak & 7-Day Weekly Attendance Pills */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-5 shadow-xl">
+                    <div className="bg-surface border border-line rounded-2xl p-6 space-y-5 shadow-xl">
                         <div className="flex items-center justify-between flex-wrap gap-3">
                             <div>
-                                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                                    <CalendarDays className="w-4 h-4 text-[#00ff87]" />
+                                <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+                                    <CalendarDays className="w-4 h-4 text-primary-ink" />
                                     <span>Weekly Attendance (M – S)</span>
                                 </h3>
-                                <p className="text-xs text-zinc-400 mt-0.5">
+                                <p className="text-xs text-ink-muted mt-0.5">
                                     Every green tick keeps your unbroken gym streak alive.
                                 </p>
                             </div>
 
-                            <div className="bg-[#1b1c20] border border-amber-500/30 px-3.5 py-2 rounded-xl flex items-center gap-2">
-                                <Flame className="w-4 h-4 text-amber-400" />
-                                <span className="text-sm font-black text-amber-400 font-mono">
+                            <div className="bg-surface border border-warning/30 px-3.5 py-2 rounded-xl flex items-center gap-2">
+                                <Flame className="w-4 h-4 text-warning-ink" />
+                                <span className="text-sm font-semibold text-warning-ink font-mono">
                                     {member.streakDays}d Streak
                                 </span>
                             </div>
@@ -543,18 +543,18 @@ function QrGateInner() {
                                         key={day.date}
                                         className={`rounded-xl p-2.5 sm:p-3 flex flex-col items-center justify-center gap-1.5 border transition-all ${
                                             attended
-                                                ? "bg-[#00ff87]/15 border-[#00ff87]/50 text-[#00ff87]"
+                                                ? "bg-primary-soft border-primary/60 text-primary-ink"
                                                 : day.isToday
-                                                    ? "bg-[#1b1c20] border-amber-500/50 text-amber-300"
-                                                    : "bg-[#181a20] border-zinc-800/80 text-zinc-500"
+                                                    ? "bg-surface border-warning/30 text-warning-ink"
+                                                    : "bg-surface-subtle border-line text-ink-subtle"
                                         }`}
                                     >
-                                        <span className="text-[11px] font-black font-mono">{day.label}</span>
+                                        <span className="text-[11px] font-semibold font-mono">{day.label}</span>
                                         <div
-                                            className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${
+                                            className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold ${
                                                 attended
-                                                    ? "bg-[#00ff87] text-black"
-                                                    : "bg-zinc-900 border border-zinc-700 text-zinc-600"
+                                                    ? "bg-primary text-white"
+                                                    : "bg-surface border border-line-strong text-ink-subtle"
                                             }`}
                                         >
                                             {attended ? "✓" : "•"}
@@ -569,17 +569,17 @@ function QrGateInner() {
                     </div>
 
                     {/* Recent Check-In History */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-4 shadow-xl">
+                    <div className="bg-surface border border-line rounded-2xl p-6 space-y-4 shadow-xl">
                         <div className="flex items-center justify-between">
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                                <Clock className="w-4 h-4 text-[#00ff87]" />
+                            <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+                                <Clock className="w-4 h-4 text-primary-ink" />
                                 <span>Recent Check-In Logs ({logs.length})</span>
                             </h3>
-                            <span className="text-[10px] font-mono text-zinc-500 uppercase">IST Verified</span>
+                            <span className="text-[10px] font-mono text-ink-subtle uppercase">IST Verified</span>
                         </div>
 
                         {logs.length === 0 ? (
-                            <div className="text-center py-8 text-xs text-zinc-500 font-mono">
+                            <div className="text-center py-8 text-xs text-ink-subtle font-mono">
                                 No check-in logs recorded yet. Scan the live Gate QR at reception to log today&apos;s visit!
                             </div>
                         ) : (
@@ -587,15 +587,15 @@ function QrGateInner() {
                                 {logs.slice(0, 14).map((log) => (
                                     <div
                                         key={log.id}
-                                        className="flex items-center justify-between bg-[#181a20] border border-zinc-800/80 rounded-xl px-4 py-2.5 text-xs"
+                                        className="flex items-center justify-between bg-surface-subtle border border-line rounded-xl px-4 py-2.5 text-xs"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <span className="w-2 h-2 rounded-full bg-[#00ff87]" />
+                                            <span className="w-2 h-2 rounded-full bg-primary" />
                                             <div>
-                                                <span className="font-mono font-bold text-white block">
+                                                <span className="font-mono font-bold text-ink block">
                                                     {log.date}
                                                 </span>
-                                                <span className="text-[10px] text-zinc-400 font-mono">
+                                                <span className="text-[10px] text-ink-muted font-mono">
                                                     In: {log.time}
                                                     {log.checkOutTime ? ` • Out: ${log.checkOutTime}` : " • In Gym"}
                                                     {typeof log.durationMins === "number"
@@ -608,8 +608,8 @@ function QrGateInner() {
                                         <span
                                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold font-mono uppercase ${
                                                 log.batch === "Morning"
-                                                    ? "bg-amber-500/15 text-amber-300 border border-amber-500/30"
-                                                    : "bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                                                    ? "bg-warning-soft text-warning-ink border border-warning/30"
+                                                    : "bg-indigo-50 text-indigo-700 border border-indigo-200"
                                             }`}
                                         >
                                             {log.batch}
@@ -629,7 +629,7 @@ export default function QrGatePage() {
     return (
         <Suspense
             fallback={
-                <div className="p-10 text-center text-xs font-mono text-zinc-400">
+                <div className="p-10 text-center text-xs font-mono text-ink-muted">
                     Loading Smart Gate QR Scanner...
                 </div>
             }

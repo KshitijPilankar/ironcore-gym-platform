@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { MessageCircle, Send } from "lucide-react";
 import { currentGym } from "@/gymConfig";
 
 interface ChatMessage {
@@ -186,29 +187,29 @@ export default function AthleteSupportFullPage() {
     )}`;
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] pt-8 sm:pt-10 pb-20 px-4 sm:px-8 font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink pt-8 sm:pt-10 pb-20 px-4 sm:px-8 font-sans">
             <div className="max-w-4xl mx-auto space-y-5">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-800/80 pb-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
                     <div>
                         <Link
                             href="/portal"
-                            className="text-xs text-zinc-400 hover:text-white transition-colors flex items-center gap-1.5 mb-2"
+                            className="text-xs text-ink-muted hover:text-ink transition-colors flex items-center gap-1.5 mb-2"
                         >
                             ← Back to Athlete Hub
                         </Link>
-                        <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-                            COACH & DESK <span className="text-[#00ff87]">LIVE SUPPORT</span>
+                        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                            COACH & DESK <span className="text-primary-ink">LIVE SUPPORT</span>
                         </h1>
-                        <p className="text-xs text-zinc-400 mt-1">
+                        <p className="text-xs text-ink-muted mt-1">
                             Direct two-way channel with IronCore coaches, trainers, and front-desk staff.
                         </p>
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <div className="bg-[#141518] border border-zinc-800 px-3.5 py-2 rounded-xl flex items-center gap-2">
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#00ff87] animate-pulse" />
-                            <span className="text-xs font-mono font-bold text-zinc-200">
+                        <div className="bg-surface border border-line px-3.5 py-2 rounded-xl flex items-center gap-2">
+                            <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
+                            <span className="text-xs font-mono font-bold text-ink">
                                 Desk Online • Reply &lt; 5m
                             </span>
                         </div>
@@ -217,28 +218,28 @@ export default function AthleteSupportFullPage() {
                             href={directWhatsAppUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs px-4 py-2 rounded-xl transition-all shadow-md shadow-[#00ff87]/20 flex items-center gap-1.5"
+                            className="bg-primary hover:bg-primary-hover text-white font-semibold text-xs px-4 py-2 rounded-xl transition-all shadow-md flex items-center gap-1.5"
                         >
-                            <span>📱</span> Direct WhatsApp
+                            <MessageCircle className="w-4 h-4" /> Direct WhatsApp
                         </a>
                     </div>
                 </div>
 
                 {/* Quick Inquiry Chips */}
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                    <span className="text-[10px] font-bold uppercase text-zinc-500 whitespace-nowrap">
+                    <span className="text-[10px] font-bold uppercase text-ink-subtle whitespace-nowrap">
                         Quick Inquiries:
                     </span>
                     {[
-                        "❄️ Freeze Membership for 1 Week",
-                        "🥗 Need advice on my daily protein intake",
-                        "💳 When does my Smart Pass renew?",
-                        "🏋️ Form feedback for Squat / Deadlift",
+                        "Freeze Membership for 1 Week",
+                        "Need advice on my daily protein intake",
+                        "When does my Smart Pass renew?",
+                        "Form feedback for Squat / Deadlift",
                     ].map((pill, i) => (
                         <button
                             key={i}
                             onClick={() => handleSendMessage(pill)}
-                            className="px-3 py-1.5 rounded-lg bg-[#141518] hover:bg-[#1b1c20] text-zinc-300 hover:text-[#00ff87] border border-zinc-800 text-xs font-semibold whitespace-nowrap transition-all active:scale-95 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-subtle text-ink-muted hover:text-primary-ink border border-line text-xs font-semibold whitespace-nowrap transition-all active:scale-95 cursor-pointer"
                         >
                             {pill}
                         </button>
@@ -246,35 +247,35 @@ export default function AthleteSupportFullPage() {
                 </div>
 
                 {/* Main Full-Screen Conversation Window */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl shadow-xl flex flex-col h-[580px] overflow-hidden">
+                <div className="bg-surface border border-line rounded-2xl shadow-xl flex flex-col h-[580px] overflow-hidden">
                     {/* Channel Info Strip */}
-                    <div className="bg-[#181a20] px-5 py-3 border-b border-zinc-800/80 flex items-center justify-between">
+                    <div className="bg-surface-subtle px-5 py-3 border-b border-line flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-[#00ff87]/15 border border-[#00ff87]/40 flex items-center justify-center text-sm font-black text-[#00ff87]">
+                            <div className="w-9 h-9 rounded-xl bg-primary-soft border border-primary/30 flex items-center justify-center text-sm font-semibold text-primary-ink">
                                 IC
                             </div>
                             <div>
-                                <h3 className="text-xs font-bold text-white flex items-center gap-1.5">
+                                <h3 className="text-xs font-bold text-ink flex items-center gap-1.5">
                                     IronCore Head Coach & Desk
-                                    <span className="text-[9px] bg-zinc-800 text-[#00ff87] px-1.5 py-0.5 rounded font-mono">
+                                    <span className="text-[9px] bg-surface-muted text-primary-ink px-1.5 py-0.5 rounded font-mono">
                                         VERIFIED
                                     </span>
                                 </h3>
-                                <span className="text-[10px] font-mono text-zinc-400">
+                                <span className="text-[10px] font-mono text-ink-muted">
                                     {member.name} ({member.plan} • {member.phone})
                                 </span>
                             </div>
                         </div>
 
-                        <span className="text-[10px] font-mono text-zinc-500 bg-[#121418] px-2.5 py-1 rounded-lg border border-zinc-800">
+                        <span className="text-[10px] font-mono text-ink-subtle bg-surface px-2.5 py-1 rounded-lg border border-line">
                             Meta Cloud API Synchronized
                         </span>
                     </div>
 
                     {/* Scrollable Message Thread */}
-                    <div className="flex-1 p-5 overflow-y-auto space-y-3.5 bg-[#0e0e10]/60">
+                    <div className="flex-1 p-5 overflow-y-auto space-y-3.5 bg-surface-subtle">
                         <div className="text-center my-2">
-                            <span className="text-[10px] font-mono text-zinc-500 bg-[#141518] px-3 py-1 rounded-full border border-zinc-800/80">
+                            <span className="text-[10px] font-mono text-ink-subtle bg-surface px-3 py-1 rounded-full border border-line">
                                 Official Athlete Communication Gateway
                             </span>
                         </div>
@@ -289,8 +290,8 @@ export default function AthleteSupportFullPage() {
                                 >
                                     <div
                                         className={`max-w-[78%] sm:max-w-[65%] rounded-2xl p-3.5 text-xs shadow-md space-y-1.5 ${isMe
-                                                ? "bg-[#0b3b24] text-white border border-[#00ff87]/40 rounded-tr-xs"
-                                                : "bg-[#181a20] text-zinc-200 border border-zinc-800 rounded-tl-xs"
+                                                ? "bg-primary-soft text-ink border border-primary/30 rounded-tr-xs"
+                                                : "bg-surface-subtle text-ink border border-line rounded-tl-xs"
                                             }`}
                                     >
                                         <p className="leading-relaxed whitespace-pre-wrap">
@@ -298,8 +299,8 @@ export default function AthleteSupportFullPage() {
                                         </p>
                                         <div
                                             className={`flex items-center gap-1.5 text-[9px] font-mono ${isMe
-                                                    ? "text-[#00ff87] justify-end"
-                                                    : "text-zinc-500 justify-start"
+                                                    ? "text-primary-ink justify-end"
+                                                    : "text-ink-subtle justify-start"
                                                 }`}
                                         >
                                             <span>{msg.timestamp}</span>
@@ -313,7 +314,7 @@ export default function AthleteSupportFullPage() {
                     </div>
 
                     {/* Bottom Message Input Bar */}
-                    <div className="p-3.5 bg-[#181a20] border-t border-zinc-800/80">
+                    <div className="p-3.5 bg-surface-subtle border-t border-line">
                         <form
                             onSubmit={(e) => {
                                 e.preventDefault();
@@ -326,15 +327,15 @@ export default function AthleteSupportFullPage() {
                                 placeholder="Type your message to coach or front desk..."
                                 value={inputText}
                                 onChange={(e) => setInputText(e.target.value)}
-                                className="flex-1 bg-[#121418] border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]"
+                                className="flex-1 bg-surface border border-line rounded-xl px-4 py-2.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary"
                             />
                             <button
                                 type="submit"
                                 disabled={!inputText.trim()}
-                                className="bg-[#00ff87] disabled:bg-zinc-800 disabled:text-zinc-600 hover:bg-[#00e57a] text-black font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#00ff87]/20 flex items-center gap-1.5 cursor-pointer"
+                                className="bg-primary disabled:bg-surface-muted disabled:text-ink-subtle hover:bg-primary-hover text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
                             >
                                 <span>Send</span>
-                                <span>➤</span>
+                                <Send className="w-3.5 h-3.5" />
                             </button>
                         </form>
                     </div>

@@ -28,8 +28,13 @@
   --primary-soft: #eff6ff;
   --secondary: #8b5cf6;
   --success: #16a34a;
+  --success-ink: #15803d;
+  --success-soft: #f0fdf4;
   --warning: #d97706;
+  --warning-ink: #b45309;
+  --warning-soft: #fffbeb;
   --danger: #dc2626;
+  --danger-ink: #b91c1c;
   --danger-soft: #fef2f2;
 
   /* Focus */
@@ -57,8 +62,13 @@
   --color-primary-soft: var(--primary-soft);
   --color-secondary: var(--secondary);
   --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --color-warning-soft: var(--warning-soft);
   --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
   --color-danger-soft: var(--danger-soft);
   --color-ring: var(--ring);
 

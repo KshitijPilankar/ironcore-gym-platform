@@ -188,27 +188,27 @@ export default function MemberLoginPage() {
     };
 
     return (
-        <div className="min-h-screen bg-[#070708] text-white flex flex-col justify-between p-6 font-sans selection:bg-[#00ff87]/30">
+        <div className="min-h-screen bg-surface-subtle text-ink flex flex-col justify-between p-6 font-sans">
             {/* Top Navbar */}
             <div className="max-w-md mx-auto w-full flex items-center justify-between">
                 <Link href="/" className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-[#00ff87]/15 border border-[#00ff87]/40 flex items-center justify-center text-sm font-black text-[#00ff87]">
+                    <div className="w-8 h-8 rounded-lg bg-primary-soft border border-primary/30 flex items-center justify-center text-sm font-semibold text-primary-ink">
                         IC
                     </div>
-                    <span className="font-extrabold text-sm tracking-wider uppercase">
+                    <span className="font-semibold text-sm tracking-wider uppercase">
                         {currentGym.name}
                     </span>
                 </Link>
                 <div className="flex items-center gap-3">
                     <Link
                         href="/trainer/login"
-                        className="text-xs text-zinc-500 hover:text-[#00ff87] transition font-mono"
+                        className="text-xs text-ink-subtle hover:text-primary-ink transition font-mono"
                     >
                         Trainer Portal →
                     </Link>
                     <Link
                         href="/admin/login"
-                        className="text-xs text-zinc-500 hover:text-zinc-300 transition font-mono"
+                        className="text-xs text-ink-subtle hover:text-ink-muted transition font-mono"
                     >
                         Admin Portal →
                     </Link>
@@ -216,15 +216,15 @@ export default function MemberLoginPage() {
             </div>
 
             {/* Main Authentication Card */}
-            <div className="max-w-md mx-auto w-full bg-[#121316] border border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+            <div className="max-w-md mx-auto w-full bg-surface border border-line rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
                 <div className="space-y-1.5 text-center">
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-[#00ff87] font-bold">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-primary-ink font-bold">
                         Athlete Access Gateway
                     </span>
-                    <h1 className="text-2xl font-black tracking-tight text-white uppercase">
+                    <h1 className="text-2xl font-semibold tracking-tight text-ink uppercase">
                         Member Sign In
                     </h1>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-ink-muted">
                         {authStep === "PHONE"
                             ? "Apna registered 10-digit WhatsApp number enter karke real OTP mangwayein."
                             : `+91 ${phone} par bheja gaya 4-digit verification code enter karein.`}
@@ -233,14 +233,14 @@ export default function MemberLoginPage() {
 
                 {/* Error Alert */}
                 {errorMsg && (
-                    <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-semibold text-center leading-relaxed">
+                    <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger-ink text-xs font-semibold text-center leading-relaxed">
                         {errorMsg}
                     </div>
                 )}
 
                 {/* Success Alert */}
                 {successMsg && (
-                    <div className="p-3 rounded-xl bg-[#00ff87]/10 border border-[#00ff87]/30 text-[#00ff87] text-xs font-semibold text-center leading-relaxed">
+                    <div className="p-3 rounded-xl bg-primary-soft border border-primary/30 text-primary-ink text-xs font-semibold text-center leading-relaxed">
                         {successMsg}
                     </div>
                 )}
@@ -249,11 +249,11 @@ export default function MemberLoginPage() {
                 {authStep === "PHONE" && (
                     <form onSubmit={handleSendOtp} className="space-y-4 text-xs">
                         <div>
-                            <label className="text-zinc-400 font-semibold block mb-1.5">
+                            <label className="text-ink-muted font-semibold block mb-1.5">
                                 Registered WhatsApp Mobile Number
                             </label>
                             <div className="relative flex items-center">
-                                <span className="absolute left-3.5 text-xs font-mono text-zinc-400 border-r border-zinc-700 pr-2">
+                                <span className="absolute left-3.5 text-xs font-mono text-ink-muted border-r border-line-strong pr-2">
                                     +91
                                 </span>
                                 <input
@@ -266,10 +266,10 @@ export default function MemberLoginPage() {
                                         const onlyNums = e.target.value.replace(/[^0-9]/g, "");
                                         setPhone(onlyNums);
                                     }}
-                                    className="w-full bg-[#181a20] border border-zinc-800 rounded-xl pl-16 pr-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87] text-sm font-mono tracking-wider"
+                                    className="w-full bg-surface-subtle border border-line rounded-xl pl-16 pr-4 py-3 text-ink placeholder-ink-subtle focus:outline-none focus:border-primary text-sm font-mono tracking-wider"
                                 />
                             </div>
-                            <span className="text-[11px] text-zinc-500 font-mono mt-1 block">
+                            <span className="text-[11px] text-ink-subtle font-mono mt-1 block">
                                 Verified number: 9004884885
                             </span>
                         </div>
@@ -277,7 +277,7 @@ export default function MemberLoginPage() {
                         <button
                             type="submit"
                             disabled={isLoading || phone.length !== 10}
-                            className="w-full py-3.5 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] disabled:opacity-40 disabled:cursor-not-allowed text-black font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-[#00ff87]/20 flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                            className="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                         >
                             {isLoading ? "Connecting to Meta API..." : "Send WhatsApp OTP →"}
                         </button>
@@ -289,7 +289,7 @@ export default function MemberLoginPage() {
                     <form onSubmit={handleVerifyOtp} className="space-y-4 text-xs">
                         <div>
                             <div className="flex items-center justify-between mb-1.5">
-                                <label className="text-zinc-400 font-semibold">
+                                <label className="text-ink-muted font-semibold">
                                     4-Digit Verification Code
                                 </label>
                                 <button
@@ -300,9 +300,9 @@ export default function MemberLoginPage() {
                                         setErrorMsg("");
                                         setSuccessMsg("");
                                     }}
-                                    className="text-[11px] text-[#00ff87] hover:underline font-semibold cursor-pointer"
+                                    className="text-[11px] text-primary-ink hover:underline font-semibold cursor-pointer"
                                 >
-                                    Edit Number ✎
+                                    Edit number
                                 </button>
                             </div>
 
@@ -317,39 +317,39 @@ export default function MemberLoginPage() {
                                     const nums = e.target.value.replace(/[^0-9]/g, "");
                                     setOtpInput(nums);
                                 }}
-                                className="w-full bg-[#181a20] border border-zinc-800 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87] text-center tracking-[0.5em] text-xl font-mono"
+                                className="w-full bg-surface-subtle border border-line rounded-xl px-4 py-3 text-ink placeholder-ink-subtle focus:outline-none focus:border-primary text-center tracking-[0.5em] text-xl font-mono"
                             />
                         </div>
 
                         <button
                             type="submit"
                             disabled={isLoading || otpInput.length !== 4}
-                            className="w-full py-3.5 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] disabled:opacity-40 disabled:cursor-not-allowed text-black font-black text-xs uppercase tracking-wider transition-all shadow-md shadow-[#00ff87]/20 flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                            className="w-full py-3.5 rounded-xl bg-primary hover:bg-primary-hover disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-98"
                         >
                             {isLoading ? "Validating Code..." : "Verify & Sign In →"}
                         </button>
 
                         {/* Resend Section */}
-                        <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                        <div className="pt-2 flex items-center justify-between text-[11px] font-mono text-ink-muted">
                             <span>Didn't receive WhatsApp text?</span>
                             {canResend ? (
                                 <button
                                     type="button"
                                     onClick={handleResendOtp}
-                                    className="text-[#00ff87] font-bold hover:underline cursor-pointer"
+                                    className="text-primary-ink font-bold hover:underline cursor-pointer"
                                 >
                                     Resend WhatsApp OTP
                                 </button>
                             ) : (
-                                <span className="text-zinc-500">Resend in {countdown}s</span>
+                                <span className="text-ink-subtle">Resend in {countdown}s</span>
                             )}
                         </div>
                     </form>
                 )}
 
                 {/* Bottom Help Links */}
-                <div className="pt-4 border-t border-zinc-800/80 text-center space-y-2">
-                    <p className="text-[11px] text-zinc-400">
+                <div className="pt-4 border-t border-line text-center space-y-2">
+                    <p className="text-[11px] text-ink-muted">
                         Naya admission ya unregistered number? Front desk se contact karein.
                     </p>
                     <a
@@ -358,14 +358,14 @@ export default function MemberLoginPage() {
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] text-[#00ff87] font-semibold hover:underline inline-block"
+                        className="text-[11px] text-primary-ink font-semibold hover:underline inline-block"
                     >
                         Contact Desk on WhatsApp ↗
                     </a>
                 </div>
             </div>
 
-            <div className="text-center text-xs text-zinc-600 font-mono">
+            <div className="text-center text-xs text-ink-subtle font-mono">
                 IronCore Access Management • Meta Business Platform v20.0
             </div>
         </div>

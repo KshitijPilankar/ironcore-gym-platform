@@ -67,16 +67,16 @@ export default function MemberDietPage() {
     return (
         <div className="p-4 sm:p-6 lg:p-10 max-w-5xl mx-auto space-y-8">
             {/* Header */}
-            <div className="border-b border-zinc-800 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="border-b border-line pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <span className="text-[10px] font-bold tracking-widest text-[#00ff87] uppercase font-mono">
+                    <span className="text-[10px] font-bold tracking-wider text-primary-ink uppercase font-mono">
                         NUTRITION &amp; MACRO ENGINE
                     </span>
-                    <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5 flex items-center gap-2">
-                        <Utensils className="w-7 h-7 text-[#00ff87]" />
+                    <h1 className="text-2xl sm:text-3xl font-semibold text-ink tracking-tight mt-0.5 flex items-center gap-2">
+                        <Utensils className="w-7 h-7 text-primary-ink" />
                         <span>My Diet &amp; Macros</span>
                     </h1>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-ink-muted mt-1">
                         Personalized daily calorie targets and 4-meal chart assigned by your IronCore trainer.
                     </p>
                 </div>
@@ -86,14 +86,14 @@ export default function MemberDietPage() {
                         href={waCoachUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-bold text-black bg-[#00ff87] hover:bg-[#00e57a] px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5"
+                        className="text-xs font-bold text-white bg-primary hover:bg-primary-hover px-3.5 py-2 rounded-xl transition-all flex items-center gap-1.5"
                     >
                         <MessageCircle className="w-3.5 h-3.5" />
                         <span>Ask Coach</span>
                     </a>
                     <Link
                         href="/portal"
-                        className="text-xs font-semibold text-zinc-400 hover:text-white bg-[#181a20] border border-zinc-800 px-3.5 py-2 rounded-xl transition-all flex items-center gap-1"
+                        className="text-xs font-semibold text-ink-muted hover:text-ink bg-surface-subtle border border-line px-3.5 py-2 rounded-xl transition-all flex items-center gap-1"
                     >
                         <ArrowLeft className="w-3.5 h-3.5" /> Hub
                     </Link>
@@ -101,73 +101,73 @@ export default function MemberDietPage() {
             </div>
 
             {!dietPlan ? (
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-10 text-center space-y-3">
-                    <Utensils className="w-10 h-10 text-zinc-600 mx-auto" />
-                    <h2 className="text-base font-bold text-white">No Custom Diet Plan Assigned Yet</h2>
-                    <p className="text-xs text-zinc-400 max-w-md mx-auto">
+                <div className="bg-surface border border-line rounded-2xl p-10 text-center space-y-3">
+                    <Utensils className="w-10 h-10 text-ink-subtle mx-auto" />
+                    <h2 className="text-base font-bold text-ink">No Custom Diet Plan Assigned Yet</h2>
+                    <p className="text-xs text-ink-muted max-w-md mx-auto">
                         Ask your IronCore coach to assign your personalized Fat Loss or Muscle Gain macro plan from the Trainer Portal.
                     </p>
                 </div>
             ) : (
                 <>
                     {/* Daily Calories & Macro Distribution */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-6 shadow-xl">
+                    <div className="bg-surface border border-line rounded-2xl p-6 space-y-6 shadow-xl">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                                <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                                    <Target className="w-3.5 h-3.5 text-[#00ff87]" />
-                                    Goal: <strong className="text-white">{dietPlan.goal}</strong>
+                                <span className="text-[10px] font-mono uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
+                                    <Target className="w-3.5 h-3.5 text-primary-ink" />
+                                    Goal: <strong className="text-ink">{dietPlan.goal}</strong>
                                 </span>
-                                <div className="text-3xl sm:text-4xl font-black text-white font-mono mt-1 flex items-baseline gap-2">
+                                <div className="text-3xl sm:text-4xl font-semibold text-ink font-mono mt-1 flex items-baseline gap-2">
                                     <span>{dietPlan.calories.toLocaleString("en-IN")}</span>
-                                    <span className="text-sm font-normal text-[#00ff87]">kcal / day</span>
+                                    <span className="text-sm font-normal text-primary-ink">kcal / day</span>
                                 </div>
                             </div>
 
-                            <div className="bg-[#181a20] border border-zinc-800 rounded-xl px-4 py-2.5 flex items-center gap-2 self-start sm:self-auto">
-                                <Flame className="w-4 h-4 text-amber-400" />
-                                <span className="text-xs font-mono text-zinc-300">
+                            <div className="bg-surface-subtle border border-line rounded-xl px-4 py-2.5 flex items-center gap-2 self-start sm:self-auto">
+                                <Flame className="w-4 h-4 text-warning-ink" />
+                                <span className="text-xs font-mono text-ink-muted">
                                     4 Structured Meals • High-Protein
                                 </span>
                             </div>
                         </div>
 
                         {/* Macro Progress Bars */}
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-zinc-800/80">
-                            <div className="bg-[#181a20] border border-zinc-800 rounded-xl p-4 space-y-2">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-line">
+                            <div className="bg-surface-subtle border border-line rounded-xl p-4 space-y-2">
                                 <div className="flex justify-between text-xs font-mono">
-                                    <span className="text-zinc-400 font-bold uppercase">Protein</span>
-                                    <span className="text-[#00ff87] font-black">{dietPlan.proteinG}g</span>
+                                    <span className="text-ink-muted font-bold uppercase">Protein</span>
+                                    <span className="text-primary-ink font-semibold">{dietPlan.proteinG}g</span>
                                 </div>
-                                <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden">
+                                <div className="w-full h-2 bg-surface rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-[#00ff87] rounded-full"
+                                        className="h-full bg-primary rounded-full"
                                         style={{ width: `${Math.round((dietPlan.proteinG / totalMacroGrams) * 100)}%` }}
                                     />
                                 </div>
                             </div>
 
-                            <div className="bg-[#181a20] border border-zinc-800 rounded-xl p-4 space-y-2">
+                            <div className="bg-surface-subtle border border-line rounded-xl p-4 space-y-2">
                                 <div className="flex justify-between text-xs font-mono">
-                                    <span className="text-zinc-400 font-bold uppercase">Carbs</span>
-                                    <span className="text-sky-400 font-black">{dietPlan.carbsG}g</span>
+                                    <span className="text-ink-muted font-bold uppercase">Carbs</span>
+                                    <span className="text-sky-700 font-semibold">{dietPlan.carbsG}g</span>
                                 </div>
-                                <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden">
+                                <div className="w-full h-2 bg-surface rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-sky-400 rounded-full"
+                                        className="h-full bg-sky-600 rounded-full"
                                         style={{ width: `${Math.round((dietPlan.carbsG / totalMacroGrams) * 100)}%` }}
                                     />
                                 </div>
                             </div>
 
-                            <div className="bg-[#181a20] border border-zinc-800 rounded-xl p-4 space-y-2">
+                            <div className="bg-surface-subtle border border-line rounded-xl p-4 space-y-2">
                                 <div className="flex justify-between text-xs font-mono">
-                                    <span className="text-zinc-400 font-bold uppercase">Fats</span>
-                                    <span className="text-amber-400 font-black">{dietPlan.fatG}g</span>
+                                    <span className="text-ink-muted font-bold uppercase">Fats</span>
+                                    <span className="text-warning-ink font-semibold">{dietPlan.fatG}g</span>
                                 </div>
-                                <div className="w-full h-2 bg-zinc-900 rounded-full overflow-hidden">
+                                <div className="w-full h-2 bg-surface rounded-full overflow-hidden">
                                     <div
-                                        className="h-full bg-amber-400 rounded-full"
+                                        className="h-full bg-warning rounded-full"
                                         style={{ width: `${Math.round((dietPlan.fatG / totalMacroGrams) * 100)}%` }}
                                     />
                                 </div>
@@ -180,22 +180,22 @@ export default function MemberDietPage() {
                         {dietPlan.meals.map((meal, idx) => (
                             <div
                                 key={meal.slot || idx}
-                                className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 space-y-3 shadow-lg"
+                                className="bg-surface border border-line rounded-2xl p-5 space-y-3 shadow-lg"
                             >
-                                <div className="flex items-center justify-between border-b border-zinc-800/80 pb-2.5">
+                                <div className="flex items-center justify-between border-b border-line pb-2.5">
                                     <div>
-                                        <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87] block">
+                                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary-ink block">
                                             {meal.slot}
                                         </span>
-                                        <h3 className="text-sm font-extrabold text-white mt-0.5">{meal.title}</h3>
+                                        <h3 className="text-sm font-semibold text-ink mt-0.5">{meal.title}</h3>
                                     </div>
                                     <div className="text-right font-mono">
-                                        <span className="text-xs font-bold text-white block">{meal.calories} kcal</span>
-                                        <span className="text-[10px] text-[#00ff87] font-bold">{meal.proteinG}g Protein</span>
+                                        <span className="text-xs font-bold text-ink block">{meal.calories} kcal</span>
+                                        <span className="text-[10px] text-primary-ink font-bold">{meal.proteinG}g Protein</span>
                                     </div>
                                 </div>
 
-                                <p className="text-xs text-zinc-300 leading-relaxed">{meal.items}</p>
+                                <p className="text-xs text-ink-muted leading-relaxed">{meal.items}</p>
                             </div>
                         ))}
                     </div>

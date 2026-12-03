@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { Ticket, Flame, Check, QrCode, Trophy, Target, Scale, Activity, Dumbbell, FileText, MessageCircle, Phone, Send, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { currentGym } from "@/gymConfig";
 import RazorpayPaymentBtn from "@/components/RazorpayPaymentBtn";
@@ -498,36 +499,36 @@ export default function MemberPortalDashboard() {
     if (!isMounted) return null;
 
     return (
-        <div className="min-h-screen bg-[#0e0e10] text-[#f4f4f5] p-6 lg:p-10 font-sans selection:bg-[#00ff87]/30 relative">
+        <div className="min-h-screen bg-surface-subtle text-ink p-6 lg:p-10 font-sans relative">
             <div className="max-w-5xl mx-auto space-y-8">
                 {/* Page Title & Greeting */}
-                <div className="border-b border-zinc-800/80 pb-4">
-                    <span className="text-[10px] font-bold tracking-widest text-[#00ff87] uppercase font-mono">
+                <div className="border-b border-line pb-4">
+                    <span className="text-[10px] font-bold tracking-wider text-primary-ink uppercase font-mono">
                         ATHLETE PERFORMANCE HUB
                     </span>
-                    <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5">
-                        Hi, <span className="text-white">{member.name}</span> 👋
+                    <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight mt-0.5">
+                        Hi, <span className="text-ink">{member.name}</span>
                     </h1>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs text-ink-muted mt-1">
                         Welcome back to your personalized training & nutrition dashboard.
                     </p>
                 </div>
 
                 {/* Membership Plan & 1-Click In-Portal Renewal Action Bar */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+                <div className="bg-surface border border-line rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
                     <div className="flex items-center gap-3.5">
-                        <div className="w-11 h-11 rounded-xl bg-[#00ff87]/10 border border-[#00ff87]/20 flex items-center justify-center text-xl shrink-0">
-                            🎟️
+                        <div className="w-11 h-11 rounded-xl bg-primary-soft border border-primary/30 flex items-center justify-center text-xl shrink-0">
+                            <Ticket className="w-5 h-5 text-primary-ink" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-xs font-bold text-white uppercase tracking-wider">
+                                <span className="text-xs font-bold text-ink uppercase tracking-wider">
                                     {member.plan}
                                 </span>
                                 <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase ${
                                     member.status === "Paid"
-                                        ? "bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30"
-                                        : "bg-amber-500/15 text-amber-400 border border-amber-500/30"
+                                        ? "bg-primary-soft text-primary-ink border border-primary/30"
+                                        : "bg-warning-soft text-warning-ink border border-warning/30"
                                 }`}>
                                     {member.status}
                                 </span>
@@ -535,33 +536,33 @@ export default function MemberPortalDashboard() {
                                     const days = calculateDaysLeft(member.dueDate);
                                     if (days < 0) {
                                         return (
-                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-red-500/15 text-red-400 border border-red-500/30">
+                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-danger-soft text-danger-ink border border-danger/30">
                                                 Overdue ({Math.abs(days)}d)
                                             </span>
                                         );
                                     } else if (days === 0) {
                                         return (
-                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-amber-500/15 text-amber-400 border border-amber-500/30 animate-pulse">
+                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-warning-soft text-warning-ink border border-warning/30 animate-pulse">
                                                 Expires Today
                                             </span>
                                         );
                                     } else if (days <= 7) {
                                         return (
-                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-warning-soft text-warning-ink border border-warning/30">
                                                 Expires in {days} Days
                                             </span>
                                         );
                                     } else {
                                         return (
-                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-[#00ff87]/15 text-[#00ff87] border border-[#00ff87]/30">
+                                            <span className="text-[10px] px-2 py-0.5 rounded font-mono font-bold uppercase bg-primary-soft text-primary-ink border border-primary/30">
                                                 {days} Days Left
                                             </span>
                                         );
                                     }
                                 })()}
                             </div>
-                            <p className="text-[11px] text-zinc-400 mt-0.5 font-mono">
-                                Renewal Due Date: <span className="text-zinc-200 font-bold">{member.dueDate}</span>
+                            <p className="text-[11px] text-ink-muted mt-0.5 font-mono">
+                                Renewal Due Date: <span className="text-ink font-bold">{member.dueDate}</span>
                             </p>
                         </div>
                     </div>
@@ -576,7 +577,7 @@ export default function MemberPortalDashboard() {
 
                             return (
                                 <>
-                                    <div className="flex items-center bg-[#1b1c20] border border-zinc-800 p-1 rounded-xl">
+                                    <div className="flex items-center bg-surface border border-line p-1 rounded-xl">
                                         {currentGym.durationTiers.map((t) => (
                                             <button
                                                 key={t.id}
@@ -584,8 +585,8 @@ export default function MemberPortalDashboard() {
                                                 onClick={() => setRenewDurationId(t.id)}
                                                 className={`px-2.5 py-1 rounded-lg text-[10px] font-bold font-mono transition-all cursor-pointer ${
                                                     renewDurationId === t.id
-                                                        ? "bg-[#00ff87] text-black"
-                                                        : "text-zinc-400 hover:text-white"
+                                                        ? "bg-primary text-white"
+                                                        : "text-ink-muted hover:text-ink"
                                                 }`}
                                             >
                                                 {t.id.toUpperCase()}
@@ -598,8 +599,8 @@ export default function MemberPortalDashboard() {
                                         durationDays={tier.days}
                                         memberName={member.name}
                                         memberPhone={member.phone}
-                                        buttonText={`⚡ Renew (${tier.days}d • ₹${renewAmount.toLocaleString("en-IN")})`}
-                                        className="w-full sm:w-auto bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md shadow-[#00ff87]/20 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                                        buttonText={`Renew (${tier.days}d • ₹${renewAmount.toLocaleString("en-IN")})`}
+                                        className="w-full sm:w-auto bg-primary hover:bg-primary-hover text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
                                         onSuccess={() => {
                                             const nextDue = new Date(Date.now() + tier.days * 24 * 60 * 60 * 1000)
                                                 .toISOString()
@@ -616,16 +617,16 @@ export default function MemberPortalDashboard() {
                 </div>
 
                 {/* Hero Check-in & Streak Card */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+                <div className="bg-surface border border-line rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
                     <div className="space-y-2 text-center md:text-left z-10">
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                            🔥 SNAPCHAT-STYLE STREAK
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-warning-soft text-warning-ink border border-warning/30">
+                            <Flame className="w-3.5 h-3.5" /> Snapchat-style streak
                         </div>
-                        <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white">
+                        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
                             {member.streakDays}{" "}
-                            <span className="text-lg sm:text-xl font-normal text-zinc-400">Days Unbroken</span>
+                            <span className="text-lg sm:text-xl font-normal text-ink-muted">Days Unbroken</span>
                         </h2>
-                        <p className="text-xs text-zinc-400 max-w-md">
+                        <p className="text-xs text-ink-muted max-w-md">
                             Maintain your streak by checking in every gym day. Top 3 athletes receive Whey Protein & Merchandise rewards.
                         </p>
                     </div>
@@ -635,11 +636,11 @@ export default function MemberPortalDashboard() {
                             onClick={handleDailyCheckIn}
                             disabled={hasCheckedInToday}
                             className={`w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg ${hasCheckedInToday
-                                    ? "bg-zinc-800 text-zinc-500 cursor-not-allowed border border-zinc-700/50"
-                                    : "bg-[#00ff87] hover:bg-[#00e57a] text-black shadow-[#00ff87]/20 active:scale-95 cursor-pointer"
+                                    ? "bg-surface-muted text-ink-subtle cursor-not-allowed border border-line-strong"
+                                    : "bg-primary hover:bg-primary-hover text-white active:scale-95 cursor-pointer"
                                 }`}
                         >
-                            <span>{hasCheckedInToday ? "✓" : "⚡"}</span>
+                            {hasCheckedInToday ? <Check className="w-4 h-4" /> : <QrCode className="w-4 h-4" />}
                             <span>{hasCheckedInToday ? "Checked In Today" : "Check In At Gym"}</span>
                         </button>
                     </div>
@@ -648,21 +649,21 @@ export default function MemberPortalDashboard() {
                 {/* Assigned Daily Workout Checklist & My Diet & Macros */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     {/* Aaj ka Assigned Workout Checklist */}
-                    <div className="lg:col-span-7 bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div className="lg:col-span-7 bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
                         <div className="flex items-start justify-between gap-3">
                             <div>
-                                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87]">
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary-ink">
                                     {assignedWorkout?.trainerName || "Coach Vikram"} • Today&apos;s Program
                                 </span>
-                                <h3 className="text-base font-extrabold text-white mt-0.5">
-                                    🏋️ Aaj ka Assigned Workout
+                                <h3 className="text-base font-semibold text-ink mt-0.5">
+                                    Aaj ka assigned workout
                                 </h3>
-                                <p className="text-xs text-zinc-400">
+                                <p className="text-xs text-ink-muted">
                                     {assignedWorkout?.title || "Push Day — Chest, Shoulders & Triceps"}
                                 </p>
                             </div>
                             {assignedWorkout && assignedWorkout.exercises.length > 0 && (
-                                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-[#00ff87]/10 text-[#00ff87] border border-[#00ff87]/20">
+                                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-primary-soft text-primary-ink border border-primary/30">
                                     {completedExIds.length}/{assignedWorkout.exercises.length} Completed
                                 </span>
                             )}
@@ -670,9 +671,9 @@ export default function MemberPortalDashboard() {
 
                         {assignedWorkout && assignedWorkout.exercises.length > 0 ? (
                             <>
-                                <div className="w-full h-2 bg-[#1b1c20] rounded-full overflow-hidden border border-zinc-800">
+                                <div className="w-full h-2 bg-surface rounded-full overflow-hidden border border-line">
                                     <div
-                                        className="h-full bg-[#00ff87] transition-all duration-300"
+                                        className="h-full bg-primary transition-all duration-300"
                                         style={{
                                             width: `${Math.round(
                                                 (completedExIds.length / assignedWorkout.exercises.length) * 100
@@ -706,30 +707,30 @@ export default function MemberPortalDashboard() {
                                                 }}
                                                 className={`w-full text-left p-3 rounded-xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                                                     done
-                                                        ? "bg-[#00ff87]/10 border-[#00ff87]/40 text-white"
-                                                        : "bg-[#1b1c20] border-zinc-800 text-zinc-200 hover:border-zinc-700"
+                                                        ? "bg-primary-soft border-primary/30 text-ink"
+                                                        : "bg-surface border-line text-ink hover:border-line-strong"
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3">
                                                     <span
-                                                        className={`w-5 h-5 rounded-md flex items-center justify-center text-xs font-black border ${
+                                                        className={`w-5 h-5 rounded-md flex items-center justify-center text-xs font-semibold border ${
                                                             done
-                                                                ? "bg-[#00ff87] text-black border-[#00ff87]"
-                                                                : "bg-zinc-900 border-zinc-700 text-transparent"
+                                                                ? "bg-primary text-white border-primary"
+                                                                : "bg-surface border-line-strong text-transparent"
                                                         }`}
                                                     >
                                                         ✓
                                                     </span>
                                                     <div>
-                                                        <span className={`text-xs font-bold block ${done ? "line-through text-zinc-400" : ""}`}>
+                                                        <span className={`text-xs font-bold block ${done ? "line-through text-ink-muted" : ""}`}>
                                                             {ex.name}
                                                         </span>
                                                         {ex.notes && (
-                                                            <span className="text-[10px] text-zinc-500">{ex.notes}</span>
+                                                            <span className="text-[10px] text-ink-subtle">{ex.notes}</span>
                                                         )}
                                                     </div>
                                                 </div>
-                                                <span className="text-[11px] font-mono text-[#00ff87] font-bold whitespace-nowrap">
+                                                <span className="text-[11px] font-mono text-primary-ink font-bold whitespace-nowrap">
                                                     {ex.sets} × {ex.reps}
                                                 </span>
                                             </button>
@@ -738,54 +739,54 @@ export default function MemberPortalDashboard() {
                                 </div>
                             </>
                         ) : (
-                            <p className="text-xs text-zinc-500 py-4 font-mono">
+                            <p className="text-xs text-ink-subtle py-4 font-mono">
                                 Coach ne abhi tak aaj ka workout assign nahi kiya hai.
                             </p>
                         )}
                     </div>
 
                     {/* My Diet & Macros Card */}
-                    <div className="lg:col-span-5 bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-lg">
+                    <div className="lg:col-span-5 bg-surface border border-line rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 shadow-lg">
                         <div className="space-y-3">
                             <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00ff87]">
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-primary-ink">
                                     NUTRITION TARGETS
                                 </span>
-                                <span className="text-[10px] font-mono text-zinc-400">
+                                <span className="text-[10px] font-mono text-ink-muted">
                                     {dietSummary?.goal || "Lean Muscle"}
                                 </span>
                             </div>
-                            <h3 className="text-base font-extrabold text-white">🥗 My Diet &amp; Macros</h3>
+                            <h3 className="text-base font-semibold text-ink">My diet &amp; macros</h3>
 
-                            <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-4 text-center">
-                                <span className="text-[10px] uppercase font-bold text-zinc-400 block">
+                            <div className="bg-surface border border-line rounded-xl p-4 text-center">
+                                <span className="text-[10px] uppercase font-bold text-ink-muted block">
                                     Daily Calorie Target
                                 </span>
-                                <div className="text-3xl font-black text-white font-mono mt-0.5">
+                                <div className="text-3xl font-semibold text-ink font-mono mt-0.5">
                                     {(dietSummary?.calories || 2400).toLocaleString("en-IN")}{" "}
-                                    <span className="text-xs font-normal text-[#00ff87]">kcal</span>
+                                    <span className="text-xs font-normal text-primary-ink">kcal</span>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-3 gap-2 text-center font-mono">
-                                <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-2.5">
-                                    <span className="text-[10px] text-zinc-400 block">Protein</span>
-                                    <span className="text-sm font-black text-[#00ff87]">{dietSummary?.proteinG || 165}g</span>
+                                <div className="bg-surface border border-line rounded-xl p-2.5">
+                                    <span className="text-[10px] text-ink-muted block">Protein</span>
+                                    <span className="text-sm font-semibold text-primary-ink">{dietSummary?.proteinG || 165}g</span>
                                 </div>
-                                <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-2.5">
-                                    <span className="text-[10px] text-zinc-400 block">Carbs</span>
-                                    <span className="text-sm font-black text-sky-400">{dietSummary?.carbsG || 280}g</span>
+                                <div className="bg-surface border border-line rounded-xl p-2.5">
+                                    <span className="text-[10px] text-ink-muted block">Carbs</span>
+                                    <span className="text-sm font-semibold text-sky-700">{dietSummary?.carbsG || 280}g</span>
                                 </div>
-                                <div className="bg-[#1b1c20] border border-zinc-800 rounded-xl p-2.5">
-                                    <span className="text-[10px] text-zinc-400 block">Fat</span>
-                                    <span className="text-sm font-black text-amber-400">{dietSummary?.fatG || 65}g</span>
+                                <div className="bg-surface border border-line rounded-xl p-2.5">
+                                    <span className="text-[10px] text-ink-muted block">Fat</span>
+                                    <span className="text-sm font-semibold text-warning-ink">{dietSummary?.fatG || 65}g</span>
                                 </div>
                             </div>
                         </div>
 
                         <Link
                             href="/portal/diet"
-                            className="w-full py-2.5 px-4 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider text-center transition-all shadow-md shadow-[#00ff87]/20"
+                            className="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-xs uppercase tracking-wider text-center transition-all shadow-md"
                         >
                             View Full 4-Meal Diet Chart →
                         </Link>
@@ -793,17 +794,17 @@ export default function MemberPortalDashboard() {
                 </div>
 
                 {/* Dynamic Gym Streak Leaderboard */}
-                <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
+                <div className="bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-4 shadow-lg">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-line pb-3">
                         <div className="flex items-center gap-2">
-                            <span className="text-lg">🏆</span>
+                            <Trophy className="w-5 h-5 text-warning-ink" />
                             <div>
-                                <h3 className="text-sm font-bold text-white">Monthly Streak Cup Leaderboard</h3>
-                                <p className="text-[11px] text-zinc-400">Live rankings of the top 3 most consistent IronCore athletes</p>
+                                <h3 className="text-sm font-bold text-ink">Monthly Streak Cup Leaderboard</h3>
+                                <p className="text-[11px] text-ink-muted">Live rankings of the top 3 most consistent IronCore athletes</p>
                             </div>
                         </div>
-                        <div className="self-start sm:self-auto bg-[#1b1c20] border border-zinc-800 text-zinc-300 text-[10px] font-semibold px-3 py-1 rounded-full font-mono">
-                            Prize: 1x Isolate Whey Tub 🥛
+                        <div className="self-start sm:self-auto bg-surface border border-line text-ink-muted text-[10px] font-semibold px-3 py-1 rounded-full font-mono">
+                            Prize: 1x Isolate Whey Tub
                         </div>
                     </div>
 
@@ -813,37 +814,36 @@ export default function MemberPortalDashboard() {
                             { id: "2", name: "Aman Sharma", streakDays: 24, plan: "Smart Fitness" },
                             { id: "3", name: "Sachin Pilankar", streakDays: 18, plan: "Standard Gym" }
                         ] as Member[]).slice(0, 3).map((topAthlete, idx) => {
-                            const medalEmoji = idx === 0 ? "🥇" : idx === 1 ? "🥈" : "🥉";
-                            const rankColor = idx === 0 ? "text-[#00ff87]" : idx === 1 ? "text-zinc-300" : "text-amber-500";
+                            const rankColor = idx === 0 ? "text-primary-ink" : idx === 1 ? "text-ink-muted" : "text-warning-ink";
                             const isMe = topAthlete.name.toLowerCase() === member.name.toLowerCase();
 
                             return (
                                 <div
                                     key={topAthlete.id || idx}
-                                    className={`bg-[#1b1c20] border rounded-xl p-3.5 flex items-center justify-between transition-all ${
-                                        isMe ? "border-[#00ff87]/50 shadow-md shadow-[#00ff87]/10" : "border-zinc-800/80"
+                                    className={`bg-surface border rounded-xl p-3.5 flex items-center justify-between transition-all ${
+                                        isMe ? "border-primary/60 shadow-md" : "border-line"
                                     }`}
                                 >
                                     <div className="flex items-center gap-2.5">
-                                        <span className="text-base">{medalEmoji}</span>
+                                        <Trophy className={`w-4 h-4 ${rankColor}`} />
                                         <div>
                                             <div className="flex items-center gap-1.5">
                                                 <span className={`text-[10px] font-bold uppercase tracking-wider font-mono ${rankColor}`}>
                                                     Rank #{idx + 1}
                                                 </span>
                                                 {isMe && (
-                                                    <span className="bg-[#00ff87]/20 text-[#00ff87] text-[9px] font-bold px-1.5 py-0.2 rounded">
+                                                    <span className="bg-primary-soft text-primary-ink text-[9px] font-bold px-1.5 py-0.2 rounded">
                                                         YOU
                                                     </span>
                                                 )}
                                             </div>
-                                            <span className="text-xs font-semibold text-zinc-100 block truncate max-w-[120px]">
+                                            <span className="text-xs font-semibold text-ink block truncate max-w-[120px]">
                                                 {topAthlete.name}
                                             </span>
                                         </div>
                                     </div>
-                                    <span className="text-xs font-bold text-amber-400 font-mono flex items-center gap-1">
-                                        🔥 {topAthlete.streakDays || 0}d
+                                    <span className="text-xs font-bold text-warning-ink font-mono flex items-center gap-1">
+                                        <Flame className="w-3.5 h-3.5" /> {topAthlete.streakDays || 0}d
                                     </span>
                                 </div>
                             );
@@ -854,27 +854,27 @@ export default function MemberPortalDashboard() {
                 {/* Metric Modules: Target Weight & Log Weight */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Target Weight Goal Module */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-5">
+                    <div className="bg-surface border border-line rounded-2xl p-6 space-y-5">
                         <div className="flex items-center justify-between">
                             <div>
-                                <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                                    <span>🎯</span> Target Weight Goal
+                                <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+                                    <Target className="w-4 h-4 text-primary-ink" /> Target weight goal
                                 </h3>
-                                <p className="text-xs text-zinc-500 mt-0.5">
+                                <p className="text-xs text-ink-subtle mt-0.5">
                                     Set and manage your target physique weight
                                 </p>
                             </div>
-                            <span className="text-xs font-bold font-mono px-2.5 py-1 rounded-md bg-[#1b1c20] border border-zinc-800 text-[#00ff87]">
+                            <span className="text-xs font-bold font-mono px-2.5 py-1 rounded-md bg-surface border border-line text-primary-ink">
                                 Current: {latestWeight} kg
                             </span>
                         </div>
 
-                        <div className="bg-[#1b1c20] border border-zinc-800/90 rounded-xl p-5 text-center space-y-3">
-                            <span className="text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+                        <div className="bg-surface border border-line rounded-xl p-5 text-center space-y-3">
+                            <span className="text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                                 Goal Physique Weight
                             </span>
-                            <div className="text-4xl font-black text-white font-mono">
-                                {targetWeight} <span className="text-lg font-normal text-zinc-500">kg</span>
+                            <div className="text-4xl font-semibold text-ink font-mono">
+                                {targetWeight} <span className="text-lg font-normal text-ink-subtle">kg</span>
                             </div>
                             <input
                                 type="range"
@@ -883,9 +883,9 @@ export default function MemberPortalDashboard() {
                                 step="0.5"
                                 value={targetWeight}
                                 onChange={(e) => setTargetWeight(parseFloat(e.target.value))}
-                                className="w-full accent-[#00ff87] cursor-pointer"
+                                className="w-full accent-primary cursor-pointer"
                             />
-                            <div className="flex justify-between text-[10px] text-zinc-500 font-mono">
+                            <div className="flex justify-between text-[10px] text-ink-subtle font-mono">
                                 <span>45 kg</span>
                                 <span>Delta: {weightDifference} kg to goal</span>
                                 <span>120 kg</span>
@@ -894,19 +894,19 @@ export default function MemberPortalDashboard() {
 
                         <button
                             onClick={handleSaveGoal}
-                            className="w-full bg-[#1b1c20] hover:bg-[#25272e] border border-zinc-800 text-zinc-200 font-semibold text-xs py-2.5 rounded-xl transition-all cursor-pointer"
+                            className="w-full bg-surface hover:bg-surface-subtle border border-line text-ink font-semibold text-xs py-2.5 rounded-xl transition-all cursor-pointer"
                         >
                             Save Target Goal
                         </button>
                     </div>
 
                     {/* Daily Body Weight Logger */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-2xl p-6 space-y-5">
+                    <div className="bg-surface border border-line rounded-2xl p-6 space-y-5">
                         <div>
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                                <span>⚖️</span> Log Daily Body Weight
+                            <h3 className="text-sm font-bold text-ink flex items-center gap-2">
+                                <Scale className="w-4 h-4 text-primary-ink" /> Log daily body weight
                             </h3>
-                            <p className="text-xs text-zinc-500 mt-0.5">
+                            <p className="text-xs text-ink-subtle mt-0.5">
                                 Track morning weigh-ins for consistent body composition
                             </p>
                         </div>
@@ -919,28 +919,28 @@ export default function MemberPortalDashboard() {
                                 placeholder="Enter today's weight (kg)..."
                                 value={loggedWeight}
                                 onChange={(e) => setLoggedWeight(e.target.value)}
-                                className="flex-1 bg-[#1b1c20] border border-zinc-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]"
+                                className="flex-1 bg-surface border border-line rounded-xl px-3.5 py-2.5 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary"
                             />
                             <button
                                 type="submit"
-                                className="bg-[#00ff87] hover:bg-[#00e57a] text-black font-semibold text-xs px-4 py-2.5 rounded-xl transition-all shadow-md shadow-[#00ff87]/20 cursor-pointer"
+                                className="bg-primary hover:bg-primary-hover text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition-all shadow-md cursor-pointer"
                             >
                                 Log Entry
                             </button>
                         </form>
 
                         <div className="space-y-2 pt-1">
-                            <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider block">
+                            <span className="text-[10px] font-bold text-ink-subtle uppercase tracking-wider block">
                                 Recent Weigh-ins
                             </span>
                             <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                                 {weightLogs.map((log, idx) => (
                                     <div
                                         key={idx}
-                                        className="flex items-center justify-between bg-[#1b1c20]/70 border border-zinc-800/60 rounded-lg px-3.5 py-2 text-xs"
+                                        className="flex items-center justify-between bg-surface border border-line rounded-lg px-3.5 py-2 text-xs"
                                     >
-                                        <span className="font-mono text-zinc-400">{log.date}</span>
-                                        <span className="font-bold text-zinc-200 font-mono">
+                                        <span className="font-mono text-ink-muted">{log.date}</span>
+                                        <span className="font-bold text-ink font-mono">
                                             {log.weightKg.toFixed(1)} kg
                                         </span>
                                     </div>
@@ -953,20 +953,20 @@ export default function MemberPortalDashboard() {
                 {/* 4-Column Feature Hub Navigation: Uniform Styling across all 4 cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
                     {/* Card 1: 3D Muscle Volume Heatmap */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 flex flex-col justify-between hover:border-[#00ff87]/40 transition-all group">
+                    <div className="bg-surface border border-line rounded-xl p-5 flex flex-col justify-between hover:border-primary/30 transition-all group">
                         <div>
-                            <span className="text-xl">🧬</span>
-                            <h4 className="text-sm font-bold text-white mt-2 group-hover:text-[#00ff87] transition-colors">
+                            <Activity className="w-5 h-5 text-primary-ink" />
+                            <h4 className="text-sm font-bold text-ink mt-2 group-hover:text-primary-ink transition-colors">
                                 3D Muscle Heatmap
                             </h4>
-                            <p className="text-xs text-zinc-500 mt-1">
+                            <p className="text-xs text-ink-subtle mt-1">
                                 Weekly volume load mapped across full-body muscle anatomy.
                             </p>
                         </div>
                         <div className="pt-4">
                             <Link
                                 href="/portal/stats"
-                                className="inline-block w-full text-center bg-[#1b1c20] group-hover:bg-[#00ff87] group-hover:text-black border border-zinc-800 text-zinc-300 font-semibold text-xs py-2 rounded-lg transition-all"
+                                className="inline-block w-full text-center bg-surface group-hover:bg-primary group-hover:text-white border border-line text-ink-muted font-semibold text-xs py-2 rounded-lg transition-all"
                             >
                                 View Stats →
                             </Link>
@@ -974,20 +974,20 @@ export default function MemberPortalDashboard() {
                     </div>
 
                     {/* Card 2: 5,600+ Exercise Engine */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 flex flex-col justify-between hover:border-[#00ff87]/40 transition-all group">
+                    <div className="bg-surface border border-line rounded-xl p-5 flex flex-col justify-between hover:border-primary/30 transition-all group">
                         <div>
-                            <span className="text-xl">🏋️</span>
-                            <h4 className="text-sm font-bold text-white mt-2 group-hover:text-[#00ff87] transition-colors">
+                            <Dumbbell className="w-5 h-5 text-primary-ink" />
+                            <h4 className="text-sm font-bold text-ink mt-2 group-hover:text-primary-ink transition-colors">
                                 5,600+ Exercise Engine
                             </h4>
-                            <p className="text-xs text-zinc-500 mt-1">
+                            <p className="text-xs text-ink-subtle mt-1">
                                 Filter by equipment, barbell, dumbbell, and calisthenics.
                             </p>
                         </div>
                         <div className="pt-4">
                             <Link
                                 href="/portal/exercises"
-                                className="inline-block w-full text-center bg-[#1b1c20] group-hover:bg-[#00ff87] group-hover:text-black border border-zinc-800 text-zinc-300 font-semibold text-xs py-2 rounded-lg transition-all"
+                                className="inline-block w-full text-center bg-surface group-hover:bg-primary group-hover:text-white border border-line text-ink-muted font-semibold text-xs py-2 rounded-lg transition-all"
                             >
                                 Explore →
                             </Link>
@@ -995,20 +995,20 @@ export default function MemberPortalDashboard() {
                     </div>
 
                     {/* Card 3: Workout History & PDF Reports */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 flex flex-col justify-between hover:border-[#00ff87]/40 transition-all group">
+                    <div className="bg-surface border border-line rounded-xl p-5 flex flex-col justify-between hover:border-primary/30 transition-all group">
                         <div>
-                            <span className="text-xl">📄</span>
-                            <h4 className="text-sm font-bold text-white mt-2 group-hover:text-[#00ff87] transition-colors">
+                            <FileText className="w-5 h-5 text-primary-ink" />
+                            <h4 className="text-sm font-bold text-ink mt-2 group-hover:text-primary-ink transition-colors">
                                 Workout History & Logbook
                             </h4>
-                            <p className="text-xs text-zinc-500 mt-1">
+                            <p className="text-xs text-ink-subtle mt-1">
                                 Review past sessions, progressive overload, and print PDF reports.
                             </p>
                         </div>
                         <div className="pt-4">
                             <Link
                                 href="/portal/history"
-                                className="inline-block w-full text-center bg-[#1b1c20] group-hover:bg-[#00ff87] group-hover:text-black border border-zinc-800 text-zinc-300 font-semibold text-xs py-2 rounded-lg transition-all"
+                                className="inline-block w-full text-center bg-surface group-hover:bg-primary group-hover:text-white border border-line text-ink-muted font-semibold text-xs py-2 rounded-lg transition-all"
                             >
                                 History →
                             </Link>
@@ -1016,20 +1016,20 @@ export default function MemberPortalDashboard() {
                     </div>
 
                     {/* Card 4: Coach & Desk Support (Consistent structure & smooth hover matching Cards 1-3) */}
-                    <div className="bg-[#141518] border border-zinc-800/80 rounded-xl p-5 flex flex-col justify-between hover:border-[#00ff87]/40 transition-all group">
+                    <div className="bg-surface border border-line rounded-xl p-5 flex flex-col justify-between hover:border-primary/30 transition-all group">
                         <div>
-                            <span className="text-xl">💬</span>
-                            <h4 className="text-sm font-bold text-white mt-2 group-hover:text-[#00ff87] transition-colors">
+                            <MessageCircle className="w-5 h-5 text-primary-ink" />
+                            <h4 className="text-sm font-bold text-ink mt-2 group-hover:text-primary-ink transition-colors">
                                 Coach & Desk Support
                             </h4>
-                            <p className="text-xs text-zinc-500 mt-1">
+                            <p className="text-xs text-ink-subtle mt-1">
                                 Instant 24/7 direct WhatsApp desk & trainer assistance.
                             </p>
                         </div>
                         <div className="pt-4">
                             <Link
                                 href="/portal/support"
-                                className="inline-block w-full text-center bg-[#1b1c20] group-hover:bg-[#00ff87] group-hover:text-black border border-zinc-800 text-zinc-300 font-semibold text-xs py-2 rounded-lg transition-all"
+                                className="inline-block w-full text-center bg-surface group-hover:bg-primary group-hover:text-white border border-line text-ink-muted font-semibold text-xs py-2 rounded-lg transition-all"
                             >
                                 Open Chat →
                             </Link>
@@ -1044,21 +1044,21 @@ export default function MemberPortalDashboard() {
 
             {/* Mini Slide-Up Chat Drawer */}
             {isChatOpen && (
-                <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] h-[520px] max-h-[82vh] bg-[#121418] border border-zinc-800 rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
+                <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] h-[520px] max-h-[82vh] bg-surface border border-line rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
                     {/* Drawer Header */}
-                    <div className="p-4 bg-[#16181f] border-b border-zinc-800 flex items-center justify-between">
+                    <div className="p-4 bg-surface border-b border-line flex items-center justify-between">
                         <div className="flex items-center gap-3">
                             <div className="relative">
-                                <div className="w-10 h-10 rounded-2xl bg-emerald-600/20 border border-[#00ff87]/40 flex items-center justify-center text-lg font-black text-[#00ff87]">
-                                    🏋️
+                                <div className="w-10 h-10 rounded-2xl bg-primary-soft border border-primary/30 flex items-center justify-center text-lg font-semibold text-primary-ink">
+                                    <Dumbbell className="w-5 h-5" />
                                 </div>
-                                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#00ff87] border-2 border-[#121418]" />
+                                <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-primary border-2 border-line" />
                             </div>
                             <div>
-                                <h3 className="font-extrabold text-sm text-white flex items-center gap-1.5">
+                                <h3 className="font-semibold text-sm text-ink flex items-center gap-1.5">
                                     IronCore Coach & Desk
                                 </h3>
-                                <span className="text-[10px] text-zinc-400 font-mono block">
+                                <span className="text-[10px] text-ink-muted font-mono block">
                                     Online • Replies in &lt; 5 mins
                                 </span>
                             </div>
@@ -1067,14 +1067,14 @@ export default function MemberPortalDashboard() {
                         <div className="flex items-center gap-2">
                             <Link
                                 href="/portal/support"
-                                className="text-[10px] text-[#00ff87] hover:underline font-semibold"
+                                className="text-[10px] text-primary-ink hover:underline font-semibold"
                                 title="Expand to full screen"
                             >
                                 Full Screen ↗
                             </Link>
                             <button
                                 onClick={() => setIsChatOpen(false)}
-                                className="w-8 h-8 rounded-xl bg-[#1f222b] hover:bg-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center text-sm font-bold transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-xl bg-surface-subtle hover:bg-surface-muted text-ink-muted hover:text-ink flex items-center justify-center text-sm font-bold transition-colors cursor-pointer"
                                 title="Close chat drawer"
                             >
                                 ✕
@@ -1083,15 +1083,15 @@ export default function MemberPortalDashboard() {
                     </div>
 
                     {/* Direct WhatsApp Quick Launch Banner */}
-                    <div className="px-4 py-2.5 bg-[#181a22] border-b border-zinc-800/80 flex items-center justify-between">
-                        <span className="text-[11px] text-zinc-400 flex items-center gap-1">
-                            <span>⚡</span> Need instant voice or call?
+                    <div className="px-4 py-2.5 bg-surface-subtle border-b border-line flex items-center justify-between">
+                        <span className="text-[11px] text-ink-muted flex items-center gap-1">
+                            <Phone className="w-3 h-3" /> Need instant voice or call?
                         </span>
                         <a
                             href={directWhatsAppUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] font-bold bg-[#00ff87] hover:bg-[#00e57a] text-black px-2.5 py-1 rounded-lg transition-all flex items-center gap-1"
+                            className="text-[11px] font-bold bg-primary hover:bg-primary-hover text-white px-2.5 py-1 rounded-lg transition-all flex items-center gap-1"
                         >
                             <span>WhatsApp</span>
                             <span>↗</span>
@@ -1099,9 +1099,9 @@ export default function MemberPortalDashboard() {
                     </div>
 
                     {/* Messages Thread Canvas */}
-                    <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-[#0d0e12]">
+                    <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-surface-subtle">
                         <div className="flex justify-center my-1">
-                            <span className="bg-[#171920] border border-zinc-800 text-zinc-500 text-[10px] font-mono px-2.5 py-0.5 rounded-full">
+                            <span className="bg-surface border border-line text-ink-subtle text-[10px] font-mono px-2.5 py-0.5 rounded-full">
                                 Encrypted IronCore Live Support
                             </span>
                         </div>
@@ -1115,13 +1115,13 @@ export default function MemberPortalDashboard() {
                                 >
                                     <div
                                         className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs shadow-md leading-relaxed ${isMe
-                                                ? "bg-[#00ff87]/20 border border-[#00ff87]/40 text-emerald-100 rounded-tr-xs"
-                                                : "bg-[#1b1d24] border border-zinc-800 text-zinc-200 rounded-tl-xs"
+                                                ? "bg-primary-soft border border-primary/30 text-success-ink rounded-tr-xs"
+                                                : "bg-surface border border-line text-ink rounded-tl-xs"
                                             }`}
                                     >
                                         <p>{msg.text}</p>
                                         <div
-                                            className={`text-[9px] font-mono mt-1 text-right ${isMe ? "text-[#00ff87]/80" : "text-zinc-500"
+                                            className={`text-[9px] font-mono mt-1 text-right ${isMe ? "text-primary-ink/80" : "text-ink-subtle"
                                                 }`}
                                         >
                                             {msg.timestamp} {isMe && "✓✓"}
@@ -1134,43 +1134,43 @@ export default function MemberPortalDashboard() {
                     </div>
 
                     {/* Quick Question Chips */}
-                    <div className="px-3 py-2 bg-[#14161c] border-t border-zinc-800/80 flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[10px]">
+                    <div className="px-3 py-2 bg-surface border-t border-line flex items-center gap-1.5 overflow-x-auto scrollbar-none text-[10px]">
                         <button
                             onClick={() => setChatInput("Can I freeze my membership next week?")}
-                            className="px-2.5 py-1 rounded-lg bg-[#1e2028] hover:bg-[#272a35] text-zinc-300 border border-zinc-700/60 whitespace-nowrap cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink-muted border border-line-strong whitespace-nowrap cursor-pointer"
                         >
-                            ❄️ Freeze Membership
+                            Freeze membership
                         </button>
                         <button
                             onClick={() => setChatInput("Need advice on my daily protein intake.")}
-                            className="px-2.5 py-1 rounded-lg bg-[#1e2028] hover:bg-[#272a35] text-zinc-300 border border-zinc-700/60 whitespace-nowrap cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink-muted border border-line-strong whitespace-nowrap cursor-pointer"
                         >
-                            🥗 Protein Guidance
+                            Protein guidance
                         </button>
                         <button
                             onClick={() => setChatInput("When does my Smart Pass renew?")}
-                            className="px-2.5 py-1 rounded-lg bg-[#1e2028] hover:bg-[#272a35] text-zinc-300 border border-zinc-700/60 whitespace-nowrap cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg bg-surface-subtle hover:bg-surface-muted text-ink-muted border border-line-strong whitespace-nowrap cursor-pointer"
                         >
-                            💳 Renewal Query
+                            Renewal query
                         </button>
                     </div>
 
                     {/* Bottom Message Input */}
-                    <div className="p-3 bg-[#16181f] border-t border-zinc-800">
+                    <div className="p-3 bg-surface border-t border-line">
                         <form onSubmit={handleSendMemberMessage} className="flex items-center gap-2">
                             <input
                                 type="text"
                                 placeholder="Message IronCore Coach & Desk..."
                                 value={chatInput}
                                 onChange={(e) => setChatInput(e.target.value)}
-                                className="flex-1 bg-[#1d2028] border border-zinc-800 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#00ff87]"
+                                className="flex-1 bg-surface-subtle border border-line rounded-xl px-3.5 py-2 text-xs text-ink placeholder-ink-subtle focus:outline-none focus:border-primary"
                             />
                             <button
                                 type="submit"
                                 disabled={!chatInput.trim()}
-                                className="bg-[#00ff87] hover:bg-[#00e57a] disabled:opacity-40 text-black font-extrabold text-xs px-3.5 py-2 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
+                                className="bg-primary hover:bg-primary-hover disabled:opacity-40 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
                             >
-                                ➤
+                                <Send className="w-4 h-4" />
                             </button>
                         </form>
                     </div>
@@ -1180,18 +1180,18 @@ export default function MemberPortalDashboard() {
             {/* Neon Green Floating Action Button */}
             <button
                 onClick={() => setIsChatOpen(!isChatOpen)}
-                className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#00ff87] hover:bg-[#00e57a] text-black shadow-2xl shadow-[#00ff87]/30 flex items-center justify-center transition-all active:scale-95 group border-2 border-black cursor-pointer"
+                className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary hover:bg-primary-hover text-white shadow-2xl flex items-center justify-center transition-all active:scale-95 group border-2 border-white cursor-pointer"
                 title="Chat with Gym / Coach"
             >
                 {/* Unread Indicator Dot */}
                 {hasUnreadSupport && !isChatOpen && (
-                    <span className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-red-500 border-2 border-black animate-pulse" />
+                    <span className="absolute top-0 right-0 w-3.5 h-3.5 rounded-full bg-danger border-2 border-white" />
                 )}
 
                 {isChatOpen ? (
-                    <span className="text-xl font-black">✕</span>
+                    <X className="w-6 h-6" />
                 ) : (
-                    <span className="text-2xl group-hover:scale-110 transition-transform">💬</span>
+                    <MessageCircle className="w-6 h-6 group-hover:scale-110 transition-transform" />
                 )}
             </button>
         </div>

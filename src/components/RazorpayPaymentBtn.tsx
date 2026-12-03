@@ -351,28 +351,28 @@ export default function RazorpayPaymentBtn({
 
             {/* Inline Pre-Checkout Modal (Captures Name, Phone & Optional Promo Code before Razorpay) */}
             {showPreModal && (
-                <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+                <div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
                     <div
-                        className="bg-[#121316] border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative overflow-hidden text-white text-left"
+                        className="bg-surface border border-line rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl relative overflow-hidden text-ink text-left"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Glow accent */}
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 bg-[#00ff87]/10 blur-3xl pointer-events-none" />
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 bg-primary-soft blur-3xl pointer-events-none" />
 
                         <div className="flex items-start justify-between">
                             <div>
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-[#00ff87] font-bold bg-[#00ff87]/10 border border-[#00ff87]/20 px-2.5 py-0.5 rounded-full inline-block">
+                                <span className="text-[10px] font-mono uppercase tracking-wider text-primary-ink font-bold bg-primary-soft border border-primary/30 px-2.5 py-0.5 rounded-full inline-block">
                                     FAST CHECKOUT • {durationDays} DAYS
                                 </span>
-                                <h3 className="text-xl font-black text-white mt-2">
+                                <h3 className="text-xl font-semibold text-ink mt-2">
                                     Athlete Details
                                 </h3>
-                                <p className="text-xs text-zinc-400 mt-0.5">
-                                    Link your <span className="text-white font-semibold">{planName}</span>{' '}
+                                <p className="text-xs text-ink-muted mt-0.5">
+                                    Link your <span className="text-ink font-semibold">{planName}</span>{' '}
                                     ({appliedPromo ? (
                                         <>
-                                            <span className="line-through text-zinc-500">₹{amount}</span>{' '}
-                                            <span className="text-[#00ff87] font-bold">₹{previewPayable}</span>
+                                            <span className="line-through text-ink-subtle">₹{amount}</span>{' '}
+                                            <span className="text-primary-ink font-bold">₹{previewPayable}</span>
                                         </>
                                     ) : (
                                         <span>₹{amount}</span>
@@ -381,21 +381,21 @@ export default function RazorpayPaymentBtn({
                             </div>
                             <button
                                 onClick={() => setShowPreModal(false)}
-                                className="text-zinc-500 hover:text-white text-lg p-1 cursor-pointer"
+                                className="text-ink-subtle hover:text-ink text-lg p-1 cursor-pointer"
                             >
                                 ✕
                             </button>
                         </div>
 
                         {preModalError && (
-                            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs font-medium">
+                            <div className="p-3 rounded-xl bg-danger-soft border border-danger/30 text-danger-ink text-xs font-medium">
                                 {preModalError}
                             </div>
                         )}
 
                         <form onSubmit={handlePreModalSubmit} className="space-y-4">
                             <div>
-                                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                                     Full Name
                                 </label>
                                 <input
@@ -404,16 +404,16 @@ export default function RazorpayPaymentBtn({
                                     placeholder="e.g. Kshitij Pilankar"
                                     value={inputName}
                                     onChange={(e) => setInputName(e.target.value)}
-                                    className="w-full px-4 py-3 rounded-xl bg-[#181a20] border border-zinc-800 text-sm focus:outline-none focus:border-[#00ff87] text-white placeholder-zinc-500 font-medium"
+                                    className="w-full px-4 py-3 rounded-xl bg-surface-subtle border border-line text-sm focus:outline-none focus:border-primary text-ink placeholder-ink-subtle font-medium"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                                     10-Digit WhatsApp Mobile
                                 </label>
-                                <div className="flex items-center rounded-xl bg-[#181a20] border border-zinc-800 focus-within:border-[#00ff87] overflow-hidden">
-                                    <span className="px-3.5 text-xs font-mono text-zinc-400 border-r border-zinc-800 bg-zinc-900/60 py-3">
+                                <div className="flex items-center rounded-xl bg-surface-subtle border border-line focus-within:border-primary overflow-hidden">
+                                    <span className="px-3.5 text-xs font-mono text-ink-muted border-r border-line bg-surface-subtle py-3">
                                         +91
                                     </span>
                                     <input
@@ -423,14 +423,14 @@ export default function RazorpayPaymentBtn({
                                         placeholder="9004884885"
                                         value={inputPhone}
                                         onChange={(e) => setInputPhone(e.target.value.replace(/[^0-9]/g, ''))}
-                                        className="w-full px-4 py-3 bg-transparent text-sm focus:outline-none text-white placeholder-zinc-500 font-mono"
+                                        className="w-full px-4 py-3 bg-transparent text-sm focus:outline-none text-ink placeholder-ink-subtle font-mono"
                                     />
                                 </div>
                             </div>
 
                             {/* Promo / Coupon Code Input */}
                             <div>
-                                <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                                <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-muted mb-1.5">
                                     Promo / Coupon Code (Optional)
                                 </label>
                                 <div className="flex gap-2">
@@ -439,12 +439,12 @@ export default function RazorpayPaymentBtn({
                                         placeholder="Try IRON10 for 10% off"
                                         value={promoInput}
                                         onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
-                                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#181a20] border border-zinc-800 text-xs focus:outline-none focus:border-[#00ff87] text-white placeholder-zinc-500 font-mono uppercase"
+                                        className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface-subtle border border-line text-xs focus:outline-none focus:border-primary text-ink placeholder-ink-subtle font-mono uppercase"
                                     />
                                     <button
                                         type="button"
                                         onClick={handleApplyPromo}
-                                        className="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-[#00ff87] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+                                        className="px-4 py-2.5 rounded-xl bg-surface-muted hover:bg-line text-primary-ink text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                                     >
                                         Apply
                                     </button>
@@ -452,7 +452,7 @@ export default function RazorpayPaymentBtn({
                                 {promoFeedback && (
                                     <span
                                         className={`text-[11px] font-mono mt-1 block ${
-                                            appliedPromo ? 'text-[#00ff87]' : 'text-amber-400'
+                                            appliedPromo ? 'text-success-ink' : 'text-warning-ink'
                                         }`}
                                     >
                                         {promoFeedback}
@@ -462,7 +462,7 @@ export default function RazorpayPaymentBtn({
 
                             <button
                                 type="submit"
-                                className="w-full py-3.5 px-4 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#00ff87]/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                                className="w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                             >
                                 <span>Pay ₹{previewPayable.toLocaleString('en-IN')} &amp; Activate</span>
                                 <span>→</span>
@@ -474,78 +474,78 @@ export default function RazorpayPaymentBtn({
 
             {/* Sleek Dark-Mode Payment Receipt Modal */}
             {receipt && (
-                <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+                <div className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
                     <div
-                        className="bg-[#121316] border border-zinc-800 rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden text-white text-left"
+                        className="bg-surface border border-line rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-6 shadow-2xl relative overflow-hidden text-ink text-left"
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Glow accent in background */}
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-24 bg-[#00ff87]/10 blur-3xl pointer-events-none" />
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-24 bg-primary-soft blur-3xl pointer-events-none" />
 
                         {/* Success Icon & Header */}
                         <div className="text-center space-y-2">
-                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#00ff87]/15 border-2 border-[#00ff87]/50 text-[#00ff87] text-3xl font-black shadow-lg shadow-[#00ff87]/20 mb-1">
+                            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-soft border-2 border-primary/60 text-primary-ink text-3xl font-semibold shadow-lg mb-1">
                                 ✓
                             </div>
                             <div>
-                                <span className="text-[10px] font-mono uppercase tracking-widest text-[#00ff87] font-bold bg-[#00ff87]/10 border border-[#00ff87]/20 px-2.5 py-0.5 rounded-full inline-block">
+                                <span className="text-[10px] font-mono uppercase tracking-wider text-primary-ink font-bold bg-primary-soft border border-primary/30 px-2.5 py-0.5 rounded-full inline-block">
                                     PAYMENT CONFIRMED
                                 </span>
-                                <h2 className="text-2xl font-black tracking-tight text-white mt-1.5">
+                                <h2 className="text-2xl font-semibold tracking-tight text-ink mt-1.5">
                                     Official Gym Receipt
                                 </h2>
-                                <p className="text-xs text-zinc-400">
-                                    Welcome, <span className="text-white font-semibold">{receipt.memberName}</span>! Your membership is activated for {receipt.durationDays} days.
+                                <p className="text-xs text-ink-muted">
+                                    Welcome, <span className="text-ink font-semibold">{receipt.memberName}</span>! Your membership is activated for {receipt.durationDays} days.
                                 </p>
                             </div>
                         </div>
 
                         {/* Receipt Details Card */}
-                        <div className="bg-[#181a20] border border-zinc-800/80 rounded-2xl p-4 sm:p-5 space-y-3.5 text-xs">
-                            <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
-                                <span className="text-zinc-400 font-medium">Athlete Name</span>
-                                <span className="text-white font-bold">{receipt.memberName}</span>
+                        <div className="bg-surface-subtle border border-line rounded-2xl p-4 sm:p-5 space-y-3.5 text-xs">
+                            <div className="flex items-center justify-between border-b border-line pb-2.5">
+                                <span className="text-ink-muted font-medium">Athlete Name</span>
+                                <span className="text-ink font-bold">{receipt.memberName}</span>
                             </div>
 
-                            <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
-                                <span className="text-zinc-400 font-medium">Plan Activated</span>
-                                <span className="text-white font-bold">{receipt.planName} ({receipt.durationDays}d)</span>
+                            <div className="flex items-center justify-between border-b border-line pb-2.5">
+                                <span className="text-ink-muted font-medium">Plan Activated</span>
+                                <span className="text-ink font-bold">{receipt.planName} ({receipt.durationDays}d)</span>
                             </div>
 
-                            <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
-                                <span className="text-zinc-400 font-medium">Amount Paid</span>
-                                <span className="text-[#00ff87] font-mono text-base font-black">
+                            <div className="flex items-center justify-between border-b border-line pb-2.5">
+                                <span className="text-ink-muted font-medium">Amount Paid</span>
+                                <span className="text-primary-ink font-mono text-base font-semibold">
                                     ₹{receipt.amount.toLocaleString('en-IN')}
                                 </span>
                             </div>
 
-                            <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
-                                <span className="text-zinc-400 font-medium">Payment ID</span>
+                            <div className="flex items-center justify-between border-b border-line pb-2.5">
+                                <span className="text-ink-muted font-medium">Payment ID</span>
                                 <div className="flex items-center gap-1.5">
-                                    <span className="font-mono text-zinc-300 text-[11px]">
+                                    <span className="font-mono text-ink-muted text-[11px]">
                                         {receipt.paymentId}
                                     </span>
                                     <button
                                         onClick={handleCopyId}
                                         title="Copy Payment ID"
-                                        className="text-zinc-500 hover:text-white text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 cursor-pointer"
+                                        className="text-ink-subtle hover:text-ink text-[10px] px-1.5 py-0.5 rounded bg-surface-muted cursor-pointer"
                                     >
                                         {copied ? '✓' : 'Copy'}
                                     </button>
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
-                                <span className="text-zinc-400 font-medium">Transaction Time</span>
-                                <span className="text-zinc-300 font-mono text-[11px]">
+                            <div className="flex items-center justify-between border-b border-line pb-2.5">
+                                <span className="text-ink-muted font-medium">Transaction Time</span>
+                                <span className="text-ink-muted font-mono text-[11px]">
                                     {receipt.date} • {receipt.time}
                                 </span>
                             </div>
 
                             <div className="flex items-center justify-between pt-0.5">
-                                <span className="text-zinc-400 font-medium">Gateway Status</span>
-                                <span className="inline-flex items-center gap-1.5 text-[#00ff87] font-semibold text-[11px]">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-[#00ff87] animate-pulse" />
+                                <span className="text-ink-muted font-medium">Gateway Status</span>
+                                <span className="inline-flex items-center gap-1.5 text-primary-ink font-semibold text-[11px]">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
                                     Captured &amp; Auto-Logged In
                                 </span>
                             </div>
@@ -553,25 +553,25 @@ export default function RazorpayPaymentBtn({
 
                         {/* Auto-redirect Banner & Action Button */}
                         <div className="space-y-3 pt-1">
-                            <div className="flex items-center justify-between text-[11px] text-zinc-400 font-mono">
+                            <div className="flex items-center justify-between text-[11px] text-ink-muted font-mono">
                                 <span className="flex items-center gap-1.5">
                                     <span>⏱️</span> Auto-redirecting to Athlete Hub:
                                 </span>
-                                <span className="text-[#00ff87] font-bold">
+                                <span className="text-primary-ink font-bold">
                                     {countdown}s
                                 </span>
                             </div>
 
-                            <div className="w-full bg-zinc-800 h-1 rounded-full overflow-hidden">
+                            <div className="w-full bg-surface-muted h-1 rounded-full overflow-hidden">
                                 <div
-                                    className="bg-[#00ff87] h-full transition-all duration-1000 ease-linear"
+                                    className="bg-primary h-full transition-all duration-1000 ease-linear"
                                     style={{ width: `${(countdown / 3) * 100}%` }}
                                 />
                             </div>
 
                             <button
                                 onClick={handleGoToMemberApp}
-                                className="w-full py-3.5 px-4 rounded-xl bg-[#00ff87] hover:bg-[#00e57a] text-black font-extrabold text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#00ff87]/20 flex items-center justify-center gap-2 cursor-pointer active:scale-95"
+                                className="w-full py-3.5 px-4 rounded-xl bg-primary hover:bg-primary-hover text-white font-semibold text-xs uppercase tracking-wider transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer active:scale-95"
                             >
                                 <span>Go to Athlete Portal</span>
                                 <span>→</span>
