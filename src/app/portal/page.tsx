@@ -1044,7 +1044,7 @@ export default function MemberPortalDashboard() {
 
             {/* Mini Slide-Up Chat Drawer */}
             {isChatOpen && (
-                <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] h-[520px] max-h-[82vh] bg-surface border border-line rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
+                <div className="fixed bottom-36 lg:bottom-24 right-4 sm:right-6 z-50 w-[92vw] sm:w-[380px] h-[520px] max-h-[calc(100vh-10rem)] lg:max-h-[82vh] bg-surface border border-line rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5 duration-200">
                     {/* Drawer Header */}
                     <div className="p-4 bg-surface border-b border-line flex items-center justify-between">
                         <div className="flex items-center gap-3">
@@ -1180,7 +1180,7 @@ export default function MemberPortalDashboard() {
             {/* Neon Green Floating Action Button */}
             <button
                 onClick={() => setIsChatOpen(!isChatOpen)}
-                className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary hover:bg-primary-hover text-white shadow-2xl flex items-center justify-center transition-all active:scale-95 group border-2 border-white cursor-pointer"
+                className="fixed bottom-20 lg:bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-primary hover:bg-primary-hover text-white shadow-2xl flex items-center justify-center transition-all active:scale-95 group border-2 border-white cursor-pointer"
                 title="Chat with Gym / Coach"
             >
                 {/* Unread Indicator Dot */}

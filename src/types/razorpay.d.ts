@@ -18,6 +18,9 @@ declare module 'razorpay' {
             create(options: OrderOptions): Promise<any>;
             fetch(orderId: string): Promise<any>;
         };
+        payments: {
+            fetch(paymentId: string): Promise<any>;
+        };
     }
 }
 

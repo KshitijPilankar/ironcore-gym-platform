@@ -106,9 +106,11 @@ export default function TrainerLoginPage() {
                             onChange={(e) => setPassword(e.target.value)}
                             className="w-full bg-surface-subtle border border-line rounded-xl px-4 py-3 text-ink placeholder-ink-subtle focus:outline-none focus:border-primary text-sm font-mono"
                         />
-                        <span className="text-[10px] text-ink-subtle font-mono mt-1 block">
-                            Demo login: trainer@ironcore.fit / trainer2026
-                        </span>
+                        {process.env.NEXT_PUBLIC_DEMO_MODE === "true" && (
+                            <span className="text-[10px] text-ink-subtle font-mono mt-1 block">
+                                Demo login: trainer@ironcore.fit / trainer2026
+                            </span>
+                        )}
                     </div>
 
                     <button

@@ -291,6 +291,9 @@ export default function RazorpayPaymentBtn({
                         body: JSON.stringify({
                             phone: recipientPhone,
                             name: finalName,
+                            paymentId: response.razorpay_payment_id,
+                            orderId: response.razorpay_order_id,
+                            signature: response.razorpay_signature,
                         }),
                     }).catch((err) => console.error('Auto-login call failed:', err));
 
